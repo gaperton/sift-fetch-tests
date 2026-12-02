@@ -1,0 +1,2244 @@
+<!DOCTYPE html><html lang="en" class="js-focus-visible" data-js-focus-visible="" data-page-embed-fullscreen-bound="true"><head><base href="https://dev.to/koladev/creating-and-managing-tasks-with-asyncio-4kjl">
+    <meta charset="utf-8">
+    <title>Creating and Managing Tasks with Asyncio - DEV Community</title>
+    
+    <link rel="preload" href="/reactions?article_id=1959235" as="fetch" crossorigin="same-origin">
+    <link rel="canonical" href="https://dev.to/koladev/creating-and-managing-tasks-with-asyncio-4kjl">
+    <meta name="description" content="Asyncio allows developers to write asynchronous programs in Python without hassle. The module also... Tagged with python, beginners.">
+    <meta name="keywords" content="python, beginners, software, coding, development, engineering, inclusive, community">
+
+    <meta property="og:type" content="article">
+    <meta property="og:url" content="https://dev.to/koladev/creating-and-managing-tasks-with-asyncio-4kjl">
+    <meta property="og:title" content="Creating and Managing Tasks with Asyncio">
+    <meta property="og:description" content="Asyncio allows developers to write asynchronous programs in Python without hassle. The module also...">
+    <meta property="og:site_name" content="DEV Community">
+    <meta name="twitter:site" content="@thepracticaldev">
+    <meta name="twitter:creator" content="@koladev32">
+    <meta name="author-trust" content="0">
+    <meta name="twitter:title" content="Creating and Managing Tasks with Asyncio">
+    <meta name="twitter:description" content="Asyncio allows developers to write asynchronous programs in Python without hassle. The module also...">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:widgets:new-embed-design" content="on">
+    <meta name="robots" content="max-snippet:-1, max-image-preview:large, max-video-preview:-1">
+      <meta property="og:image" content="https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvb6hmp3u3h60b1my8pqc.png">
+      <meta name="twitter:image:src" content="https://media2.dev.to/dynamic/image/width=1000,height=500,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvb6hmp3u3h60b1my8pqc.png">
+
+      <meta name="last-updated" content="2026-11-27 16:53:37 UTC">
+      <meta name="user-signed-in" content="false">
+      <meta name="head-cached-at" content="1795798417">
+      <meta name="environment" content="production">
+      <link rel="stylesheet" href="https://assets.dev.to/assets/minimal-e8957c44e2862ef3f66afccc59a5400ed072874dcb415eb46e868851fb61dd34.css" media="all" id="main-minimal-stylesheet">
+<link rel="stylesheet" href="https://assets.dev.to/assets/views-393a781e696a0d8632a37325e6a0ab4d6876c91f52a888438082fbcb12eb38da.css" media="all" id="main-views-stylesheet">
+<link rel="stylesheet" href="https://assets.dev.to/assets/crayons-eba45cc5b6fc5c68e77f823346285a9a10c7363cef688a6a5ffb7c47051dc7ab.css" media="all" id="main-crayons-stylesheet">
+
+      
+
+
+
+
+        
+
+      <meta name="search-script" content="https://assets.dev.to/assets/Search-0e88ff63a9b7e05eb67e959c8e8eb3624da7b8a4fabdb4e6f6085af9e6b44b1b.js">
+      <meta name="mermaid-script" content="https://assets.dev.to/assets/mermaidRenderer-2799dd717da288d72e5de9448cc9c0f0495ad4e3277ba9b7c0911fd32a8efcf3.js">
+      <meta name="page-embed-sandbox-script" content="https://assets.dev.to/assets/pageEmbedSandbox-f47489bfff41ee4750af09f16af88e31caa08fc38af9dbb2b3ec0e762140d43b.js">
+      <meta name="comment-textarea-script" content="https://assets.dev.to/assets/CommentTextArea/CommentTextArea-da38f830c3cce2bd422ab5a1d10bd101b8ae1018d4d953e39cba4f41c705931e.js">
+      <meta name="emoji-picker-script" content="https://assets.dev.to/assets/emojiPicker-f1ccf65e87a71a92846fea8c6168f7a7cc6b15a47fa7f77347d874934b72e073.js">
+      <meta name="window-modal-script" content="https://assets.dev.to/assets/windowModal-a3b005c20eb280b83233bff77ea741424aac29784da05a22302dd0a295ba8b75.js">
+      <meta name="postscribe-script" content="https://assets.dev.to/assets/postscribeLoader-0fb4b2f1a50549aa032b2e85f385f3478f02c82a18145e3ad3db17040c111fcf.js">
+      <meta name="media-playback-script" content="https://assets.dev.to/assets/mediaPlayback-6d76127a0e6b16ecd77f2c36cf798bcf7a427aff776bcd8045ca89e48f09d072.js">
+        <meta name="honeybadger-script" content="https://assets.dev.to/assets/honeybadgerClient-3dcafdb2a1fdae497fea4426ef9207edd259c09364f3e2e38cddb2d4a3135acd.js">
+      <meta name="comments-page-script" content="https://assets.dev.to/assets/commentsPage-fd7ddd41d1f79507290af2ee0c295be89b50d10646a4819883f1549deb5508d0.js">
+      <meta name="event-signup-buttons-script" content="https://assets.dev.to/assets/eventSignupButtons-09b3a2517e4df8c9b2366c30b7930e4909f993d865992d8cbbaeacb52a4b603e.js">
+      <meta name="preact-runtime-script" content="https://assets.dev.to/assets/preactRuntime-e48bd49d9f5743c1a9e60b3f77263e3c3075109206abad022a47bd86240b9a33.js">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+      <link rel="icon" type="image/x-icon" href="https://media2.dev.to/dynamic/image/width=32,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" href="https://media2.dev.to/dynamic/image/width=180,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="152x152" href="https://media2.dev.to/dynamic/image/width=152,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="180x180" href="https://media2.dev.to/dynamic/image/width=180,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link rel="apple-touch-icon" sizes="167x167" href="https://media2.dev.to/dynamic/image/width=167,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <link href="https://media2.dev.to/dynamic/image/width=192,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" rel="icon" sizes="192x192">
+      <link href="https://media2.dev.to/dynamic/image/width=128,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" rel="icon" sizes="128x128">
+      <meta name="apple-mobile-web-app-title" content="dev.to">
+      <meta name="application-name" content="dev.to">
+      <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)">
+      <meta name="theme-color" content="#000000" media="(prefers-color-scheme: dark)">
+      <link rel="search" href="https://dev.to/open-search.xml" type="application/opensearchdescription+xml" title="DEV Community">
+
+      <link rel="describedby" href="https://dev.to/llms.txt" type="text/plain" title="Guidance for AI agents">
+
+      <meta property="forem:name" content="DEV Community">
+      <meta property="forem:logo" content="https://media2.dev.to/dynamic/image/width=512,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png">
+      <meta property="forem:domain" content="dev.to">
+    <style>
+body:has(.pageslug-aie) #topbar {
+    display: none !important;
+}
+
+@media screen and (max-width: 768px) and (pointer: coarse) {
+  /* Target WebKit/Blink specific behaviors */
+  @supports (-webkit-app-region: none) {
+    body:has(.pageslug-aie) .dc-page {
+      padding-top: 56px !important;
+    }
+  }
+}
+
+body:not(.hidden-shell) .pageslug-aie {
+    margin-top: -56px !important;
+}
+
+/* ==========================================================================
+   THE 418 CHALLENGE: THEME-AWARE RETRO EDITION
+   ========================================================================== */
+.articletag-418challenge {
+  font-family: "Comic Sans MS", "Chalkboard SE", "Marker Felt", sans-serif !important;
+  cursor: crosshair !important;
+}
+
+/* Destroy modern rounded corners and add brutal borders */
+.articletag-418challenge .crayons-card,
+.articletag-418challenge .crayons-article__main,
+.articletag-418challenge .crayons-article__header {
+  border-radius: 0 !important;
+  margin-bottom: 2rem !important;
+}
+
+/* Typography specifics */
+.articletag-418challenge h1,
+.articletag-418challenge h2,
+.articletag-418challenge h3 {
+  text-transform: uppercase !important;
+}
+
+/* Fake <marquee> effect for the main article title */
+.articletag-418challenge h1.fs-3xl {
+  animation: retro-slide 5s linear infinite alternate;
+  overflow: visible;
+}
+
+/* Spin those avatars */
+.articletag-418challenge .crayons-article__header__meta img {
+  border-radius: 0 !important; 
+  animation: retro-spin 5s linear infinite;
+}
+
+/* Obnoxious tags */
+.articletag-418challenge .crayons-tag {
+  border-radius: 0 !important;
+  font-weight: 900 !important;
+  transform: rotate(-3deg);
+  display: inline-block;
+}
+.articletag-418challenge .crayons-tag:nth-child(even) {
+  transform: rotate(3deg);
+}
+
+/* --------------------------------------------------------------------------
+   2. LIGHT THEME (Windows 95 / Office 97 Vibes)
+   -------------------------------------------------------------------------- */
+body:not(.dark-theme) .articletag-418challenge {
+  background-color: #008080 !important; /* Win95 Teal Desktop */
+}
+
+body:not(.dark-theme) .articletag-418challenge .crayons-card,
+body:not(.dark-theme) .articletag-418challenge .crayons-article__main,
+body:not(.dark-theme) .articletag-418challenge .crayons-article__header {
+  background-color: #c0c0c0 !important; /* Classic dialog gray */
+  color: #000000 !important;
+  border: 4px outset #ffffff !important;
+  box-shadow: 8px 8px 0px #000000 !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge h1,
+body:not(.dark-theme) .articletag-418challenge h2,
+body:not(.dark-theme) .articletag-418challenge h3 {
+  color: #ff0000 !important;
+  text-shadow: 2px 2px 0px #ffff00 !important;
+  border-bottom: 3px dashed #0000ff !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge a,
+body:not(.dark-theme) .articletag-418challenge .crayons-link {
+  color: #0000ff !important; /* Standard unvisited blue */
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge a:hover,
+body:not(.dark-theme) .articletag-418challenge .crayons-link:hover {
+  background-color: #ffff00 !important;
+  color: #ff0000 !important;
+}
+
+body:not(.dark-theme) .articletag-418challenge .crayons-tag {
+  background: #ffff00 !important;
+  color: #ff0000 !important;
+  border: 2px dotted #0000ff !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. DARK THEME (1999 Hacker / Deep GeoCities Vibes)
+   -------------------------------------------------------------------------- */
+body.dark-theme .articletag-418challenge {
+  background-color: #000000 !important;
+  /* Dumb CSS: A scrolling, eye-bleeding neon green hacker grid with CRT scanlines */
+  background-image: 
+    linear-gradient(transparent 50%, rgba(0, 255, 0, 0.25) 50%), 
+    linear-gradient(90deg, rgba(0, 255, 0, 0.5) 1px, transparent 1px), 
+    linear-gradient(rgba(0, 255, 0, 0.5) 1px, transparent 1px) !important;
+  background-size: 100% 4px, 20px 20px, 20px 20px !important;
+  animation: retro-pan 60s linear infinite !important;
+}
+
+body.dark-theme .articletag-418challenge .crayons-card,
+body.dark-theme .articletag-418challenge .crayons-article__main,
+body.dark-theme .articletag-418challenge .crayons-article__header {
+  background-color: #111111 !important;
+  color: #00ff00 !important; /* Terminal Green */
+  border: 4px outset #555555 !important;
+  box-shadow: 8px 8px 0px #ff00ff !important; /* Hot pink shadow */
+}
+
+body.dark-theme .articletag-418challenge h1,
+body.dark-theme .articletag-418challenge h2,
+body.dark-theme .articletag-418challenge h3 {
+  color: #ff00ff !important; /* Magenta headers */
+  text-shadow: 2px 2px 0px #00ffff !important; /* Cyan shadow */
+  border-bottom: 3px dashed #00ff00 !important;
+}
+
+body.dark-theme .articletag-418challenge a,
+body.dark-theme .articletag-418challenge .crayons-link {
+  color: #00ffff !important; /* Cyan links */
+  text-decoration: underline !important;
+  font-weight: bold !important;
+}
+
+body.dark-theme .articletag-418challenge a:hover,
+body.dark-theme .articletag-418challenge .crayons-link:hover {
+  background-color: #ff00ff !important;
+  color: #ffffff !important;
+}
+
+body.dark-theme .articletag-418challenge .crayons-tag {
+  background: #000000 !important;
+  color: #00ff00 !important;
+  border: 2px dotted #ff00ff !important;
+}
+
+/* --------------------------------------------------------------------------
+   4. ANIMATIONS
+   -------------------------------------------------------------------------- */
+@keyframes retro-spin {
+  100% { transform: rotate(360deg); }
+}
+
+@keyframes retro-slide {
+  0% { transform: translateX(-2%); }
+  100% { transform: translateX(2%); }
+}
+
+@keyframes retro-pan {
+  0% { background-position: 0 0, 0 0, 0 0; }
+  /* Numbers must be multiples of the background-size (4px and 20px) to loop perfectly */
+  100% { background-position: 0 100px, 40px 40px, 40px 40px; }
+}
+
+/* --------------------------------------------------------------------------
+   5. BONUS: CAUTION TAPE REACTION BAR
+   -------------------------------------------------------------------------- */
+.articletag-418challenge .crayons-article-actions {
+  background: repeating-linear-gradient(
+    45deg,
+    #ffff00,
+    #ffff00 10px,
+    #000000 10px,
+    #000000 20px
+  ) !important;
+  border: 4px solid #ff0000 !important;
+  border-radius: 0 !important;
+}
+
+.articletag-418challenge .crayons-article-actions button {
+  background:black;
+  color: #ff00ff !important;
+}
+
+.articletag-418challenge .crayons-article-actions .crayons-reaction__count {
+    color: #ff00ff !important;
+    font-weight: bold !important;
+}
+
+.articletag-418challenge .crayons-icon:not(.crayons-icon--default) * {
+    fill: #ffff00 !important;
+}
+
+.articletag-418challenge .c-embed .crayons-btn--primary {
+  color: #00ff00 !important;
+}
+
+.articletag-418challenge .popover-billboard {
+margin-bottom: 0 !important;
+}
+
+.crayons-story__contentpreview .ltag__link--embedded {
+margin-top: 0 !important;
+}
+
+.subscription-icon {
+    max-height: 16px !important;
+    display: inline-block !important;
+}
+
+@media screen and (min-width: 950px) {
+    .event-show-layout {
+        margin-top: 24px !important;
+    }
+}
+
+@media screen and (max-width: 949px) {
+    .event-show-layout {
+        padding: 11px !important;
+    }
+}
+
+
+</style>
+  <meta name="csrf-param" content="authenticity_token"><meta name="csrf-token" content="DpZL9nSUzV6DQEIfG3jMetSAPBUeArQNFcbQFZIWTEWgeT11PNdP9FMAFtmvwY1-gomAp4S_fI7XFuos0Ub4uQ"></head>
+    <body class="sans-serif-article-body default-header" data-user-status="logged-out" data-is-root-subforem="false" data-subforem-id="1" data-side-nav-visible="false" data-community-name="DEV Community" data-subscription-icon="https://assets.dev.to/assets/subscription-icon-805dfa7ac7dd660f07ed8d654877270825b07a92a03841aa99a1093bd00431b2.png" data-community-leader-icon="https://assets.dev.to/assets/community-leader-icon-b72c9e74eff54916e5c46c962f47ba40c9f611a71f8b157511f9613f69c0001b.svg" data-locale="en" data-honeybadger-key="hbp_nqu4Y66HuEKlD6YRGssZuRQnPOjDm50J8Zkr" data-deployed-at="2026-11-25T23:31:04Z" data-latest-commit-id="3dcba730246909089f090400b855268f50d4eed5" data-ga-tracking="UA-71991109-1" data-cookie-banner-user-context="logged_out_only" data-cookie-banner-platform-context="off" data-algolia-id="PRSOBFP46H" data-algolia-search-key="9aa7d31610cba78851c9b1f63776a9dd" data-algolia-display="true" data-dynamic-url-component="bmar11" data-ga4-tracking-id="G-TYEM8Y3JN3" data-global-feature-flags-enabled="data_update_scripts onboarding_newsletter_content schedule_articles moderator_role display_ad_tags replace_unicorn_with_jump_to_comments article_id_adjusted_weight cloudflare_preferred_for_hosted_images multiple_reactions subscriber_icon ab_experiment_feed_strategy use_stories_endpoint digest_subject_testing digest_results_count_testing consistent_rendering discover_and_following_tabs hero_billboard onboarding_drip_emails algolia_frontend hide_onboarding_task_card optimize_article_tag_query dev_core_user_sync personalized_email_digests customerio_email_delivery community_favorites" data-style-fingerprint="816f42cf67" data-page-initialized="true" data-runtime="Browser-Linux" data-follow-handler-initialized="true" data-image-lightbox-init="true" data-loaded="true">
+      
+      
+
+      <link rel="stylesheet" href="https://assets.dev.to/assets/minimal-e8957c44e2862ef3f66afccc59a5400ed072874dcb415eb46e868851fb61dd34.css" media="all" id="secondary-minimal-stylesheet">
+<link rel="stylesheet" href="https://assets.dev.to/assets/views-393a781e696a0d8632a37325e6a0ab4d6876c91f52a888438082fbcb12eb38da.css" media="all" id="secondary-views-stylesheet">
+<link rel="stylesheet" href="https://assets.dev.to/assets/crayons-eba45cc5b6fc5c68e77f823346285a9a10c7363cef688a6a5ffb7c47051dc7ab.css" media="all" id="secondary-crayons-stylesheet">
+
+      <div id="body-styles">
+        <style>
+          :root {
+            --accent-brand-lighter-rgb: 86, 105, 285;
+            --accent-brand-rgb: 64, 78, 211;
+            --accent-brand-darker-rgb: 51, 62, 169;
+          }
+        </style>
+      </div>
+      <div id="audiocontent" data-podcast="">
+        
+      </div>
+        <div class="navigation-progress" id="navigation-progress"></div>
+
+<header id="topbar" class="crayons-header topbar print-hidden">
+  <span id="route-change-target" tabindex="-1"></span>
+  <a href="#main-content" class="skip-content-link">Skip to content</a>
+  <div class="crayons-header__container">
+    <span class="inline-block m:hidden ">
+      <button class="c-btn c-btn--icon-alone js-hamburger-trigger mx-2">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="a8054lkif9blwazaj9q2ub6gwjl2jxd8" class="crayons-icon"><title id="a8054lkif9blwazaj9q2ub6gwjl2jxd8">Navigation menu</title>
+    <path d="M3 4h18v2H3V4zm0 7h18v2H3v-2zm0 7h18v2H3v-2z"></path>
+</svg>
+
+      </button>
+    </span>
+    <a href="/" class="site-logo" aria-label="DEV Community Home">
+    <img class="site-logo__img" src="https://media2.dev.to/dynamic/image/quality=100/https://dev-to-uploads.s3.amazonaws.com/uploads/logos/resized_logo_UQww2soKuUsjaOGNB38o.png" style="aspect-ratio: 10 / 8" alt="DEV Community">
+</a>
+
+
+    <div class="crayons-header--search js-search-form" id="header-search">
+      <form accept-charset="UTF-8" method="get" action="/search" role="search">
+        <div class="crayons-fields crayons-fields--horizontal">
+          <div class="crayons-field flex-1 relative">
+            <input id="search-input" class="crayons-header--search-input crayons-textfield js-search-input" type="text" name="q" placeholder="Find related posts..." autocomplete="off">
+            <button type="submit" aria-label="Search" class="c-btn c-btn--icon-alone absolute inset-px right-auto mt-0 py-0">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="aoweup80chz73wnt6acat68m4t9p6zar" aria-hidden="true" class="crayons-icon"><title id="aoweup80chz73wnt6acat68m4t9p6zar">Search</title>
+    <path d="M18.031 16.617l4.283 4.282-1.415 1.415-4.282-4.283A8.96 8.96 0 0111 20c-4.968 0-9-4.032-9-9s4.032-9 9-9 9 4.032 9 9a8.96 8.96 0 01-1.969 5.617zm-2.006-.742A6.977 6.977 0 0018 11c0-3.868-3.133-7-7-7-3.868 0-7 3.132-7 7 0 3.867 3.132 7 7 7a6.977 6.977 0 004.875-1.975l.15-.15z"></path>
+</svg>
+
+            </button>
+
+            <a class="crayons-header--search-brand-indicator" href="https://www.algolia.com/developers/?utm_source=devto&amp;utm_medium=referral" target="_blank" rel="noopener noreferrer">
+                Powered by Algolia
+                <svg xmlns="http://www.w3.org/2000/svg" id="Layer_1" width="24" height="24" viewBox="0 0 500 500.34" role="img" aria-labelledby="a2ehe5o3eqta1sgoaocund0f5ow01toi" aria-hidden="true" class="crayons-icon"><title id="a2ehe5o3eqta1sgoaocund0f5ow01toi">Search</title>
+  <defs></defs><path class="cls-1" d="M250,0C113.38,0,2,110.16,.03,246.32c-2,138.29,110.19,252.87,248.49,253.67,42.71,.25,83.85-10.2,120.38-30.05,3.56-1.93,4.11-6.83,1.08-9.52l-23.39-20.74c-4.75-4.22-11.52-5.41-17.37-2.92-25.5,10.85-53.21,16.39-81.76,16.04-111.75-1.37-202.04-94.35-200.26-206.1,1.76-110.33,92.06-199.55,202.8-199.55h202.83V407.68l-115.08-102.25c-3.72-3.31-9.43-2.66-12.43,1.31-18.47,24.46-48.56,39.67-81.98,37.36-46.36-3.2-83.92-40.52-87.4-86.86-4.15-55.28,39.65-101.58,94.07-101.58,49.21,0,89.74,37.88,93.97,86.01,.38,4.28,2.31,8.28,5.53,11.13l29.97,26.57c3.4,3.01,8.8,1.17,9.63-3.3,2.16-11.55,2.92-23.6,2.07-35.95-4.83-70.39-61.84-127.01-132.26-131.35-80.73-4.98-148.23,58.18-150.37,137.35-2.09,77.15,61.12,143.66,138.28,145.36,32.21,.71,62.07-9.42,86.2-26.97l150.36,133.29c6.45,5.71,16.62,1.14,16.62-7.48V9.49C500,4.25,495.75,0,490.51,0H250Z"></path>
+</svg>
+
+            </a>
+          </div>
+        </div>
+      </form>
+    </div>
+
+    <div class="flex items-center h-100 ml-auto">
+        <div class="flex" id="authentication-top-nav-actions">
+          <span class="hidden m:block">
+            <a href="/enter?signup_subforem=1" class="c-link c-link--block mr-2 whitespace-nowrap ml-auto" data-no-instant="">
+              Log in
+            </a>
+          </span>
+
+          <a href="/enter?signup_subforem=1&amp;state=new-user" data-tracking-id="ca_top_nav" data-tracking-source="top_navbar" class="c-cta c-cta--branded whitespace-nowrap mr-2" data-no-instant="">
+            Create account
+          </a>
+        </div>
+    </div>
+  </div>
+</header>
+
+<div class="hamburger">
+  <div class="hamburger__content">
+    <header class="hamburger__content__header">
+      <h2 class="fs-l fw-bold flex-1 break-word lh-tight">DEV Community</h2>
+
+      <button class="c-btn c-btn--icon-alone js-hamburger-trigger shrink-0" aria-label="Close">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="a5umno20chrjuln0ivphrjsr9khwq7s5" aria-hidden="true" class="crayons-icon c-btn__icon"><title id="a5umno20chrjuln0ivphrjsr9khwq7s5">Close</title><path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636l4.95 4.95z"></path></svg>
+
+      </button>
+    </header>
+
+    <div class="p-2 js-navigation-links-container" id="authentication-hamburger-actions">
+    </div>
+  </div>
+  <div class="hamburger__overlay js-hamburger-trigger"></div>
+</div>
+
+
+        <div id="active-broadcast" class="broadcast-wrapper"></div>
+<div id="page-content" class="wrapper stories stories-show articletag-python articletag-beginners articleuser-282902" data-current-page="stories-show" data-preact-runtime-src="https://assets.dev.to/assets/preactRuntime-e48bd49d9f5743c1a9e60b3f77263e3c3075109206abad022a47bd86240b9a33.js">
+  <div id="page-content-inner" data-internal-nav="false" data-viewable-id="1959235" data-viewable-type="Article">
+    <div id="page-route-change" class="screen-reader-only" aria-live="polite" aria-atomic="true"></div>
+
+    
+<style>
+  .html-variant-wrapper { display: none}
+</style>
+
+
+
+
+
+  
+
+
+
+
+  
+
+  
+  <div class="crayons-layout crayons-layout--3-cols crayons-layout--article">
+    <aside class="crayons-layout__sidebar-left" aria-label="Article actions">
+      
+
+<style>
+  .community-leader-visible-block {
+    display: none !important;
+  }
+  .trusted-visible-block {
+    display: none !important;
+  }
+  .only-sidebar-menu-item {
+    display: none !important;
+  }
+  @media (min-width: 640px) {
+    body.community-leader-status-true .only-sidebar-menu-item.community-leader-visible-block {
+      display: block !important;
+    }
+    body.trusted-status-true .only-sidebar-menu-item.trusted-visible-block {
+      display: block !important;
+    }
+  }
+  .only-mobile-menu-item {
+    display: none !important;
+  }
+  body.community-leader-status-true .only-mobile-menu-item.community-leader-visible-block {
+    display: block !important;
+  }
+  body.trusted-status-true .only-mobile-menu-item.trusted-visible-block {
+    display: block !important;
+  }
+  @media (min-width: 640px) {
+    body.community-leader-status-true .only-mobile-menu-item.community-leader-visible-block {
+      display: none !important;
+    }
+    body.trusted-status-true .only-mobile-menu-item.trusted-visible-block {
+      display: none !important;
+    }
+  }
+  .crayons-reaction__count {
+    line-height: 18px !important;
+    height: 18px !important;
+    min-height: 18px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  @media (min-width: 768px) {
+    .crayons-reaction__count {
+      display: flex !important;
+    }
+  }
+  .crayons-reaction__count > span {
+    height: 16px !important;
+    width: 16px !important;
+    padding: 0 !important;
+    display: inline-block !important;
+  }
+</style>
+
+  <div class="crayons-article-actions print-hidden">
+    <div class="crayons-article-actions__inner">
+
+      
+<div class="reaction-drawer__outer hoverdown" style="">
+  <button id="reaction-drawer-trigger" aria-label="reaction-drawer-trigger" aria-pressed="false" class="hoverdown-trigger crayons-reaction pseudo-reaction crayons-tooltip__activator relative">
+      <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction--like crayons-reaction__icon--inactive" style="width: 40px; height: 40px">
+        <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true" class="crayons-icon">
+    <g clip-path="url(#clip0_988_3276)">
+        <path d="M19 14V17H22V19H18.999L19 22H17L16.999 19H14V17H17V14H19ZM20.243 4.75698C22.505 7.02498 22.583 10.637 20.479 12.992L19.059 11.574C20.39 10.05 20.32 7.65998 18.827 6.16998C17.324 4.67098 14.907 4.60698 13.337 6.01698L12.002 7.21498L10.666 6.01798C9.09103 4.60598 6.67503 4.66798 5.17203 6.17198C3.68203 7.66198 3.60703 10.047 4.98003 11.623L13.412 20.069L12 21.485L3.52003 12.993C1.41603 10.637 1.49503 7.01898 3.75603 4.75698C6.02103 2.49298 9.64403 2.41698 12 4.52898C14.349 2.41998 17.979 2.48998 20.242 4.75698H20.243Z" fill="#525252"></path>
+    </g>
+    <defs>
+        <clipPath id="clip0_988_3276">
+        <rect width="24" height="24" fill="white"></rect>
+        </clipPath>
+    </defs>
+</svg>
+
+      </span>
+      <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--active" style="width: 40px; height: 40px">
+        <img aria_hidden="true" height="24" width="24" src="https://assets.dev.to/assets/heart-plus-active-9ea3b22f2bc311281db911d416166c5f430636e76b15cd5df6b3b841d830eefa.svg">
+      </span>
+      <span class="crayons-reaction__count" id="reaction_total_count">8</span>
+      <span class="crayons-tooltip__content">
+        Add reaction
+      </span>
+  </button>
+
+  <div class="reaction-drawer" aria-expanded="false">
+    <div class="reaction-drawer__container">
+      <button id="reaction-butt-like" name="Like" aria-label="Like" aria-pressed="false" class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2 activated" data-category="like">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/sparkle-heart-5f9bee3767e18deb1bb725290cb151c25234768a0e9a2bd39370c382d02920cf.svg">
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-like">8</span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Like
+    </span>
+</button>
+<button id="reaction-butt-unicorn" name="Unicorn" aria-label="Unicorn" aria-pressed="false" class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2" data-category="unicorn">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/multi-unicorn-b44d6f8c23cdd00964192bedc38af3e82463978aa611b4365bd33a0f1f4f3e97.svg">
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-unicorn">0</span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Unicorn
+    </span>
+</button>
+<button id="reaction-butt-exploding_head" name="Exploding Head" aria-label="Exploding Head" aria-pressed="false" class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2" data-category="exploding_head">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/exploding-head-daceb38d627e6ae9b730f36a1e390fca556a4289d5a41abb2c35068ad3e2c4b5.svg">
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-exploding_head">0</span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Exploding Head
+    </span>
+</button>
+<button id="reaction-butt-raised_hands" name="Raised Hands" aria-label="Raised Hands" aria-pressed="false" class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2" data-category="raised_hands">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/raised-hands-74b2099fd66a39f2d7eed9305ee0f4553df0eb7b4f11b01b6b1b499973048fe5.svg">
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-raised_hands">0</span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Raised Hands
+    </span>
+</button>
+<button id="reaction-butt-fire" name="Fire" aria-label="Fire" aria-pressed="false" class="crayons-reaction crayons-tooltip__activator relative pt-2 pr-2 pb-1 pl-2" data-category="fire">
+    <span class="crayons-reaction__icon crayons-reaction__icon--inactive p-0">
+      <img aria_hidden="true" height="32" width="32" src="https://assets.dev.to/assets/fire-f60e7a582391810302117f987b22a8ef04a2fe0df7e3258a5f49332df1cec71e.svg">
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-fire">0</span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Fire
+    </span>
+</button>
+
+    </div>
+  </div>
+</div>
+
+<button id="reaction-butt-comment" aria-label="Jump to Comments" aria-pressed="false" class="crayons-reaction crayons-reaction--comment crayons-tooltip__activator relative" data-category="comment">
+    <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--inactive">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-hidden="true" class="crayons-icon">
+    <path d="M10 3h4a8 8 0 010 16v3.5c-5-2-12-5-12-11.5a8 8 0 018-8zm2 14h2a6 6 0 000-12h-4a6 6 0 00-6 6c0 3.61 2.462 5.966 8 8.48V17z"></path>
+</svg>
+
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-comment" data-count="0">0</span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Jump to Comments
+    </span>
+</button>
+
+<button id="reaction-butt-readinglist" aria-label="Add to reading list" aria-pressed="false" class="crayons-reaction crayons-reaction--readinglist crayons-tooltip__activator relative activated" data-category="readinglist">
+    <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--inactive">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-hidden="true" class="crayons-icon">
+    <path d="M5 2h14a1 1 0 011 1v19.143a.5.5 0 01-.766.424L12 18.03l-7.234 4.536A.5.5 0 014 22.143V3a1 1 0 011-1zm13 2H6v15.432l6-3.761 6 3.761V4z"></path>
+</svg>
+
+    </span>
+    <span class="crayons-reaction__count" id="reaction-number-readinglist">3</span>
+
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Save
+    </span>
+</button>
+
+
+<button id="reaction-butt-boost" aria-label="Boost" aria-pressed="false" class="crayons-reaction crayons-reaction--boost crayons-tooltip__activator relative">
+    <span class="crayons-reaction__icon crayons-reaction__icon--borderless crayons-reaction__icon--inactive">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor" role="img" aria-hidden="true" class="crayons-icon" width="24" height="24">
+  <path transform="translate(24,0) scale(-1,1)" d="M6 4H21C21.5523 4 22 4.44772 22 5V12H20V6H6V9L1 5L6 1V4ZM18 20H3C2.44772 20 2 19.5523 2 19V12H4V18H18V15L23 19L18 23V20Z"></path>
+</svg>
+
+    </span>
+    <span data-testid="tooltip" class="crayons-tooltip__content">
+      Boost
+    </span>
+</button>
+
+
+      <div class="only-sidebar-menu-item community-leader-visible-block align-center">
+        <span class="favorite-control-root" data-favorite-control="true" data-variant="article" data-favoritable-type="Article" data-favoritable-id="1959235" data-favoritable-user-id="282902" data-favorited="false" data-label-favorite="Pick as gem" data-label-favorited="Picked as gem" data-label-favorited-by-you="Picked as gem by you" data-confirm-title="Give this post a Gem?" data-confirm-body="Are you sure you want to give this post a Gem?" data-confirm-submit="Give Gem" data-confirm-cancel="Cancel" data-modal-title="Gem Picked!" data-modal-body="You've picked this as a community gem!" data-modal-remaining-zero="You have no more gems left to give out today." data-modal-remaining-one="You have 1 more gem left to give out today." data-modal-remaining-other="You have %{count} more gems left to give out today." data-modal-remaining-unlimited="You have unlimited gems to give out." data-modal-close="Got it" data-modal-exhausted-title="Out of Gems" data-modal-exhausted-body="You have no more gems left to give out today. Your allowance will refresh soon!" data-modal-exhausted-close="Got it"><button type="button" class="favorite-reaction favorite-control crayons-tooltip__activator relative" aria-label="Pick as gem"><span class="crayons-reaction__icon crayons-reaction__icon--borderless"><svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" class="crayons-icon crayons-icon--default"><path d="M5.95 3.5h12.1L23.5 9 12 20.5.5 9 5.95 3.5z" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"></path></svg>
+</span><span data-testid="tooltip" class="crayons-tooltip__content">Pick as gem</span></button></span>
+      </div>
+
+      <div id="mod-actions-menu-btn-area" class="only-sidebar-menu-item trusted-visible-block align-center">
+      </div>
+      <div class="align-center m:relative">
+        <button id="article-show-more-button" aria-controls="article-show-more-dropdown" aria-expanded="false" aria-haspopup="true" class="dropbtn crayons-btn crayons-btn--ghost-dimmed crayons-btn--icon-rounded" aria-label="Share post options" data-dropdown-initialized="true" data-initialized="true">
+          <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" role="img" aria-labelledby="a6c18c8dvwzywsoc933dnhlugfcdbt1g" aria-hidden="true" class="crayons-icon dropdown-icon"><title id="a6c18c8dvwzywsoc933dnhlugfcdbt1g">More...</title><path fill-rule="evenodd" clip-rule="evenodd" d="M7 12a2 2 0 11-4 0 2 2 0 014 0zm7 0a2 2 0 11-4 0 2 2 0 014 0zm5 2a2 2 0 100-4 2 2 0 000 4z"></path></svg>
+
+        </button>
+
+        <div id="article-show-more-dropdown" class="crayons-dropdown side-bar left-2 right-2 m:right-auto m:left-100 s:left-auto mb-1 m:mb-0 top-unset bottom-100 m:top-0 m:bottom-unset">
+          <div>
+            <button id="copy-post-url-button" class="flex justify-between crayons-link crayons-link--block w-100 bg-transparent border-0" data-posturl="https://dev.to/koladev/creating-and-managing-tasks-with-asyncio-4kjl">
+              <span class="fw-bold">Copy link</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" id="article-copy-icon" role="img" aria-labelledby="a9kr2ll2ga490i4yuxelcpu0p3an6tyk" aria-hidden="true" class="crayons-icon mx-2 shrink-0"><title id="a9kr2ll2ga490i4yuxelcpu0p3an6tyk">Copy link</title>
+    <path d="M7 6V3a1 1 0 011-1h12a1 1 0 011 1v14a1 1 0 01-1 1h-3v3c0 .552-.45 1-1.007 1H4.007A1 1 0 013 21l.003-14c0-.552.45-1 1.007-1H7zm2 0h8v10h2V4H9v2zm-2 5v2h6v-2H7zm0 4v2h6v-2H7z"></path>
+</svg>
+
+            </button>
+            <div id="article-copy-link-announcer" aria-live="polite" class="crayons-notice crayons-notice--success my-2 p-1" hidden="">Copied to Clipboard</div>
+          </div>
+
+          <div class="Desktop-only">
+            <a target="_blank" class="crayons-link crayons-link--block" rel="noopener" href="https://twitter.com/intent/tweet?text=%22Creating%20and%20Managing%20Tasks%20with%20Asyncio%22%20by%20%40koladev32%20%23DEVCommunity%20https%3A%2F%2Fdev.to%2Fkoladev%2Fcreating-and-managing-tasks-with-asyncio-4kjl">
+              Share to X
+            </a>
+            <a target="_blank" class="crayons-link crayons-link--block" rel="noopener" href="https://www.linkedin.com/shareArticle?mini=true&amp;url=https%3A%2F%2Fdev.to%2Fkoladev%2Fcreating-and-managing-tasks-with-asyncio-4kjl&amp;title=Creating%20and%20Managing%20Tasks%20with%20Asyncio&amp;summary=Asyncio%20allows%20developers%20to%20write%20asynchronous%20programs%20in%20Python%20without%20hassle.%20The%20module%20also...&amp;source=DEV%20Community">
+              Share to LinkedIn
+            </a>
+            <a target="_blank" class="crayons-link crayons-link--block" rel="noopener" href="https://www.facebook.com/sharer.php?u=https%3A%2F%2Fdev.to%2Fkoladev%2Fcreating-and-managing-tasks-with-asyncio-4kjl">
+              Share to Facebook
+            </a>
+            <a target="_blank" class="crayons-link crayons-link--block" rel="noopener" href="https://s2f.kytta.dev/?text=https%3A%2F%2Fdev.to%2Fkoladev%2Fcreating-and-managing-tasks-with-asyncio-4kjl">
+              Share to Mastodon
+            </a>
+          </div>
+
+          <web-share-wrapper shareurl="https://dev.to/koladev/creating-and-managing-tasks-with-asyncio-4kjl" sharetitle="Creating and Managing Tasks with Asyncio" sharetext="Asyncio allows developers to write asynchronous programs in Python without hassle. The module also..." template="web-share-button">
+          </web-share-wrapper>
+          <template id="web-share-button">
+            <a href="#" class="dropdown-link-row crayons-link crayons-link--block">Share Post via...</a>
+          </template>
+
+          <a href="/report-abuse" class="crayons-link crayons-link--block" id="ReportButtonAuthor">Report Abuse</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+    </aside>
+
+    <main id="main-content" class="crayons-layout__content grid gap-4">
+      <div class="article-wrapper">
+
+
+        <article class="crayons-card crayons-article mb-4" id="article-show-container" data-article-id="1959235" data-article-slug="creating-and-managing-tasks-with-asyncio-4kjl" data-article-tags="python,beginners" data-author-id="282902" data-author-name="Mangabo Kolawole" data-author-username="koladev" data-co-author-ids="" data-path="/koladev/creating-and-managing-tasks-with-asyncio-4kjl" data-pin-path="/stories/feed/pinned_article" data-pinned-article-id="" data-published="true" data-scheduled="false" lang="en" data-anonymous-tag-view-recorded="true">
+          
+          <header class="crayons-article__header" id="main-title">
+              <a class="crayons-article__cover" href="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvb6hmp3u3h60b1my8pqc.png">
+                <img src="https://media2.dev.to/dynamic/image/width=1000,height=420,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2Fvb6hmp3u3h60b1my8pqc.png" style="aspect-ratio: auto 1000 / 420;" width="1000" height="420" class="crayons-article__cover__image" alt="Cover image for Creating and Managing Tasks with Asyncio">
+              </a>
+
+            <div class="crayons-article__header__meta">
+              <div class="flex s:items-start flex-col s:flex-row">
+                <div id="action-space" class="crayons-article__actions mb-4 s:mb-0 s:order-last"></div>
+                <div class="flex flex-1 mb-5 items-start">
+                  <div class="relative">
+                      <a href="/koladev"><img class="radius-full align-middle" src="https://media2.dev.to/dynamic/image/width=50,height=50,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F282902%2F5069e55c-cd15-40df-9b7d-11c1b1d10d4b.jpg" width="40" height="40" alt="Mangabo Kolawole"></a>
+                  </div>
+                  <div class="pl-3 flex-1">
+                    <a href="/koladev" class="crayons-link fw-bold">Mangabo Kolawole</a>
+                    <a style="display: inline;" href="/++"><img alt="Subscriber" class="subscription-icon" src="https://assets.dev.to/assets/subscription-icon-805dfa7ac7dd660f07ed8d654877270825b07a92a03841aa99a1093bd00431b2.png"></a>
+                    
+                    <p class="fs-xs color-base-60 flex flex-wrap items-center gap-1">
+                        <span>Posted on <time datetime="2024-08-14T15:06:09Z" class="date" title="Wednesday, August 14, 2024 at 3:06:09 PM">Aug 14, 2024</time></span>
+
+
+
+                    </p>
+                  </div>
+                </div>
+              </div>
+
+              <div class="multiple_reactions_engagement">
+    <button class="reaction_engagement_like crayons-reaction crayons-reaction--like" data-category="like" aria-label="Like" type="button"><span class="crayons-reaction__icon crayons-reaction__icon--inactive p-1"><img src="https://assets.dev.to/assets/sparkle-heart-5f9bee3767e18deb1bb725290cb151c25234768a0e9a2bd39370c382d02920cf.svg" width="24" height="24"></span>
+      <span class="crayons-reaction__count" id="reaction_engagement_like_count">8</span>
+    </button>    <button class="reaction_engagement_unicorn hidden crayons-reaction crayons-reaction--unicorn" data-category="unicorn" aria-label="Unicorn" type="button"><span class="crayons-reaction__icon crayons-reaction__icon--inactive p-1"><img src="https://assets.dev.to/assets/multi-unicorn-b44d6f8c23cdd00964192bedc38af3e82463978aa611b4365bd33a0f1f4f3e97.svg" width="24" height="24"></span>
+      <span class="crayons-reaction__count" id="reaction_engagement_unicorn_count">&nbsp;</span>
+    </button>    <button class="reaction_engagement_exploding_head hidden crayons-reaction crayons-reaction--exploding_head" data-category="exploding_head" aria-label="Exploding Head" type="button"><span class="crayons-reaction__icon crayons-reaction__icon--inactive p-1"><img src="https://assets.dev.to/assets/exploding-head-daceb38d627e6ae9b730f36a1e390fca556a4289d5a41abb2c35068ad3e2c4b5.svg" width="24" height="24"></span>
+      <span class="crayons-reaction__count" id="reaction_engagement_exploding_head_count">&nbsp;</span>
+    </button>    <button class="reaction_engagement_raised_hands hidden crayons-reaction crayons-reaction--raised_hands" data-category="raised_hands" aria-label="Raised Hands" type="button"><span class="crayons-reaction__icon crayons-reaction__icon--inactive p-1"><img src="https://assets.dev.to/assets/raised-hands-74b2099fd66a39f2d7eed9305ee0f4553df0eb7b4f11b01b6b1b499973048fe5.svg" width="24" height="24"></span>
+      <span class="crayons-reaction__count" id="reaction_engagement_raised_hands_count">&nbsp;</span>
+    </button>    <button class="reaction_engagement_fire hidden crayons-reaction crayons-reaction--fire" data-category="fire" aria-label="Fire" type="button"><span class="crayons-reaction__icon crayons-reaction__icon--inactive p-1"><img src="https://assets.dev.to/assets/fire-f60e7a582391810302117f987b22a8ef04a2fe0df7e3258a5f49332df1cec71e.svg" width="24" height="24"></span>
+      <span class="crayons-reaction__count" id="reaction_engagement_fire_count">&nbsp;</span>
+    </button>
+</div>
+
+
+              <h1 class=" fs-3xl m:fs-4xl l:fs-5xl fw-bold s:fw-heavy lh-tight mb-2 medium">
+                Creating and Managing Tasks with Asyncio
+              </h1>
+              
+                  <div class="spec__tags flex flex-wrap">
+                      <a class="crayons-tag   " style="
+        --tag-bg: rgba(0, 131, 53, 0.10);
+        --tag-prefix: #008335;
+        --tag-bg-hover: rgba(0, 131, 53, 0.10);
+        --tag-prefix-hover: #008335;
+      " href="/t/beginners"><span class="crayons-tag__prefix">#</span>beginners</a>
+                      <a class="crayons-tag   " style="
+        --tag-bg: rgba(30, 56, 187, 0.10);
+        --tag-prefix: #1E38BB;
+        --tag-bg-hover: rgba(30, 56, 187, 0.10);
+        --tag-prefix-hover: #1E38BB;
+      " href="/t/python"><span class="crayons-tag__prefix">#</span>python</a>
+                  </div>
+            </div>
+          </header>
+
+          <div class="crayons-article__main ">
+            <div class="crayons-article__body text-styles spec__body" data-article-id="1959235" id="article-body">
+                <p>Asyncio allows developers to write asynchronous programs in Python without hassle. The module also provides many ways asynchronous tasks and with the multitude of ways to do it, it can become confusing on which one to use.</p>
+
+<p>In this article, we will discuss the many ways you can create and manage tasks with asyncio.</p>
+
+<h2>
+  <a name="what-is-an-asyncio-task" href="#what-is-an-asyncio-task">
+  </a>
+  What is an asyncio task?
+</h2>
+
+<p>In <code>asyncio</code>, a <strong>task</strong> is an object that wraps a <a href="https://dev.to/koladev/asynchronous-programming-with-asyncio-3ad1">coroutine</a> and schedules it to run within the event loop. Simply put, a task is a way to run a <a href="https://dev.to/koladev/asynchronous-programming-with-asyncio-3ad1">coroutine</a> concurrently with other tasks. Once a task is created, the event loop runs it, pausing and resuming it as necessary to allow other tasks to run.</p>
+
+<h2>
+  <a name="methods-for-creating-and-managing-asyncio-tasks" href="#methods-for-creating-and-managing-asyncio-tasks">
+  </a>
+  Methods for Creating and Managing Asyncio Tasks
+</h2>
+
+<p>Now, we can discuss methods for creating and managing tasks. First, to create a task in Python using asyncio, you use the <code>asyncio.create_task</code> method which takes the following arguments:</p>
+
+<ul>
+<li><p><code>coro</code> (required): The coroutine object to be scheduled. This is the function you want to run asynchronously.</p></li>
+<li>
+<p><code>name</code> (optional): A name for the task that can be useful for debugging or logging purposes. You can assign a string to this parameter.</p>
+
+<ul>
+<li>You can also set or get the name later using <code>Task.set_name(name)</code> and <code>Task.get_name()</code>.</li>
+</ul>
+
+
+</li>
+
+<li>
+
+<p><code>context</code> (optional): Introduced in Python 3.11, this is used to set a context variable for the task, enabling <a href="https://superfastpython.com/asyncio-context-variables/#Use_Context_Variables_For_Shared_Local_State" target="_blank" rel="noopener noreferrer">task-local storage</a>. It’s similar to <a href="https://superfastpython.com/thread-local-data/" target="_blank" rel="noopener noreferrer">thread-local storage</a> but for asyncio tasks.</p>
+
+<ul>
+<li>This argument is not commonly used unless <a href="https://docs.python.org/3/library/contextvars.html#contextvars.Context" target="_blank" rel="noopener noreferrer">you're dealing with advanced scenarios that require context management</a>.</li>
+</ul>
+
+
+</li>
+
+</ul>
+
+<p>Here is an example of the usage of <code>asyncio.create_task</code>:<br>
+</p>
+
+<div class="highlight js-code-highlight">
+<pre class="highlight python"><code><span class="kn">import</span> <span class="n">asyncio</span>
+
+<span class="c1"># Define a coroutine
+</span><span class="k">async</span> <span class="k">def</span> <span class="nf">greet</span><span class="p">(</span><span class="n">name</span><span class="p">):</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>  <span class="c1"># Simulate an I/O-bound operation
+</span>    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Hello, </span><span class="si">{</span><span class="n">name</span><span class="si">}</span><span class="s">!</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="c1"># Create tasks
+</span>    <span class="n">task1</span> <span class="o">=</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">create_task</span><span class="p">(</span><span class="nf">greet</span><span class="p">(</span><span class="sh">"</span><span class="s">Alice</span><span class="sh">"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sh">"</span><span class="s">GreetingAlice</span><span class="sh">"</span><span class="p">)</span>
+    <span class="n">task2</span> <span class="o">=</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">create_task</span><span class="p">(</span><span class="nf">greet</span><span class="p">(</span><span class="sh">"</span><span class="s">Bob</span><span class="sh">"</span><span class="p">),</span> <span class="n">name</span><span class="o">=</span><span class="sh">"</span><span class="s">GreetingBob</span><span class="sh">"</span><span class="p">)</span>
+
+    <span class="c1"># Check task names
+</span>    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Task 1 name: </span><span class="si">{</span><span class="n">task1</span><span class="p">.</span><span class="nf">get_name</span><span class="p">()</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Task 2 name: </span><span class="si">{</span><span class="n">task2</span><span class="p">.</span><span class="nf">get_name</span><span class="p">()</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+
+    <span class="c1"># Wait for both tasks to complete
+</span>    <span class="k">await</span> <span class="n">task1</span>
+    <span class="k">await</span> <span class="n">task2</span>
+
+<span class="c1"># Run the main function
+</span><span class="n">asyncio</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nf">main</span><span class="p">())</span>
+</code></pre>
+<div class="highlight__panel js-actions-panel">
+<div class="highlight__panel-action js-fullscreen-code-action">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-on"><title>Enter fullscreen mode</title>
+    <path d="M16 3h6v6h-2V5h-4V3zM2 3h6v2H4v4H2V3zm18 16v-4h2v6h-6v-2h4zM4 19h4v2H2v-6h2v4z"></path>
+</svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-off"><title>Exit fullscreen mode</title>
+    <path d="M18 7h4v2h-6V3h2v4zM8 9H2V7h4V3h2v6zm10 8v4h-2v-6h6v2h-4zM8 15v6H6v-4H2v-2h6z"></path>
+</svg>
+
+</div>
+</div>
+</div>
+
+
+
+<p>When you create a task, you can execute many methods such as:</p>
+
+<ul>
+<li><p><code>.cancel()</code>: to cancel the task.</p></li>
+<li><p><code>.add_done_callback(cb)</code>: to add a callback function that runs when the task is done.</p></li>
+<li><p><code>.done()</code>: to check if the task is completed.</p></li>
+<li><p><code>.result()</code>: to retrieve the result of the task after it’s completed.</p></li>
+</ul>
+
+<p>Now that we understand how to create a task, let's see how to handle waiting for one task or a multitude of tasks.</p>
+
+<h2>
+  <a name="waiting-for-tasks-completion" href="#waiting-for-tasks-completion">
+  </a>
+  Waiting for Tasks completion
+</h2>
+
+<p>In this section, we will discuss how to wait for a task completion, for one or many tasks. Asynchronous programming is based on the fact that we can continue the execution of a program if we have an asynchronous task running. There might be times when you want to control better the flow and want to ensure that you have a result that you can work with before safely continuing the execution of the program.</p>
+
+<p>To wait for a single task completion, you can use <code>asyncio.wait_for</code>. It takes two arguments:</p>
+
+<ul>
+<li><p><code>awaitable</code> (required): This is the coroutine, task, or future that you want to wait for. It can be any object that can be awaited, like a coroutine function call, an <code>asyncio.Task</code>, or an <code>asyncio.Future</code>.</p></li>
+<li><p><code>timeout</code> (optional): This specifies the maximum number of seconds to wait for the <code>aw</code> to complete. If the <code>timeout</code> is reached and the awaitable has not completed, <code>asyncio.wait_for</code> raises a <code>TimeoutError</code>. If <code>timeout</code> is set to <code>None</code>, the function will wait indefinitely for the awaitable to complete.</p></li>
+</ul>
+
+<p>Here is an example where this method is used:<br>
+</p>
+
+<div class="highlight js-code-highlight">
+<pre class="highlight python"><code><span class="kn">import</span> <span class="n">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">slow_task</span><span class="p">():</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Task started...</span><span class="sh">"</span><span class="p">)</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="mi">5</span><span class="p">)</span>  <span class="c1"># Simulating a long-running task
+</span>    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Task finished!</span><span class="sh">"</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sh">"</span><span class="s">Completed</span><span class="sh">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="c1"># Wait for slow_task to finish within 2 seconds
+</span>        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">wait_for</span><span class="p">(</span><span class="nf">slow_task</span><span class="p">(),</span> <span class="n">timeout</span><span class="o">=</span><span class="mi">2</span><span class="p">)</span>
+        <span class="nf">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+    <span class="k">except</span> <span class="n">asyncio</span><span class="p">.</span><span class="nb">TimeoutError</span><span class="p">:</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">The task took too long and was canceled!</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="n">asyncio</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nf">main</span><span class="p">())</span>
+</code></pre>
+<div class="highlight__panel js-actions-panel">
+<div class="highlight__panel-action js-fullscreen-code-action">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-on"><title>Enter fullscreen mode</title>
+    <path d="M16 3h6v6h-2V5h-4V3zM2 3h6v2H4v4H2V3zm18 16v-4h2v6h-6v-2h4zM4 19h4v2H2v-6h2v4z"></path>
+</svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-off"><title>Exit fullscreen mode</title>
+    <path d="M18 7h4v2h-6V3h2v4zM8 9H2V7h4V3h2v6zm10 8v4h-2v-6h6v2h-4zM8 15v6H6v-4H2v-2h6z"></path>
+</svg>
+
+</div>
+</div>
+</div>
+
+
+
+<p>In the code above, <code>slow_task()</code> is a coroutine that simulates a long-running task by sleeping for 5 seconds. The line <code>asyncio.wait_for(slow_task(), timeout=2)</code> waits for the task to complete but limits the wait to 2 seconds, causing a timeout since the task takes longer. When the timeout is exceeded, a <code>TimeoutError</code> is raised, the task is canceled, and the exception is handled by printing a message indicating the task took too long.</p>
+
+<p>We can also wait for multiple or a group of tasks to complete. This is possible using <code>asyncio.wait</code>, <code>asyncio.gather</code> or <code>asyncio.as_completed</code>. Let's explore each method.</p>
+
+<h3>
+  <a name="-raw-asynciowait-endraw-" href="#-raw-asynciowait-endraw-">
+  </a>
+  <code>asyncio.wait</code>
+</h3>
+
+<p>The <code>asyncio.wait</code> method waits for a collection of tasks and returns two sets: one for completed tasks and one for pending tasks. It takes the following arguments:</p>
+
+<ul>
+<li><p><code>aws</code> (required, iterable of awaitables): A collection of coroutine objects, tasks, or futures that you want to wait for.</p></li>
+<li><p><code>timeout</code> (float or None, optional): The maximum number of seconds to wait. If not provided, it waits indefinitely.</p></li>
+<li>
+<p><code>return_when</code> (constant, optional): Specifies when <code>asyncio.wait</code> should return. Options include:</p>
+
+<ul>
+<li>
+<code>asyncio.ALL_COMPLETED</code> (default): Returns when all tasks are complete.</li>
+<li>
+<code>asyncio.FIRST_COMPLETED</code>: Returns when the first task is completed.</li>
+<li>
+<code>asyncio.FIRST_EXCEPTION</code>: Returns when the first task raises an exception.</li>
+</ul>
+
+
+</li>
+
+</ul>
+
+<p>Let's see how it is used in an example.<br>
+</p>
+
+<div class="highlight js-code-highlight">
+<pre class="highlight python"><code><span class="kn">import</span> <span class="n">asyncio</span>
+<span class="kn">import</span> <span class="n">random</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">task</span><span class="p">():</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="n">random</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="n">tasks</span> <span class="o">=</span> <span class="p">[</span><span class="n">asyncio</span><span class="p">.</span><span class="nf">create_task</span><span class="p">(</span><span class="nf">task</span><span class="p">())</span> <span class="k">for</span> <span class="n">_</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+    <span class="n">done</span><span class="p">,</span> <span class="n">pending</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">wait</span><span class="p">(</span><span class="n">tasks</span><span class="p">,</span> <span class="n">return_when</span><span class="o">=</span><span class="n">asyncio</span><span class="p">.</span><span class="n">FIRST_COMPLETED</span><span class="p">)</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Done tasks: </span><span class="si">{</span><span class="nf">len</span><span class="p">(</span><span class="n">done</span><span class="p">)</span><span class="si">}</span><span class="s">, Pending tasks: </span><span class="si">{</span><span class="nf">len</span><span class="p">(</span><span class="n">pending</span><span class="p">)</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="n">asyncio</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nf">main</span><span class="p">())</span>
+</code></pre>
+<div class="highlight__panel js-actions-panel">
+<div class="highlight__panel-action js-fullscreen-code-action">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-on"><title>Enter fullscreen mode</title>
+    <path d="M16 3h6v6h-2V5h-4V3zM2 3h6v2H4v4H2V3zm18 16v-4h2v6h-6v-2h4zM4 19h4v2H2v-6h2v4z"></path>
+</svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-off"><title>Exit fullscreen mode</title>
+    <path d="M18 7h4v2h-6V3h2v4zM8 9H2V7h4V3h2v6zm10 8v4h-2v-6h6v2h-4zM8 15v6H6v-4H2v-2h6z"></path>
+</svg>
+
+</div>
+</div>
+</div>
+
+
+
+<p>In the code above, <code>asyncio.wait</code> waits for a group of tasks and returns two sets: one with completed tasks and another with those still pending. You can control when it returns, such as after the first task is completed or after all tasks are done. In the example, <code>asyncio.wait</code> returns when the first task is completed, leaving the rest in the pending set.</p>
+
+<h3>
+  <a name="-raw-asynciogather-endraw-" href="#-raw-asynciogather-endraw-">
+  </a>
+  <code>asyncio.gather</code>
+</h3>
+
+<p>The <code>asyncio.gather</code> method runs multiple awaitable objects concurrently and returns a list of their results, optionally handling exceptions. Let's see the arguments it takes.</p>
+
+<ul>
+<li><p><code>*aws</code> (required, multiple awaitables): A variable number of awaitable objects (like coroutines, tasks, or futures) to run concurrently.</p></li>
+<li><p><code>return_exceptions</code> (bool, optional): If <code>True</code>, exceptions in the tasks will be returned as part of the results list instead of being raised.</p></li>
+</ul>
+
+<p>Let's see how it can be used in an example.<br>
+</p>
+
+<div class="highlight js-code-highlight">
+<pre class="highlight python"><code><span class="kn">import</span> <span class="n">asyncio</span>
+<span class="kn">import</span> <span class="n">random</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">task</span><span class="p">(</span><span class="nb">id</span><span class="p">):</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="n">random</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Task </span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s"> done</span><span class="sh">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="n">results</span> <span class="o">=</span> <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">gather</span><span class="p">(</span><span class="nf">task</span><span class="p">(</span><span class="mi">1</span><span class="p">),</span> <span class="nf">task</span><span class="p">(</span><span class="mi">2</span><span class="p">),</span> <span class="nf">task</span><span class="p">(</span><span class="mi">3</span><span class="p">))</span>
+    <span class="nf">print</span><span class="p">(</span><span class="n">results</span><span class="p">)</span>
+
+<span class="n">asyncio</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nf">main</span><span class="p">())</span>
+</code></pre>
+<div class="highlight__panel js-actions-panel">
+<div class="highlight__panel-action js-fullscreen-code-action">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-on"><title>Enter fullscreen mode</title>
+    <path d="M16 3h6v6h-2V5h-4V3zM2 3h6v2H4v4H2V3zm18 16v-4h2v6h-6v-2h4zM4 19h4v2H2v-6h2v4z"></path>
+</svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-off"><title>Exit fullscreen mode</title>
+    <path d="M18 7h4v2h-6V3h2v4zM8 9H2V7h4V3h2v6zm10 8v4h-2v-6h6v2h-4zM8 15v6H6v-4H2v-2h6z"></path>
+</svg>
+
+</div>
+</div>
+</div>
+
+
+
+<p>In the code above, <code>asyncio.gather</code> runs multiple awaitable objects concurrently and returns a list of their results in the order they were passed in. It allows you to handle exceptions gracefully if <code>return_exceptions</code> is set to <code>True</code>. In the example, three tasks are run simultaneously, and their results are returned in a list once all tasks are complete.</p>
+
+<h3>
+  <a name="-raw-asyncioas-endraw-raw-completed-endraw-" href="#-raw-asyncioas-endraw-raw-completed-endraw-">
+  </a>
+  <a href="http://asyncio.as" target="_blank" rel="noopener noreferrer"><code>asyncio.as</code></a><code>_completed</code>
+</h3>
+
+<p>The <code>asyncio.as_completed</code> method is used to return an iterator that yields tasks as they are completed, allowing results to be processed immediately. It takes the following arguments:</p>
+
+<ul>
+<li><p><code>aws</code> (iterable of awaitables): A collection of coroutine objects, tasks, or futures.</p></li>
+<li><p><code>timeout</code> (float or None, optional): The maximum number of seconds to wait for tasks to complete. If not provided, it waits indefinitely.</p></li>
+</ul>
+
+<h4>
+  <a name="example" href="#example">
+  </a>
+  Example
+</h4>
+
+
+
+<div class="highlight js-code-highlight">
+<pre class="highlight python"><code><span class="kn">import</span> <span class="n">asyncio</span>
+<span class="kn">import</span> <span class="n">random</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">task</span><span class="p">(</span><span class="nb">id</span><span class="p">):</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="n">random</span><span class="p">.</span><span class="nf">uniform</span><span class="p">(</span><span class="mi">1</span><span class="p">,</span> <span class="mi">3</span><span class="p">))</span>
+    <span class="k">return</span> <span class="sa">f</span><span class="sh">"</span><span class="s">Task </span><span class="si">{</span><span class="nb">id</span><span class="si">}</span><span class="s"> done</span><span class="sh">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="n">tasks</span> <span class="o">=</span> <span class="p">[</span><span class="nf">task</span><span class="p">(</span><span class="n">i</span><span class="p">)</span> <span class="k">for</span> <span class="n">i</span> <span class="ow">in</span> <span class="nf">range</span><span class="p">(</span><span class="mi">3</span><span class="p">)]</span>
+    <span class="k">for</span> <span class="n">coro</span> <span class="ow">in</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">as_completed</span><span class="p">(</span><span class="n">tasks</span><span class="p">):</span>
+        <span class="n">result</span> <span class="o">=</span> <span class="k">await</span> <span class="n">coro</span>
+        <span class="nf">print</span><span class="p">(</span><span class="n">result</span><span class="p">)</span>
+
+<span class="n">asyncio</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nf">main</span><span class="p">())</span>
+</code></pre>
+<div class="highlight__panel js-actions-panel">
+<div class="highlight__panel-action js-fullscreen-code-action">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-on"><title>Enter fullscreen mode</title>
+    <path d="M16 3h6v6h-2V5h-4V3zM2 3h6v2H4v4H2V3zm18 16v-4h2v6h-6v-2h4zM4 19h4v2H2v-6h2v4z"></path>
+</svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-off"><title>Exit fullscreen mode</title>
+    <path d="M18 7h4v2h-6V3h2v4zM8 9H2V7h4V3h2v6zm10 8v4h-2v-6h6v2h-4zM8 15v6H6v-4H2v-2h6z"></path>
+</svg>
+
+</div>
+</div>
+</div>
+
+
+
+<p>In the example above, <a href="http://asyncio.as" target="_blank" rel="noopener noreferrer"><code>asyncio.as</code></a><code>_completed</code> returns an iterator that yields results as each task completes, allowing you to process them immediately. This is useful when you want to handle results as soon as they're available, rather than waiting for all tasks to finish. In the example, the tasks are run simultaneously, and their results are printed as each one finishes, in the order they complete.</p>
+
+<p>So to make a summary, you use:</p>
+
+<ul>
+<li><p><code>asyncio.wait</code>: when you need to handle multiple tasks and want to track which tasks are completed and which are still pending. It's useful when you care about the status of each task separately.</p></li>
+<li><p><code>asyncio.gather</code>: when you want to run multiple tasks concurrently and need the results in a list, especially when the order of results matters or you need to handle exceptions gracefully.</p></li>
+<li><p><code>asyncio.as_completed</code>: when you want to process results as soon as each task finishes, rather than waiting for all tasks to complete. It’s useful for handling results in the order they become available.</p></li>
+</ul>
+
+<p>However, these methods don't take atomic task management with built-in error handling. In the next section, we will see about <code>asyncio.TaskGroup</code> and how to use it to manage a group of tasks.</p>
+
+<h2>
+  <a name="-raw-asynciotaskgroup-endraw-" href="#-raw-asynciotaskgroup-endraw-">
+  </a>
+  <code>asyncio.TaskGroup</code>
+</h2>
+
+<p><code>asyncio.TaskGroup</code> is a context manager introduced in Python 3.11 that simplifies managing multiple tasks as a group. It ensures that if any task within the group fails, all other tasks are canceled, providing a way to handle complex task management with robust error handling. The class has one method called <code>created_task</code> used to create and add tasks to the task group. You pass a coroutine to this method, and it returns an <code>asyncio.Task</code> object that is managed by the group.</p>
+
+<p>Here is an example of how it is used:<br>
+</p>
+
+<div class="highlight js-code-highlight">
+<pre class="highlight python"><code><span class="kn">import</span> <span class="n">asyncio</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">task1</span><span class="p">():</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sh">"</span><span class="s">Task 1 done</span><span class="sh">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">task2</span><span class="p">():</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="mi">2</span><span class="p">)</span>
+    <span class="k">return</span> <span class="sh">"</span><span class="s">Task 2 done</span><span class="sh">"</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">task_with_error</span><span class="p">():</span>
+    <span class="k">await</span> <span class="n">asyncio</span><span class="p">.</span><span class="nf">sleep</span><span class="p">(</span><span class="mi">1</span><span class="p">)</span>
+    <span class="k">raise</span> <span class="nc">ValueError</span><span class="p">(</span><span class="sh">"</span><span class="s">An error occurred</span><span class="sh">"</span><span class="p">)</span>
+
+<span class="k">async</span> <span class="k">def</span> <span class="nf">main</span><span class="p">():</span>
+    <span class="k">try</span><span class="p">:</span>
+        <span class="k">async</span> <span class="k">with</span> <span class="n">asyncio</span><span class="p">.</span><span class="nc">TaskGroup</span><span class="p">()</span> <span class="k">as</span> <span class="n">tg</span><span class="p">:</span>
+            <span class="n">task1</span> <span class="o">=</span> <span class="n">tg</span><span class="p">.</span><span class="nf">create_task</span><span class="p">(</span><span class="nf">task1</span><span class="p">())</span>
+            <span class="n">task2</span> <span class="o">=</span> <span class="n">tg</span><span class="p">.</span><span class="nf">create_task</span><span class="p">(</span><span class="nf">task2</span><span class="p">())</span>
+            <span class="n">error_task</span> <span class="o">=</span> <span class="n">tg</span><span class="p">.</span><span class="nf">create_task</span><span class="p">(</span><span class="nf">task_with_error</span><span class="p">())</span>
+    <span class="k">except</span> <span class="nb">Exception</span> <span class="k">as</span> <span class="n">e</span><span class="p">:</span>
+        <span class="nf">print</span><span class="p">(</span><span class="sa">f</span><span class="sh">"</span><span class="s">Error: </span><span class="si">{</span><span class="n">e</span><span class="si">}</span><span class="sh">"</span><span class="p">)</span>
+
+    <span class="c1"># Print results from completed tasks
+</span>    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Task 1 result:</span><span class="sh">"</span><span class="p">,</span> <span class="n">task1</span><span class="p">.</span><span class="nf">result</span><span class="p">())</span>
+    <span class="nf">print</span><span class="p">(</span><span class="sh">"</span><span class="s">Task 2 result:</span><span class="sh">"</span><span class="p">,</span> <span class="n">task2</span><span class="p">.</span><span class="nf">result</span><span class="p">())</span>
+
+<span class="n">asyncio</span><span class="p">.</span><span class="nf">run</span><span class="p">(</span><span class="nf">main</span><span class="p">())</span>
+</code></pre>
+<div class="highlight__panel js-actions-panel">
+<div class="highlight__panel-action js-fullscreen-code-action">
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-on"><title>Enter fullscreen mode</title>
+    <path d="M16 3h6v6h-2V5h-4V3zM2 3h6v2H4v4H2V3zm18 16v-4h2v6h-6v-2h4zM4 19h4v2H2v-6h2v4z"></path>
+</svg>
+
+    <svg xmlns="http://www.w3.org/2000/svg" width="20px" height="20px" viewBox="0 0 24 24" class="highlight-action crayons-icon highlight-action--fullscreen-off"><title>Exit fullscreen mode</title>
+    <path d="M18 7h4v2h-6V3h2v4zM8 9H2V7h4V3h2v6zm10 8v4h-2v-6h6v2h-4zM8 15v6H6v-4H2v-2h6z"></path>
+</svg>
+
+</div>
+</div>
+</div>
+
+
+
+<p><code>asyncio.TaskGroup</code> manages multiple tasks and ensures that if any task fails, all other tasks in the group are canceled. In the example, a task with an error causes the entire group to be canceled, and only the results of completed tasks are printed.</p>
+
+<p>Usage for this can be in web scraping. You can use <code>asyncio.TaskGroup</code> to handle multiple concurrent API requests and ensure that if any request fails, all other requests are canceled to avoid incomplete data.</p>
+
+<p>We are at the end of the article and we have learned the multiple methods <code>asyncio</code> provides to create and manage tasks. Here is a summary of the methods:</p>
+
+<ul>
+<li><p><code>asyncio.wait_for</code>: Wait for a task with a timeout.</p></li>
+<li><p><code>asyncio.wait</code>: Wait for multiple tasks with flexible completion conditions.</p></li>
+<li><p><code>asyncio.gather</code>: Aggregate multiple tasks into a single awaitable.</p></li>
+<li><p><code>asyncio.as_completed</code>: Handle tasks as they are completed.</p></li>
+<li><p><code>asyncio.TaskGroup</code>: Manage a group of tasks with automatic cancellation on failure.</p></li>
+</ul>
+
+<h2>
+  <a name="conclusion" href="#conclusion">
+  </a>
+  Conclusion
+</h2>
+
+<p>Asynchronous programming can transform the way you handle concurrent tasks in Python, making your code more efficient and responsive. In this article, we've navigated through the various methods provided by <code>asyncio</code> to create and manage tasks, from simple timeouts to sophisticated task groups. Understanding when and how to use each method—<code>asyncio.wait_for</code>, <code>asyncio.wait</code>, <code>asyncio.gather</code>, <a href="http://asyncio.as" target="_blank" rel="noopener noreferrer"><code>asyncio.as</code></a><code>_completed</code>, and <code>asyncio.TaskGroup</code>—will help you harness the full potential of asynchronous programming, making your applications more robust and scalable.</p>
+
+<p>For a deeper dive into asynchronous programming and more practical examples, explore our detailed guide <a href="https://dev.to/koladev/asynchronous-programming-with-asyncio-3ad1">here</a>.</p>
+
+<p>If you enjoyed this article, consider subscribing to my <a href="https://buttondown.email/koladev" target="_blank" rel="noopener noreferrer">newsletter</a> so you don't miss out on future updates.</p>
+
+<p>Happy coding!</p>
+
+
+            </div>
+
+                <div class="bb-shuffle-group js-bb-shuffle-group" data-shuffled="true">
+                    <div class="below-post-bb body-billboard-container" data-async-url="/bmar11/post_body_bottom_secondary"><div>    <style>
+  .long-bb-body {
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
+  }
+  .long-bb-bottom {
+    height: 180px;
+    background: linear-gradient(to top, var(--card-bg), transparent);
+    margin-top: -180px;
+    position:relative;
+    z-index: 5;
+  }
+  :where(.crayons-layout__sidebar-left, .crayons-layout__sidebar-right),
+  :where(.crayons-layout__content, .crayons-layout__sidebar-left, .crayons-layout__sidebar-right, .sidebar-sticky-container) > :where(*) {
+    min-width: 0;
+  }
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c),
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c) > :where(*) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  :where(.crayons-bb--plain) {
+    display: flow-root;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.text-styles--billboard) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.billboard-shadow-host) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    isolation: isolate;
+    contain: layout style;
+  }
+  :where(.crayons-bb--plain, .text-styles--billboard:not(.popover-billboard__content)) {
+    overflow-x: clip;
+    overflow-clip-margin: 4px;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img, video, canvas, iframe) {
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img[width]:not([width='']), video[width]:not([width='']), img:not([height]), video:not([height]), img[height=''], video[height='']) {
+    height: auto;
+  }
+</style>
+
+  <div class="crayons-bb--plain" style="" data-display-unit="" data-id="264562" data-placement-area="post_body_bottom_secondary" data-viewer-country="US" data-anonymous-tracking-allowed="true" data-category-click="click" data-category-impression="impression" data-context-type="article" data-special="nothing" data-article-id="1959235" data-type-of="partner" data-is-billboard-visible="false">
+      <div class="dailydev-ad-slot crayons-card crayons-card--secondary crayons-bb body-billboard mb-2 mt-6" style="" data-initialized="true">
+  <div class="crayons-bb__header relative">
+    <div class="flex">
+      <a class="dd-adv-link flex" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiYWUxNmRhZmYtNGE2NC00NTBhLWJmOTctMzViZDdkYWEwNWY2IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvYXBwbGljYXRpb24tZGV2ZWxvcG1lbnQ_dXRtX3NvdXJjZT1EYWlseURldlx1MDAyNnV0bV9tZWRpdW09ZGlzcGxheVx1MDAyNnV0bV9jYW1wYWlnbj1DbG91ZC1TUy1EUi1HQ1AtMTcxMzY1OC1HQ1AtRFItTkEtVVMtZW4tRGFpbHlEZXYtRGlzcGxheS1EaXNwbGF5LUFsbC0lZXBpZCEtJWVjaWQhLVdlYkRldlx1MDAyNnV0bV9jb250ZW50PXtkZXZpY2V9LXthZGdyb3VwaWR9LXtuZXR3b3JrfS17dGFyZ2V0aWR9LXtsb2NfcGh5c2ljYWxfbXN9LXtjYW1wYWlnbmlkfSIsInBpZCI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZSIsImFpIjoiMWE2NjhkYTYtZjc2MS00MDNmLWEyNjgtNTUwM2U4ZDJhOGE3IiwiYyI6IjFhMTZjOTkyLWE2MmYtNDczOC04OWUxLTE2YTYxNmUxNjY2MiIsImEiOiI0MTllODAzNS1mOGMyLTQxMmMtODg5ZS00ZDQ1MjI4NWMwZjEiLCJwIjoiZGVmYXVsdF9jYXJkIiwidGlkIjoiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIiwidGlkcyI6WyJhODY3MDFhMC01YWFlLTQ0ZmEtYjlkMi1hOWRjZDc0NzY3ZTIiXSwiY3IiOiJkZDZiM2I4Ni04ZjFhLTRmOWMtOTI0ZS00OTZhMDU3NDhhOWMiLCJ1cyI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZTphbm9uLTQ1YzAyZjQzLWFkNDQtNDljMS04MTQ4LTU2ZDdhMTM2NWJlZiIsInQiOjE3OTU4NTA4NDZ9fQ.A345jgr13AGJwcpaRpIQsidOuEEYSMj492TGXCA3nVs" target="_blank" rel="noopener sponsored" style="align-items: center;">
+        <img class="dd-advertiser-logo radius-default crayons-bb__image" width="20" height="20" alt="Google Cloud" loading="lazy" style="" src="https://media.daily.dev/image/upload/s--eRXwiRwz--/f_auto/v1784479745/a/organization_logo_admin_1a461978-3a73-4e84-9593-382f949a1db2_1784479744996">
+        <div class="dd-advertiser-name crayons-bb__title ml-2">Google Cloud</div>
+      </a>
+      <span class="crayons-bb__indicator c-indicator c-indicator--subtle c-indicator--round fs-2xs fw-medium ml-2 py-1 px-2">Promoted</span>
+    </div>
+  </div>
+
+  <div class="p-1 pt-3 text-styles text-styles--billboard">
+    <p class="dd-ad-img-wrap" style="">
+      <a class="dd-ad-link" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiYWUxNmRhZmYtNGE2NC00NTBhLWJmOTctMzViZDdkYWEwNWY2IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvYXBwbGljYXRpb24tZGV2ZWxvcG1lbnQ_dXRtX3NvdXJjZT1EYWlseURldlx1MDAyNnV0bV9tZWRpdW09ZGlzcGxheVx1MDAyNnV0bV9jYW1wYWlnbj1DbG91ZC1TUy1EUi1HQ1AtMTcxMzY1OC1HQ1AtRFItTkEtVVMtZW4tRGFpbHlEZXYtRGlzcGxheS1EaXNwbGF5LUFsbC0lZXBpZCEtJWVjaWQhLVdlYkRldlx1MDAyNnV0bV9jb250ZW50PXtkZXZpY2V9LXthZGdyb3VwaWR9LXtuZXR3b3JrfS17dGFyZ2V0aWR9LXtsb2NfcGh5c2ljYWxfbXN9LXtjYW1wYWlnbmlkfSIsInBpZCI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZSIsImFpIjoiMWE2NjhkYTYtZjc2MS00MDNmLWEyNjgtNTUwM2U4ZDJhOGE3IiwiYyI6IjFhMTZjOTkyLWE2MmYtNDczOC04OWUxLTE2YTYxNmUxNjY2MiIsImEiOiI0MTllODAzNS1mOGMyLTQxMmMtODg5ZS00ZDQ1MjI4NWMwZjEiLCJwIjoiZGVmYXVsdF9jYXJkIiwidGlkIjoiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIiwidGlkcyI6WyJhODY3MDFhMC01YWFlLTQ0ZmEtYjlkMi1hOWRjZDc0NzY3ZTIiXSwiY3IiOiJkZDZiM2I4Ni04ZjFhLTRmOWMtOTI0ZS00OTZhMDU3NDhhOWMiLCJ1cyI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZTphbm9uLTQ1YzAyZjQzLWFkNDQtNDljMS04MTQ4LTU2ZDdhMTM2NWJlZiIsInQiOjE3OTU4NTA4NDZ9fQ.A345jgr13AGJwcpaRpIQsidOuEEYSMj492TGXCA3nVs" target="_blank" rel="noopener sponsored">
+        <img class="dd-ad-img" alt="Go from Code to Production URL in Seconds" loading="lazy" src="https://media.daily.dev/image/upload/s--5o4QQVYQ--/f_auto/v1784622997/a/1a668da6-f761-403f-a268-5503e8d2a8a7_1784622996884_banner">
+      </a>
+    </p>
+    <h2><a class="dd-ad-link dd-ad-headline" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiYWUxNmRhZmYtNGE2NC00NTBhLWJmOTctMzViZDdkYWEwNWY2IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvYXBwbGljYXRpb24tZGV2ZWxvcG1lbnQ_dXRtX3NvdXJjZT1EYWlseURldlx1MDAyNnV0bV9tZWRpdW09ZGlzcGxheVx1MDAyNnV0bV9jYW1wYWlnbj1DbG91ZC1TUy1EUi1HQ1AtMTcxMzY1OC1HQ1AtRFItTkEtVVMtZW4tRGFpbHlEZXYtRGlzcGxheS1EaXNwbGF5LUFsbC0lZXBpZCEtJWVjaWQhLVdlYkRldlx1MDAyNnV0bV9jb250ZW50PXtkZXZpY2V9LXthZGdyb3VwaWR9LXtuZXR3b3JrfS17dGFyZ2V0aWR9LXtsb2NfcGh5c2ljYWxfbXN9LXtjYW1wYWlnbmlkfSIsInBpZCI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZSIsImFpIjoiMWE2NjhkYTYtZjc2MS00MDNmLWEyNjgtNTUwM2U4ZDJhOGE3IiwiYyI6IjFhMTZjOTkyLWE2MmYtNDczOC04OWUxLTE2YTYxNmUxNjY2MiIsImEiOiI0MTllODAzNS1mOGMyLTQxMmMtODg5ZS00ZDQ1MjI4NWMwZjEiLCJwIjoiZGVmYXVsdF9jYXJkIiwidGlkIjoiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIiwidGlkcyI6WyJhODY3MDFhMC01YWFlLTQ0ZmEtYjlkMi1hOWRjZDc0NzY3ZTIiXSwiY3IiOiJkZDZiM2I4Ni04ZjFhLTRmOWMtOTI0ZS00OTZhMDU3NDhhOWMiLCJ1cyI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZTphbm9uLTQ1YzAyZjQzLWFkNDQtNDljMS04MTQ4LTU2ZDdhMTM2NWJlZiIsInQiOjE3OTU4NTA4NDZ9fQ.A345jgr13AGJwcpaRpIQsidOuEEYSMj492TGXCA3nVs" target="_blank" rel="noopener sponsored">Go from Code to Production URL in Seconds</a></h2>
+    
+    <p class="dd-ad-subtext fs-s color-base-70">Run your code directly on top of Google’s scalable infrastructure. Cloud Run is simple, automated, and designed to make hosting and deploying easier. Run frontend and backend services, batch jobs, host LLMs, and queue processing workloads without the need to manage infrastructure.</p>
+    <p><a class="dd-ad-link dd-ad-cta crayons-btn crayons-btn--primary" role="button" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiYWUxNmRhZmYtNGE2NC00NTBhLWJmOTctMzViZDdkYWEwNWY2IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvYXBwbGljYXRpb24tZGV2ZWxvcG1lbnQ_dXRtX3NvdXJjZT1EYWlseURldlx1MDAyNnV0bV9tZWRpdW09ZGlzcGxheVx1MDAyNnV0bV9jYW1wYWlnbj1DbG91ZC1TUy1EUi1HQ1AtMTcxMzY1OC1HQ1AtRFItTkEtVVMtZW4tRGFpbHlEZXYtRGlzcGxheS1EaXNwbGF5LUFsbC0lZXBpZCEtJWVjaWQhLVdlYkRldlx1MDAyNnV0bV9jb250ZW50PXtkZXZpY2V9LXthZGdyb3VwaWR9LXtuZXR3b3JrfS17dGFyZ2V0aWR9LXtsb2NfcGh5c2ljYWxfbXN9LXtjYW1wYWlnbmlkfSIsInBpZCI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZSIsImFpIjoiMWE2NjhkYTYtZjc2MS00MDNmLWEyNjgtNTUwM2U4ZDJhOGE3IiwiYyI6IjFhMTZjOTkyLWE2MmYtNDczOC04OWUxLTE2YTYxNmUxNjY2MiIsImEiOiI0MTllODAzNS1mOGMyLTQxMmMtODg5ZS00ZDQ1MjI4NWMwZjEiLCJwIjoiZGVmYXVsdF9jYXJkIiwidGlkIjoiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIiwidGlkcyI6WyJhODY3MDFhMC01YWFlLTQ0ZmEtYjlkMi1hOWRjZDc0NzY3ZTIiXSwiY3IiOiJkZDZiM2I4Ni04ZjFhLTRmOWMtOTI0ZS00OTZhMDU3NDhhOWMiLCJ1cyI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZTphbm9uLTQ1YzAyZjQzLWFkNDQtNDljMS04MTQ4LTU2ZDdhMTM2NWJlZiIsInQiOjE3OTU4NTA4NDZ9fQ.A345jgr13AGJwcpaRpIQsidOuEEYSMj492TGXCA3nVs" target="_blank" rel="noopener sponsored">Learn More →</a></p>
+  </div>
+</div>
+
+
+  </div>
+
+</div></div><div class="below-post-bb body-billboard-container" data-async-url="/koladev/creating-and-managing-tasks-with-asyncio-4kjl/bmar11/post_body_bottom"><div>    <style>
+  .long-bb-body {
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
+  }
+  .long-bb-bottom {
+    height: 180px;
+    background: linear-gradient(to top, var(--card-bg), transparent);
+    margin-top: -180px;
+    position:relative;
+    z-index: 5;
+  }
+  :where(.crayons-layout__sidebar-left, .crayons-layout__sidebar-right),
+  :where(.crayons-layout__content, .crayons-layout__sidebar-left, .crayons-layout__sidebar-right, .sidebar-sticky-container) > :where(*) {
+    min-width: 0;
+  }
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c),
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c) > :where(*) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  :where(.crayons-bb--plain) {
+    display: flow-root;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.text-styles--billboard) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.billboard-shadow-host) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    isolation: isolate;
+    contain: layout style;
+  }
+  :where(.crayons-bb--plain, .text-styles--billboard:not(.popover-billboard__content)) {
+    overflow-x: clip;
+    overflow-clip-margin: 4px;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img, video, canvas, iframe) {
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img[width]:not([width='']), video[width]:not([width='']), img:not([height]), video:not([height]), img[height=''], video[height='']) {
+    height: auto;
+  }
+</style>
+
+  <div class="crayons-card crayons-card--secondary crayons-bb js-billboard body-billboard mb-2 mt-6" style="overflow-y: revert;" data-display-unit="" data-id="264973" data-placement-area="post_body_bottom" data-placement-hidden="true" data-viewer-country="US" data-anonymous-tracking-allowed="true" data-category-click="click" data-category-impression="impression" data-context-type="article" data-dismissal-sku="" data-special="nothing" data-article-id="1959235" data-type-of="in_house" data-is-billboard-visible="false">
+    <div class="crayons-story__top flex">
+      <div class="crayons-bb__header relative">
+    <div class="crayons-bb__title">CodeNewbie Podcast</div>
+
+  <button id="sponsorship-dropdown-trigger-264973" aria-controls="sponsorship-dropdown-264973" aria-expanded="false" aria-haspopup="true" class="dropBtn crayons-bb__dropdown crayons-btn crayons-btn--s crayons-btn--ghost crayons-btn--icon" aria-label="Toggle dropdown menu" data-dropdown-initialized="true" data-initialized="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="apwxavuruj5h4nl0bv3b9opim5gum2av" class="crayons-icon pointer-events-none"><title id="apwxavuruj5h4nl0bv3b9opim5gum2av">Dropdown menu</title>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.25 12a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm5.25 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm3.75 1.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path>
+</svg>
+
+  </button>
+
+  <div id="sponsorship-dropdown-264973" class="crayons-dropdown bb-dropdown right-0">
+    <ul class="list-none m-0">
+        <li>
+          <a class="crayons-link crayons-link--block" href="/billboards">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zM11 7h2v2h-2V7zm0 4h2v6h-2v-6z"></path>
+</svg>
+
+            What's a billboard?
+          </a>
+        </li>
+      <li>
+        <a class="crayons-link crayons-link--block" href="/settings/customization#sponsors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M3.34 16.9999C2.91727 16.2689 2.58866 15.4874 2.362 14.6739C2.85531 14.423 3.26959 14.0406 3.55903 13.5688C3.84846 13.0971 4.00176 12.5545 4.00197 12.0011C4.00218 11.4476 3.84928 10.9049 3.5602 10.4329C3.27112 9.961 2.85712 9.57821 2.364 9.32694C2.81604 7.69243 3.67673 6.1999 4.865 4.98994C5.32909 5.29167 5.86762 5.45911 6.42098 5.47373C6.97434 5.48834 7.52095 5.34958 8.00033 5.07278C8.47971 4.79598 8.87315 4.39194 9.13713 3.90539C9.4011 3.41883 9.52531 2.86872 9.496 2.31594C11.1381 1.89157 12.8612 1.89226 14.503 2.31795C14.474 2.87071 14.5984 3.42073 14.8626 3.90715C15.1268 4.39357 15.5204 4.79742 15.9998 5.07401C16.4793 5.35059 17.0259 5.48913 17.5793 5.4743C18.1326 5.45946 18.671 5.29183 19.135 4.98994C19.714 5.57994 20.228 6.25095 20.66 6.99995C21.093 7.74895 21.417 8.52995 21.638 9.32595C21.1447 9.57685 20.7304 9.95932 20.441 10.4311C20.1515 10.9028 19.9982 11.4454 19.998 11.9988C19.9978 12.5523 20.1507 13.095 20.4398 13.5669C20.7289 14.0389 21.1429 14.4217 21.636 14.6729C21.184 16.3075 20.3233 17.8 19.135 19.0099C18.6709 18.7082 18.1324 18.5408 17.579 18.5262C17.0257 18.5115 16.479 18.6503 15.9997 18.9271C15.5203 19.2039 15.1268 19.6079 14.8629 20.0945C14.5989 20.5811 14.4747 21.1312 14.504 21.6839C12.8619 22.1083 11.1388 22.1076 9.497 21.6819C9.52605 21.1292 9.4016 20.5792 9.13742 20.0927C8.87324 19.6063 8.47964 19.2025 8.00017 18.9259C7.5207 18.6493 6.97405 18.5108 6.42073 18.5256C5.8674 18.5404 5.32896 18.7081 4.865 19.0099C4.27399 18.4069 3.76159 17.7315 3.34 16.9999ZM9 17.1959C10.0656 17.8106 10.8668 18.797 11.25 19.9659C11.749 20.0129 12.25 20.0139 12.749 19.9669C13.1324 18.7978 13.934 17.8114 15 17.1969C16.0652 16.5806 17.3205 16.3794 18.525 16.6319C18.815 16.2239 19.065 15.7889 19.273 15.3339C18.4524 14.4174 17.9991 13.2302 18 11.9999C18 10.7399 18.47 9.56295 19.273 8.66595C19.0635 8.21109 18.8125 7.77658 18.523 7.36795C17.3193 7.62025 16.0648 7.41942 15 6.80395C13.9344 6.18932 13.1332 5.20293 12.75 4.03394C12.251 3.98694 11.75 3.98594 11.251 4.03294C10.8676 5.20209 10.066 6.1885 9 6.80295C7.93478 7.41926 6.67948 7.62046 5.475 7.36795C5.18556 7.77623 4.93513 8.21081 4.727 8.66595C5.54757 9.5825 6.00088 10.7697 6 11.9999C6 13.2599 5.53 14.4369 4.727 15.3339C4.93647 15.7888 5.18754 16.2233 5.477 16.6319C6.68072 16.3796 7.93521 16.5805 9 17.1959ZM12 14.9999C11.2044 14.9999 10.4413 14.6839 9.87868 14.1213C9.31607 13.5587 9 12.7956 9 11.9999C9 11.2043 9.31607 10.4412 9.87868 9.87862C10.4413 9.31602 11.2044 8.99995 12 8.99995C12.7956 8.99995 13.5587 9.31602 14.1213 9.87862C14.6839 10.4412 15 11.2043 15 11.9999C15 12.7956 14.6839 13.5587 14.1213 14.1213C13.5587 14.6839 12.7956 14.9999 12 14.9999ZM12 12.9999C12.2652 12.9999 12.5196 12.8946 12.7071 12.7071C12.8946 12.5195 13 12.2652 13 11.9999C13 11.7347 12.8946 11.4804 12.7071 11.2928C12.5196 11.1053 12.2652 10.9999 12 10.9999C11.7348 10.9999 11.4804 11.1053 11.2929 11.2928C11.1054 11.4804 11 11.7347 11 11.9999C11 12.2652 11.1054 12.5195 11.2929 12.7071C11.4804 12.8946 11.7348 12.9999 12 12.9999Z" fill="black"></path>
+</svg>
+
+          Manage preferences
+        </a>
+      </li>
+      <hr>
+      <li>
+        <a class="crayons-link crayons-link--block" href="/report-abuse?billboard=264973">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M12.382 3a1 1 0 0 1 .894.553L14 5h6a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6.382a1 1 0 0 1-.894-.553L12 16H5v6H3V3h9.382Zm-.618 2H5v9h8.236l1 2H19V7h-6.236l-1-2Z"></path>
+</svg>
+
+          Report billboard
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+    </div>
+    <div class="p-1 pt-3 text-styles text-styles--billboard ">
+      <div class="bb-codenewbie-story-beginners-body">
+  <img src="https://media2.dev.to/dynamic/image/width=880%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fha5ti01f54tg2zar52fk.png" alt="Send us your story for the CodeNewbie Podcast" width="4096" height="1720" loading="lazy">
+  <h3>Just built your first app? Your story could be on the CodeNewbie Podcast</h3>
+  <p>Tell us what you built, what broke along the way and how you got it working. We might read it on the show.</p>
+  <p><a class="ltag_cta ltag_cta--branded" href="https://link.dev.to/cn-story-beginners?bb=264973">Write your story</a></p>
+</div>
+
+    </div>
+  </div>
+
+</div></div>
+                    
+                </div>
+          </div>
+          <section id="comments" data-follow-button-container="true" data-updated-at="2026-11-27 16:53:37 UTC" class="text-padding mb-4 border-t-1 border-0 border-solid border-base-10">
+    <header class="relative flex justify-between items-center mb-6">
+      <div class="flex items-center">
+        <h2 class="crayons-subtitle-1">
+          Top comments <span class="js-comments-count" data-comments-count="0">(0)</span>
+        </h2>
+      </div>
+
+
+      <div id="comment-subscription" class="print-hidden">
+        <div class="crayons-btn-group">
+          <span class="crayons-btn crayons-btn--outlined">Subscribe</span>
+        </div>
+      </div>
+    </header>
+    <div id="billboard_delay_trigger"></div>
+    <div id="comments-container" data-testid="comments-container" data-commentable-id="1959235" data-commentable-type="Article" data-has-recent-comment-activity="false" data-comments-initialized="true" data-depth-indicator-bound="true">
+
+        
+
+<form class="comment-form print-hidden" id="new_comment" action="/comments" accept-charset="UTF-8" method="post">
+
+  <input type="hidden" name="authenticity_token" value="NOTHING" id="new_comment_authenticity_token">
+
+    <input value="1959235" autocomplete="off" type="hidden" name="comment[commentable_id]" id="comment_commentable_id">
+    <input value="Article" autocomplete="off" type="hidden" name="comment[commentable_type]" id="comment_commentable_type">
+    
+
+  <span class="crayons-avatar m:crayons-avatar--l mr-2 shrink-0">
+    <img src="https://media2.dev.to/dynamic/image/width=256,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" width="32" height="32" alt="pic" class="crayons-avatar__image overflow-hidden" id="comment-primary-user-profile--avatar" loading="lazy">
+  </span>
+  <div class="comment-form__inner">
+    <div class="comment-form__field" data-tracking-name="comment_form_textfield">
+      <textarea placeholder="Add to the discussion" onfocus="handleFocus(event)" onkeyup="handleKeyUp(event)" onkeydown="handleKeyDown(event)" oninput="handleChange(event)" id="text-area" required="required" class="crayons-textfield comment-textarea crayons-textfield--ghost" aria-label="Add a comment to the discussion" name="comment[body_markdown]"></textarea>
+
+    </div>
+
+
+    <div class="comment-form__preview text-styles text-styles--secondary" id="preview-div"></div>
+
+    <div class="comment-form__buttons mb-4 flex items-center flex-wrap gap-2">
+      <button type="submit" class="crayons-btn mr-2 js-btn-enable" onclick="validateField(event)" data-tracking-name="comment_submit_button" disabled="">Submit</button>
+      <button type="button" class="preview-toggle crayons-btn crayons-btn--secondary comment-action-preview js-btn-enable mr-2" data-tracking-name="comment_preview_button" disabled="">Preview</button>
+      <a href="/404.html" class="dismiss-edit-comment crayons-btn crayons-btn--ghost js-btn-dismiss hidden">Dismiss</a>
+    </div>
+  </div>
+
+  <div class="code-of-conduct" id="toggle-code-of-conduct-checkbox"></div>
+</form>
+
+
+      <div class="comments" id="comment-trees-container">
+      </div>
+    </div>
+
+    <div class="align-center">
+
+
+  <nav class="fs-s align-center block" aria-label="Conduct controls">
+  <a href="/code-of-conduct" class="crayons-link crayons-link--secondary">Code of Conduct</a>
+  <span class="opacity-25 px-2" role="presentation">•</span>
+  <a href="/report-abuse" class="crayons-link crayons-link--secondary">Report abuse</a>
+</nav>
+
+</div>
+
+</section>
+
+
+        </article>
+
+          <div class="pb-4 crayons-layout__comments-billboard bb-shuffle-group js-bb-shuffle-group" data-shuffled="true">
+              <div class="new-bb-container pb-4 crayons-layout__comments-billboard" data-async-url="/bmar11/post_comments_secondary"><div>    <style>
+  .long-bb-body {
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
+  }
+  .long-bb-bottom {
+    height: 180px;
+    background: linear-gradient(to top, var(--card-bg), transparent);
+    margin-top: -180px;
+    position:relative;
+    z-index: 5;
+  }
+  :where(.crayons-layout__sidebar-left, .crayons-layout__sidebar-right),
+  :where(.crayons-layout__content, .crayons-layout__sidebar-left, .crayons-layout__sidebar-right, .sidebar-sticky-container) > :where(*) {
+    min-width: 0;
+  }
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c),
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c) > :where(*) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  :where(.crayons-bb--plain) {
+    display: flow-root;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.text-styles--billboard) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.billboard-shadow-host) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    isolation: isolate;
+    contain: layout style;
+  }
+  :where(.crayons-bb--plain, .text-styles--billboard:not(.popover-billboard__content)) {
+    overflow-x: clip;
+    overflow-clip-margin: 4px;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img, video, canvas, iframe) {
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img[width]:not([width='']), video[width]:not([width='']), img:not([height]), video:not([height]), img[height=''], video[height='']) {
+    height: auto;
+  }
+</style>
+
+  <div class="crayons-bb--plain" style="" data-display-unit="" data-id="264563" data-placement-area="post_comments_secondary" data-viewer-country="US" data-anonymous-tracking-allowed="true" data-category-click="click" data-category-impression="impression" data-context-type="article" data-special="nothing" data-article-id="1959235" data-type-of="partner" data-is-billboard-visible="false">
+      <div class="dailydev-ad-slot crayons-card crayons-card--secondary crayons-bb bb-placement" style="" data-initialized="true">
+  <div class="crayons-bb__header relative">
+    <div class="flex">
+      <a class="dd-adv-link flex" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiMjVmNzg5MTgtOWY5NC00YjY4LWFmNWQtZDE3NWYxZDJlZTA3IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvZGF0YS1wbGF0Zm9ybT91dG1fc291cmNlPURhaWx5RGV2XHUwMDI2dXRtX21lZGl1bT1kaXNwbGF5XHUwMDI2dXRtX2NhbXBhaWduPUNsb3VkLVNTLURSLUdDUC0xNzEzNjU4LUdDUC1EUi1OQS1VUy1lbi1EYWlseURldi1EaXNwbGF5LURpc3BsYXktQWxsLSVlcGlkIS0lZWNpZCEtRGF0YVByYWN0aXRpb25lcnMtQmlnUXVlcnlcdTAwMjZ1dG1fY29udGVudD17ZGV2aWNlfS17YWRncm91cGlkfS17bmV0d29ya30te3RhcmdldGlkfS17bG9jX3BoeXNpY2FsX21zfS17Y2FtcGFpZ25pZH0iLCJwaWQiOiI3ZDcxMzMxZi00ODNhLTRkY2YtYTkwMC1lYWMyNjA3YjUxMGUiLCJhaSI6IjFhNjY4ZGE2LWY3NjEtNDAzZi1hMjY4LTU1MDNlOGQyYThhNyIsImMiOiIxYTE2Yzk5Mi1hNjJmLTQ3MzgtODllMS0xNmE2MTZlMTY2NjIiLCJhIjoiNDE5ZTgwMzUtZjhjMi00MTJjLTg4OWUtNGQ0NTIyODVjMGYxIiwicCI6ImRlZmF1bHRfY2FyZCIsInRpZCI6ImE4NjcwMWEwLTVhYWUtNDRmYS1iOWQyLWE5ZGNkNzQ3NjdlMiIsInRpZHMiOlsiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIl0sImNyIjoiOGFiZmNlNDAtYzAzZi00YmQ4LTljNzEtNTM1OGI0ZDMxNGQ0IiwidXMiOiI3ZDcxMzMxZi00ODNhLTRkY2YtYTkwMC1lYWMyNjA3YjUxMGU6YW5vbi00NWMwMmY0My1hZDQ0LTQ5YzEtODE0OC01NmQ3YTEzNjViZWYiLCJ0IjoxNzk1ODUwODQ2fX0.ct4cJZoDVpWqW_y3mfmh-ztdg1fot9NpIZg9dxYe8m8" target="_blank" rel="noopener sponsored" style="align-items: center;">
+        <img class="dd-advertiser-logo radius-default crayons-bb__image" width="20" height="20" alt="Google Cloud" loading="lazy" style="" src="https://media.daily.dev/image/upload/s--eRXwiRwz--/f_auto/v1784479745/a/organization_logo_admin_1a461978-3a73-4e84-9593-382f949a1db2_1784479744996">
+        <div class="dd-advertiser-name crayons-bb__title ml-2">Google Cloud</div>
+      </a>
+      <span class="crayons-bb__indicator c-indicator c-indicator--subtle c-indicator--round fs-2xs fw-medium ml-2 py-1 px-2">Promoted</span>
+    </div>
+  </div>
+
+  <div class="p-1 pt-3 text-styles text-styles--billboard">
+    <p class="dd-ad-img-wrap" style="">
+      <a class="dd-ad-link" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiMjVmNzg5MTgtOWY5NC00YjY4LWFmNWQtZDE3NWYxZDJlZTA3IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvZGF0YS1wbGF0Zm9ybT91dG1fc291cmNlPURhaWx5RGV2XHUwMDI2dXRtX21lZGl1bT1kaXNwbGF5XHUwMDI2dXRtX2NhbXBhaWduPUNsb3VkLVNTLURSLUdDUC0xNzEzNjU4LUdDUC1EUi1OQS1VUy1lbi1EYWlseURldi1EaXNwbGF5LURpc3BsYXktQWxsLSVlcGlkIS0lZWNpZCEtRGF0YVByYWN0aXRpb25lcnMtQmlnUXVlcnlcdTAwMjZ1dG1fY29udGVudD17ZGV2aWNlfS17YWRncm91cGlkfS17bmV0d29ya30te3RhcmdldGlkfS17bG9jX3BoeXNpY2FsX21zfS17Y2FtcGFpZ25pZH0iLCJwaWQiOiI3ZDcxMzMxZi00ODNhLTRkY2YtYTkwMC1lYWMyNjA3YjUxMGUiLCJhaSI6IjFhNjY4ZGE2LWY3NjEtNDAzZi1hMjY4LTU1MDNlOGQyYThhNyIsImMiOiIxYTE2Yzk5Mi1hNjJmLTQ3MzgtODllMS0xNmE2MTZlMTY2NjIiLCJhIjoiNDE5ZTgwMzUtZjhjMi00MTJjLTg4OWUtNGQ0NTIyODVjMGYxIiwicCI6ImRlZmF1bHRfY2FyZCIsInRpZCI6ImE4NjcwMWEwLTVhYWUtNDRmYS1iOWQyLWE5ZGNkNzQ3NjdlMiIsInRpZHMiOlsiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIl0sImNyIjoiOGFiZmNlNDAtYzAzZi00YmQ4LTljNzEtNTM1OGI0ZDMxNGQ0IiwidXMiOiI3ZDcxMzMxZi00ODNhLTRkY2YtYTkwMC1lYWMyNjA3YjUxMGU6YW5vbi00NWMwMmY0My1hZDQ0LTQ5YzEtODE0OC01NmQ3YTEzNjViZWYiLCJ0IjoxNzk1ODUwODQ2fX0.ct4cJZoDVpWqW_y3mfmh-ztdg1fot9NpIZg9dxYe8m8" target="_blank" rel="noopener sponsored">
+        <img class="dd-ad-img" alt="Cut Data Warehouse Costs by 54%" loading="lazy" src="https://media.daily.dev/image/upload/s--ySf07XFm--/f_auto/v1784623292/a/1a668da6-f761-403f-a268-5503e8d2a8a7_1784623292256_banner">
+      </a>
+    </p>
+    <h2><a class="dd-ad-link dd-ad-headline" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiMjVmNzg5MTgtOWY5NC00YjY4LWFmNWQtZDE3NWYxZDJlZTA3IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvZGF0YS1wbGF0Zm9ybT91dG1fc291cmNlPURhaWx5RGV2XHUwMDI2dXRtX21lZGl1bT1kaXNwbGF5XHUwMDI2dXRtX2NhbXBhaWduPUNsb3VkLVNTLURSLUdDUC0xNzEzNjU4LUdDUC1EUi1OQS1VUy1lbi1EYWlseURldi1EaXNwbGF5LURpc3BsYXktQWxsLSVlcGlkIS0lZWNpZCEtRGF0YVByYWN0aXRpb25lcnMtQmlnUXVlcnlcdTAwMjZ1dG1fY29udGVudD17ZGV2aWNlfS17YWRncm91cGlkfS17bmV0d29ya30te3RhcmdldGlkfS17bG9jX3BoeXNpY2FsX21zfS17Y2FtcGFpZ25pZH0iLCJwaWQiOiI3ZDcxMzMxZi00ODNhLTRkY2YtYTkwMC1lYWMyNjA3YjUxMGUiLCJhaSI6IjFhNjY4ZGE2LWY3NjEtNDAzZi1hMjY4LTU1MDNlOGQyYThhNyIsImMiOiIxYTE2Yzk5Mi1hNjJmLTQ3MzgtODllMS0xNmE2MTZlMTY2NjIiLCJhIjoiNDE5ZTgwMzUtZjhjMi00MTJjLTg4OWUtNGQ0NTIyODVjMGYxIiwicCI6ImRlZmF1bHRfY2FyZCIsInRpZCI6ImE4NjcwMWEwLTVhYWUtNDRmYS1iOWQyLWE5ZGNkNzQ3NjdlMiIsInRpZHMiOlsiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIl0sImNyIjoiOGFiZmNlNDAtYzAzZi00YmQ4LTljNzEtNTM1OGI0ZDMxNGQ0IiwidXMiOiI3ZDcxMzMxZi00ODNhLTRkY2YtYTkwMC1lYWMyNjA3YjUxMGU6YW5vbi00NWMwMmY0My1hZDQ0LTQ5YzEtODE0OC01NmQ3YTEzNjViZWYiLCJ0IjoxNzk1ODUwODQ2fX0.ct4cJZoDVpWqW_y3mfmh-ztdg1fot9NpIZg9dxYe8m8" target="_blank" rel="noopener sponsored">Cut Data Warehouse Costs by 54%</a></h2>
+    
+    <p class="dd-ad-subtext fs-s color-base-70">Automate the entire data life cycle, from ingestion to AI-driven insights, so you can go from data to AI to action faster on Google Cloud’s data warehouse.</p>
+    <p><a class="dd-ad-link dd-ad-cta crayons-btn crayons-btn--primary" role="button" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiMjVmNzg5MTgtOWY5NC00YjY4LWFmNWQtZDE3NWYxZDJlZTA3IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvZGF0YS1wbGF0Zm9ybT91dG1fc291cmNlPURhaWx5RGV2XHUwMDI2dXRtX21lZGl1bT1kaXNwbGF5XHUwMDI2dXRtX2NhbXBhaWduPUNsb3VkLVNTLURSLUdDUC0xNzEzNjU4LUdDUC1EUi1OQS1VUy1lbi1EYWlseURldi1EaXNwbGF5LURpc3BsYXktQWxsLSVlcGlkIS0lZWNpZCEtRGF0YVByYWN0aXRpb25lcnMtQmlnUXVlcnlcdTAwMjZ1dG1fY29udGVudD17ZGV2aWNlfS17YWRncm91cGlkfS17bmV0d29ya30te3RhcmdldGlkfS17bG9jX3BoeXNpY2FsX21zfS17Y2FtcGFpZ25pZH0iLCJwaWQiOiI3ZDcxMzMxZi00ODNhLTRkY2YtYTkwMC1lYWMyNjA3YjUxMGUiLCJhaSI6IjFhNjY4ZGE2LWY3NjEtNDAzZi1hMjY4LTU1MDNlOGQyYThhNyIsImMiOiIxYTE2Yzk5Mi1hNjJmLTQ3MzgtODllMS0xNmE2MTZlMTY2NjIiLCJhIjoiNDE5ZTgwMzUtZjhjMi00MTJjLTg4OWUtNGQ0NTIyODVjMGYxIiwicCI6ImRlZmF1bHRfY2FyZCIsInRpZCI6ImE4NjcwMWEwLTVhYWUtNDRmYS1iOWQyLWE5ZGNkNzQ3NjdlMiIsInRpZHMiOlsiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIl0sImNyIjoiOGFiZmNlNDAtYzAzZi00YmQ4LTljNzEtNTM1OGI0ZDMxNGQ0IiwidXMiOiI3ZDcxMzMxZi00ODNhLTRkY2YtYTkwMC1lYWMyNjA3YjUxMGU6YW5vbi00NWMwMmY0My1hZDQ0LTQ5YzEtODE0OC01NmQ3YTEzNjViZWYiLCJ0IjoxNzk1ODUwODQ2fX0.ct4cJZoDVpWqW_y3mfmh-ztdg1fot9NpIZg9dxYe8m8" target="_blank" rel="noopener sponsored">Learn More →</a></p>
+  </div>
+</div>
+
+
+  </div>
+
+</div></div><div class="new-bb-container pb-4 crayons-layout__comments-billboard" data-async-url="/koladev/creating-and-managing-tasks-with-asyncio-4kjl/bmar11/post_comments"><div>    <style>
+  .long-bb-body {
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
+  }
+  .long-bb-bottom {
+    height: 180px;
+    background: linear-gradient(to top, var(--card-bg), transparent);
+    margin-top: -180px;
+    position:relative;
+    z-index: 5;
+  }
+  :where(.crayons-layout__sidebar-left, .crayons-layout__sidebar-right),
+  :where(.crayons-layout__content, .crayons-layout__sidebar-left, .crayons-layout__sidebar-right, .sidebar-sticky-container) > :where(*) {
+    min-width: 0;
+  }
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c),
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c) > :where(*) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  :where(.crayons-bb--plain) {
+    display: flow-root;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.text-styles--billboard) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.billboard-shadow-host) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    isolation: isolate;
+    contain: layout style;
+  }
+  :where(.crayons-bb--plain, .text-styles--billboard:not(.popover-billboard__content)) {
+    overflow-x: clip;
+    overflow-clip-margin: 4px;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img, video, canvas, iframe) {
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img[width]:not([width='']), video[width]:not([width='']), img:not([height]), video:not([height]), img[height=''], video[height='']) {
+    height: auto;
+  }
+</style>
+
+  <div class="crayons-card crayons-card--secondary crayons-bb bb-placement js-billboard" style="overflow-y: revert;" data-display-unit="" data-id="264951" data-placement-area="post_comments" data-placement-hidden="true" data-viewer-country="US" data-anonymous-tracking-allowed="true" data-category-click="click" data-category-impression="impression" data-context-type="article" data-special="nothing" data-article-id="1959235" data-type-of="partner" data-is-billboard-visible="false">
+    <div class="crayons-bb__header relative">
+    <div class="flex">
+        <a href="/devteam" target="_blank" rel="noopener" class="flex" style="align-items: center;">
+          <img width="20" height="20" class="radius-default crayons-bb__image" src="https://media2.dev.to/dynamic/image/width=64,height=64,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Forganization%2Fprofile_image%2F1%2Fd908a186-5651-4a5a-9f76-15200bc6801f.jpg" alt="profile" loading="lazy">
+          <div class="crayons-bb__title ml-2">The DEV Team</div>
+        </a>
+        <span class="crayons-bb__indicator c-indicator c-indicator--subtle c-indicator--round fs-2xs fw-medium ml-2 py-1 px-2">Promoted</span>
+    </div>
+
+  <button id="sponsorship-dropdown-trigger-264951" aria-controls="sponsorship-dropdown-264951" aria-expanded="false" aria-haspopup="true" class="dropBtn crayons-bb__dropdown crayons-btn crayons-btn--s crayons-btn--ghost crayons-btn--icon" aria-label="Toggle dropdown menu" data-dropdown-initialized="true" data-initialized="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="ag1seyf869qn3e8m67p9ipls11umkzs5" class="crayons-icon pointer-events-none"><title id="ag1seyf869qn3e8m67p9ipls11umkzs5">Dropdown menu</title>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.25 12a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm5.25 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm3.75 1.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path>
+</svg>
+
+  </button>
+
+  <div id="sponsorship-dropdown-264951" class="crayons-dropdown bb-dropdown right-0">
+    <ul class="list-none m-0">
+        <li>
+          <a class="crayons-link crayons-link--block" href="/billboards">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zM11 7h2v2h-2V7zm0 4h2v6h-2v-6z"></path>
+</svg>
+
+            What's a billboard?
+          </a>
+        </li>
+      <li>
+        <a class="crayons-link crayons-link--block" href="/settings/customization#sponsors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M3.34 16.9999C2.91727 16.2689 2.58866 15.4874 2.362 14.6739C2.85531 14.423 3.26959 14.0406 3.55903 13.5688C3.84846 13.0971 4.00176 12.5545 4.00197 12.0011C4.00218 11.4476 3.84928 10.9049 3.5602 10.4329C3.27112 9.961 2.85712 9.57821 2.364 9.32694C2.81604 7.69243 3.67673 6.1999 4.865 4.98994C5.32909 5.29167 5.86762 5.45911 6.42098 5.47373C6.97434 5.48834 7.52095 5.34958 8.00033 5.07278C8.47971 4.79598 8.87315 4.39194 9.13713 3.90539C9.4011 3.41883 9.52531 2.86872 9.496 2.31594C11.1381 1.89157 12.8612 1.89226 14.503 2.31795C14.474 2.87071 14.5984 3.42073 14.8626 3.90715C15.1268 4.39357 15.5204 4.79742 15.9998 5.07401C16.4793 5.35059 17.0259 5.48913 17.5793 5.4743C18.1326 5.45946 18.671 5.29183 19.135 4.98994C19.714 5.57994 20.228 6.25095 20.66 6.99995C21.093 7.74895 21.417 8.52995 21.638 9.32595C21.1447 9.57685 20.7304 9.95932 20.441 10.4311C20.1515 10.9028 19.9982 11.4454 19.998 11.9988C19.9978 12.5523 20.1507 13.095 20.4398 13.5669C20.7289 14.0389 21.1429 14.4217 21.636 14.6729C21.184 16.3075 20.3233 17.8 19.135 19.0099C18.6709 18.7082 18.1324 18.5408 17.579 18.5262C17.0257 18.5115 16.479 18.6503 15.9997 18.9271C15.5203 19.2039 15.1268 19.6079 14.8629 20.0945C14.5989 20.5811 14.4747 21.1312 14.504 21.6839C12.8619 22.1083 11.1388 22.1076 9.497 21.6819C9.52605 21.1292 9.4016 20.5792 9.13742 20.0927C8.87324 19.6063 8.47964 19.2025 8.00017 18.9259C7.5207 18.6493 6.97405 18.5108 6.42073 18.5256C5.8674 18.5404 5.32896 18.7081 4.865 19.0099C4.27399 18.4069 3.76159 17.7315 3.34 16.9999ZM9 17.1959C10.0656 17.8106 10.8668 18.797 11.25 19.9659C11.749 20.0129 12.25 20.0139 12.749 19.9669C13.1324 18.7978 13.934 17.8114 15 17.1969C16.0652 16.5806 17.3205 16.3794 18.525 16.6319C18.815 16.2239 19.065 15.7889 19.273 15.3339C18.4524 14.4174 17.9991 13.2302 18 11.9999C18 10.7399 18.47 9.56295 19.273 8.66595C19.0635 8.21109 18.8125 7.77658 18.523 7.36795C17.3193 7.62025 16.0648 7.41942 15 6.80395C13.9344 6.18932 13.1332 5.20293 12.75 4.03394C12.251 3.98694 11.75 3.98594 11.251 4.03294C10.8676 5.20209 10.066 6.1885 9 6.80295C7.93478 7.41926 6.67948 7.62046 5.475 7.36795C5.18556 7.77623 4.93513 8.21081 4.727 8.66595C5.54757 9.5825 6.00088 10.7697 6 11.9999C6 13.2599 5.53 14.4369 4.727 15.3339C4.93647 15.7888 5.18754 16.2233 5.477 16.6319C6.68072 16.3796 7.93521 16.5805 9 17.1959ZM12 14.9999C11.2044 14.9999 10.4413 14.6839 9.87868 14.1213C9.31607 13.5587 9 12.7956 9 11.9999C9 11.2043 9.31607 10.4412 9.87868 9.87862C10.4413 9.31602 11.2044 8.99995 12 8.99995C12.7956 8.99995 13.5587 9.31602 14.1213 9.87862C14.6839 10.4412 15 11.2043 15 11.9999C15 12.7956 14.6839 13.5587 14.1213 14.1213C13.5587 14.6839 12.7956 14.9999 12 14.9999ZM12 12.9999C12.2652 12.9999 12.5196 12.8946 12.7071 12.7071C12.8946 12.5195 13 12.2652 13 11.9999C13 11.7347 12.8946 11.4804 12.7071 11.2928C12.5196 11.1053 12.2652 10.9999 12 10.9999C11.7348 10.9999 11.4804 11.1053 11.2929 11.2928C11.1054 11.4804 11 11.7347 11 11.9999C11 12.2652 11.1054 12.5195 11.2929 12.7071C11.4804 12.8946 11.7348 12.9999 12 12.9999Z" fill="black"></path>
+</svg>
+
+          Manage preferences
+        </a>
+      </li>
+      <hr>
+      <li>
+        <a class="crayons-link crayons-link--block" href="/report-abuse?billboard=264951">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M12.382 3a1 1 0 0 1 .894.553L14 5h6a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6.382a1 1 0 0 1-.894-.553L12 16H5v6H3V3h9.382Zm-.618 2H5v9h8.236l1 2H19V7h-6.236l-1-2Z"></path>
+</svg>
+
+          Report billboard
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+    <div class="p-1 pt-3 text-styles text-styles--billboard">
+      <p><a href="https://dev.to/googleai/why-your-ai-agent-keeps-forgetting-and-getting-slower-4-memory-options-and-3-context-fixes-2e02?bb=264951"><img src="https://media2.dev.to/dynamic/image/width=775%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fimg.youtube.com%2Fvi%2FRvJ6UpR2oj8%2Fmaxresdefault.jpg" alt="AI Agent Clinic episode thumbnail" width="1280" height="720" loading="lazy"></a></p>
+<h2>  <a name="why-your-ai-agent-keeps-forgetting-and-getting-slower-4-memory-options-and-3-context-fixes" href="#why-your-ai-agent-keeps-forgetting-and-getting-slower-4-memory-options-and-3-context-fixes">  </a>  <a href="https://dev.to/googleai/why-your-ai-agent-keeps-forgetting-and-getting-slower-4-memory-options-and-3-context-fixes-2e02?bb=264951">Why Your AI Agent Keeps Forgetting (and Getting Slower): 4 Memory Options and 3 Context Fixes</a>
+</h2>
+<p>Most AI agents have two memory problems: they forget what a user told them last week, and every turn costs more than the one before.</p>
+<p>In this episode of AI Agent Clinic, Google Cloud engineer Laxmi Harikumar and developer Miles Libbey compare 4 ways to give an agent memory and 3 fixes for keeping context small, using an agent built with Agent Development Kit (ADK).</p>
+<p><a href="https://dev.to/googleai/why-your-ai-agent-keeps-forgetting-and-getting-slower-4-memory-options-and-3-context-fixes-2e02?bb=264951" class="crayons-btn crayons-btn--primary" role="button">Read more →</a></p>
+    </div>
+  </div>
+
+</div></div>
+              
+          </div>
+
+          <!-- Bottom content skipped via SKIP_BOTTOM_CONTENT config -->
+      </div>
+    </main>
+
+    <aside class="crayons-layout__sidebar-right" aria-label="Author details">
+      <div class="crayons-article-sticky grid gap-4 pb-4 break-word" id="article-show-primary-sticky-nav">
+  <div class="crayons-card crayons-card--secondary branded-7 p-4 pt-0 gap-4 grid" style="border-top-color: #4600b2;">
+    <div class="-mt-4">
+  <a href="/koladev" class="flex">
+    <span class="crayons-avatar crayons-avatar--xl  mr-2 shrink-0">
+      <img src="https://media2.dev.to/dynamic/image/width=90,height=90,fit=cover,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Fuser%2Fprofile_image%2F282902%2F5069e55c-cd15-40df-9b7d-11c1b1d10d4b.jpg" class="crayons-avatar__image" alt="" loading="lazy">
+    </span>
+    <span class="crayons-link crayons-subtitle-2 mt-5">
+      Mangabo Kolawole
+      <img class="subscription-icon" src="https://assets.dev.to/assets/subscription-icon-805dfa7ac7dd660f07ed8d654877270825b07a92a03841aa99a1093bd00431b2.png">
+      
+    </span>
+  </a>
+</div>
+
+<div class="print-hidden">
+  <button name="button" type="button" data-info="{&quot;className&quot;:&quot;User&quot;,&quot;style&quot;:&quot;&quot;,&quot;id&quot;:282902,&quot;name&quot;:&quot;Mangabo Kolawole&quot;}" class="crayons-btn follow-action-button whitespace-nowrap w-100 follow-user" aria-label="Follow user: Mangabo Kolawole" aria-pressed="false" data-fetched="fetched">Follow</button>
+</div>
+  <div class="color-base-70">
+    Software Engineer | Technical Writer | Book Author
+  </div>
+
+  <div class="user-metadata-details">
+    <ul class="user-metadata-details-inner">
+        <li>
+          <div class="key">
+            Location
+          </div>
+          <div class="value">
+            Remote
+          </div>
+        </li>
+          <li>
+            <div class="key">
+              Education
+            </div>
+            <div class="value">
+              Studied CS 
+            </div>
+          </li>
+          <li>
+            <div class="key">
+              Work
+            </div>
+            <div class="value">
+              Software Engineer
+            </div>
+          </li>
+      <li>
+        <div class="key">
+          Joined
+        </div>
+        <div class="value">
+          <time datetime="2019-11-30T17:07:55Z" class="date">Nov 30, 2019</time>
+        </div>
+      </li>
+    </ul>
+  </div>
+
+  </div>
+
+      <div class="crayons-card crayons-card--secondary">
+        <header class="crayons-card__header">
+          <h3 class="crayons-subtitle-3">
+            More from <a href="/koladev">Mangabo Kolawole</a>
+          </h3>
+        </header>
+        <div>
+            <a class="crayons-link crayons-link--contentful" href="/koladev/i-spent-months-building-a-financial-reconciliation-engine-that-processes-10-million-records-in-20o4">
+              I Spent Months Building a Financial Reconciliation Engine That Processes 10 Million Records in Under Five Minutes
+              <div class="crayons-link__secondary -ml-1">
+                  <span class="mr-1"><span class="opacity-50">#</span>architecture</span>
+                  <span class="mr-1"><span class="opacity-50">#</span>beginners</span>
+                  <span class="mr-1"><span class="opacity-50">#</span>go</span>
+                  <span class="mr-1"><span class="opacity-50">#</span>programming</span>
+              </div>
+            </a>
+            <a class="crayons-link crayons-link--contentful" href="/koladev/i-am-not-a-designer-but-let-me-tell-you-something-about-product-experience-21jh">
+              I am not a designer, but let me tell you something about product experience
+              <div class="crayons-link__secondary -ml-1">
+                  <span class="mr-1"><span class="opacity-50">#</span>productivity</span>
+                  <span class="mr-1"><span class="opacity-50">#</span>beginners</span>
+                  <span class="mr-1"><span class="opacity-50">#</span>career</span>
+                  <span class="mr-1"><span class="opacity-50">#</span>programming</span>
+              </div>
+            </a>
+        </div>
+      </div>
+</div>
+
+  <div class="crayons-article-sticky grid gap-4 break-word bb-shuffle-group js-bb-shuffle-group" data-shuffled="true">
+      <div class="grid gap-4 sidebar-bb" data-async-url="/koladev/creating-and-managing-tasks-with-asyncio-4kjl/bmar11/post_sidebar"><div>    <style>
+  .long-bb-body {
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
+  }
+  .long-bb-bottom {
+    height: 180px;
+    background: linear-gradient(to top, var(--card-bg), transparent);
+    margin-top: -180px;
+    position:relative;
+    z-index: 5;
+  }
+  :where(.crayons-layout__sidebar-left, .crayons-layout__sidebar-right),
+  :where(.crayons-layout__content, .crayons-layout__sidebar-left, .crayons-layout__sidebar-right, .sidebar-sticky-container) > :where(*) {
+    min-width: 0;
+  }
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c),
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c) > :where(*) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  :where(.crayons-bb--plain) {
+    display: flow-root;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.text-styles--billboard) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.billboard-shadow-host) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    isolation: isolate;
+    contain: layout style;
+  }
+  :where(.crayons-bb--plain, .text-styles--billboard:not(.popover-billboard__content)) {
+    overflow-x: clip;
+    overflow-clip-margin: 4px;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img, video, canvas, iframe) {
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img[width]:not([width='']), video[width]:not([width='']), img:not([height]), video:not([height]), img[height=''], video[height='']) {
+    height: auto;
+  }
+</style>
+
+  <div class="crayons-card crayons-card--secondary crayons-bb bb-placement js-billboard" style="overflow-y: revert;" data-display-unit="" data-id="265015" data-placement-area="post_sidebar" data-placement-hidden="true" data-viewer-country="US" data-anonymous-tracking-allowed="true" data-category-click="click" data-category-impression="impression" data-context-type="article" data-special="nothing" data-article-id="1959235" data-type-of="in_house" data-is-billboard-visible="false">
+    <div class="crayons-bb__header relative">
+    <div class="crayons-bb__title">Developer Census</div>
+
+  <button id="sponsorship-dropdown-trigger-265015" aria-controls="sponsorship-dropdown-265015" aria-expanded="false" aria-haspopup="true" class="dropBtn crayons-bb__dropdown crayons-btn crayons-btn--s crayons-btn--ghost crayons-btn--icon" aria-label="Toggle dropdown menu" data-dropdown-initialized="true" data-initialized="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="aktivd234td5xfhaszdxk5qf3hracg2" class="crayons-icon pointer-events-none"><title id="aktivd234td5xfhaszdxk5qf3hracg2">Dropdown menu</title>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.25 12a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm5.25 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm3.75 1.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path>
+</svg>
+
+  </button>
+
+  <div id="sponsorship-dropdown-265015" class="crayons-dropdown bb-dropdown right-0">
+    <ul class="list-none m-0">
+        <li>
+          <a class="crayons-link crayons-link--block" href="/billboards">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zM11 7h2v2h-2V7zm0 4h2v6h-2v-6z"></path>
+</svg>
+
+            What's a billboard?
+          </a>
+        </li>
+      <li>
+        <a class="crayons-link crayons-link--block" href="/settings/customization#sponsors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M3.34 16.9999C2.91727 16.2689 2.58866 15.4874 2.362 14.6739C2.85531 14.423 3.26959 14.0406 3.55903 13.5688C3.84846 13.0971 4.00176 12.5545 4.00197 12.0011C4.00218 11.4476 3.84928 10.9049 3.5602 10.4329C3.27112 9.961 2.85712 9.57821 2.364 9.32694C2.81604 7.69243 3.67673 6.1999 4.865 4.98994C5.32909 5.29167 5.86762 5.45911 6.42098 5.47373C6.97434 5.48834 7.52095 5.34958 8.00033 5.07278C8.47971 4.79598 8.87315 4.39194 9.13713 3.90539C9.4011 3.41883 9.52531 2.86872 9.496 2.31594C11.1381 1.89157 12.8612 1.89226 14.503 2.31795C14.474 2.87071 14.5984 3.42073 14.8626 3.90715C15.1268 4.39357 15.5204 4.79742 15.9998 5.07401C16.4793 5.35059 17.0259 5.48913 17.5793 5.4743C18.1326 5.45946 18.671 5.29183 19.135 4.98994C19.714 5.57994 20.228 6.25095 20.66 6.99995C21.093 7.74895 21.417 8.52995 21.638 9.32595C21.1447 9.57685 20.7304 9.95932 20.441 10.4311C20.1515 10.9028 19.9982 11.4454 19.998 11.9988C19.9978 12.5523 20.1507 13.095 20.4398 13.5669C20.7289 14.0389 21.1429 14.4217 21.636 14.6729C21.184 16.3075 20.3233 17.8 19.135 19.0099C18.6709 18.7082 18.1324 18.5408 17.579 18.5262C17.0257 18.5115 16.479 18.6503 15.9997 18.9271C15.5203 19.2039 15.1268 19.6079 14.8629 20.0945C14.5989 20.5811 14.4747 21.1312 14.504 21.6839C12.8619 22.1083 11.1388 22.1076 9.497 21.6819C9.52605 21.1292 9.4016 20.5792 9.13742 20.0927C8.87324 19.6063 8.47964 19.2025 8.00017 18.9259C7.5207 18.6493 6.97405 18.5108 6.42073 18.5256C5.8674 18.5404 5.32896 18.7081 4.865 19.0099C4.27399 18.4069 3.76159 17.7315 3.34 16.9999ZM9 17.1959C10.0656 17.8106 10.8668 18.797 11.25 19.9659C11.749 20.0129 12.25 20.0139 12.749 19.9669C13.1324 18.7978 13.934 17.8114 15 17.1969C16.0652 16.5806 17.3205 16.3794 18.525 16.6319C18.815 16.2239 19.065 15.7889 19.273 15.3339C18.4524 14.4174 17.9991 13.2302 18 11.9999C18 10.7399 18.47 9.56295 19.273 8.66595C19.0635 8.21109 18.8125 7.77658 18.523 7.36795C17.3193 7.62025 16.0648 7.41942 15 6.80395C13.9344 6.18932 13.1332 5.20293 12.75 4.03394C12.251 3.98694 11.75 3.98594 11.251 4.03294C10.8676 5.20209 10.066 6.1885 9 6.80295C7.93478 7.41926 6.67948 7.62046 5.475 7.36795C5.18556 7.77623 4.93513 8.21081 4.727 8.66595C5.54757 9.5825 6.00088 10.7697 6 11.9999C6 13.2599 5.53 14.4369 4.727 15.3339C4.93647 15.7888 5.18754 16.2233 5.477 16.6319C6.68072 16.3796 7.93521 16.5805 9 17.1959ZM12 14.9999C11.2044 14.9999 10.4413 14.6839 9.87868 14.1213C9.31607 13.5587 9 12.7956 9 11.9999C9 11.2043 9.31607 10.4412 9.87868 9.87862C10.4413 9.31602 11.2044 8.99995 12 8.99995C12.7956 8.99995 13.5587 9.31602 14.1213 9.87862C14.6839 10.4412 15 11.2043 15 11.9999C15 12.7956 14.6839 13.5587 14.1213 14.1213C13.5587 14.6839 12.7956 14.9999 12 14.9999ZM12 12.9999C12.2652 12.9999 12.5196 12.8946 12.7071 12.7071C12.8946 12.5195 13 12.2652 13 11.9999C13 11.7347 12.8946 11.4804 12.7071 11.2928C12.5196 11.1053 12.2652 10.9999 12 10.9999C11.7348 10.9999 11.4804 11.1053 11.2929 11.2928C11.1054 11.4804 11 11.7347 11 11.9999C11 12.2652 11.1054 12.5195 11.2929 12.7071C11.4804 12.8946 11.7348 12.9999 12 12.9999Z" fill="black"></path>
+</svg>
+
+          Manage preferences
+        </a>
+      </li>
+      <hr>
+      <li>
+        <a class="crayons-link crayons-link--block" href="/report-abuse?billboard=265015">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M12.382 3a1 1 0 0 1 .894.553L14 5h6a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6.382a1 1 0 0 1-.894-.553L12 16H5v6H3V3h9.382Zm-.618 2H5v9h8.236l1 2H19V7h-6.236l-1-2Z"></path>
+</svg>
+
+          Report billboard
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+    <div class="p-1 pt-3 text-styles text-styles--billboard">
+      <style>
+*{box-sizing:border-box}
+img[alt="MLH + DEV Developer Census"]{filter:drop-shadow(3px 0 0 #fff) drop-shadow(-3px 0 0 #fff) drop-shadow(0 3px 0 #fff) drop-shadow(0 -3px 0 #fff)}
+.w{--navy:#012A60;--red:#F41A18;--blue:#0049C2;--yellow:#FFC400;container-type:inline-size;padding:0 12px 12px 0}
+.c{background:var(--navy);color:#fff;border-radius:16px;padding:20px;box-shadow:4px 4px 0 var(--red),8px 8px 0 var(--blue),12px 12px 0 var(--yellow);display:grid;gap:16px}
+.logo{width:150px;height:auto;display:block}
+h3{margin:0;font-size:1.35rem;line-height:1.2;font-weight:800;color:#fff}
+.sub{margin:0;color:#c9d6ef;font-size:.95rem;line-height:1.45}
+.list{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.list li{background:#fff;color:var(--navy);border-radius:10px;padding:9px 12px;font-weight:700;font-size:.95rem;border-left:6px solid var(--k);display:flex;gap:10px;align-items:center}
+.list li span{margin-left:auto;font-size:.68rem;letter-spacing:.06em;font-weight:800;background:#eef2f8;border-radius:999px;padding:3px 8px;white-space:nowrap}
+.cta{display:inline-flex;align-items:center;justify-content:center;gap:8px;background:var(--yellow);color:var(--navy);font-weight:800;font-size:1rem;text-decoration:none;padding:12px 18px;border-radius:10px;box-shadow:0 4px 0 #b88d00}
+.cta:hover{transform:translateY(2px);box-shadow:0 2px 0 #b88d00}
+.meta{font-size:.84rem;color:#c9d6ef}.meta b{color:#fff}
+.row{display:flex;align-items:center;justify-content:space-between;gap:12px 18px;flex-wrap:wrap}
+.cta{width:100%}
+</style>
+<div class="w"><div class="c">
+ <img class="logo" src="https://media2.dev.to/dynamic/image/width=880%2Cheight=%2Cfit=scale-down%2Cgravity=auto%2Cformat=auto/https%3A%2F%2Fdev-to-uploads.s3.us-east-2.amazonaws.com%2Fuploads%2Farticles%2Fzpgpsy55w250i7csmjpc.png" alt="MLH + DEV Developer Census" width="1200" height="662" loading="lazy">
+ <h3>Take the Developer Census for a chance to win a laptop</h3>
+ <ul class="list">
+  <li style="--k:var(--red)">💻 Laptop <span>1 WINNER</span>
+</li>
+  <li style="--k:var(--blue)">🎁 $100 Amazon voucher <span>5 WINNERS</span>
+</li>
+  <li style="--k:var(--yellow)">👕 MLH + DEV swag <span>10 WINNERS</span>
+</li>
+ </ul>
+ <a class="cta" href="https://link.dev.to/census?bb=265015" target="_blank" rel="noopener">Take the census →</a>
+ <span class="meta">⏳ <b>30–35 minutes</b> · open to every developer</span>
+</div></div>
+
+    </div>
+  </div>
+
+</div></div>
+      <div class="grid gap-4 sidebar-bb" data-async-url="/bmar11/post_sidebar_secondary"><div>    <style>
+  .long-bb-body {
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
+  }
+  .long-bb-bottom {
+    height: 180px;
+    background: linear-gradient(to top, var(--card-bg), transparent);
+    margin-top: -180px;
+    position:relative;
+    z-index: 5;
+  }
+  :where(.crayons-layout__sidebar-left, .crayons-layout__sidebar-right),
+  :where(.crayons-layout__content, .crayons-layout__sidebar-left, .crayons-layout__sidebar-right, .sidebar-sticky-container) > :where(*) {
+    min-width: 0;
+  }
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c),
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c) > :where(*) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  :where(.crayons-bb--plain) {
+    display: flow-root;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.text-styles--billboard) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.billboard-shadow-host) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    isolation: isolate;
+    contain: layout style;
+  }
+  :where(.crayons-bb--plain, .text-styles--billboard:not(.popover-billboard__content)) {
+    overflow-x: clip;
+    overflow-clip-margin: 4px;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img, video, canvas, iframe) {
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img[width]:not([width='']), video[width]:not([width='']), img:not([height]), video:not([height]), img[height=''], video[height='']) {
+    height: auto;
+  }
+</style>
+
+  <div class="crayons-bb--plain" style="" data-display-unit="" data-id="264414" data-placement-area="post_sidebar_secondary" data-viewer-country="US" data-anonymous-tracking-allowed="true" data-category-click="click" data-category-impression="impression" data-context-type="article" data-special="nothing" data-article-id="1959235" data-type-of="partner" data-is-billboard-visible="true" data-impression-recorded="true" data-polling-interval-id="48" data-event-id="1220710647">
+      <div class="dailydev-ad-slot crayons-card crayons-card--secondary crayons-bb bb-placement" style="" data-initialized="true">
+  <div class="crayons-bb__header relative">
+    <div class="flex">
+      <a class="dd-adv-link flex" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiODFmOWZiMWItZWJiZC00MzI4LTlhOGMtZmFmYTQ0MzI2MjY5IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvYXBwbGljYXRpb24tZGV2ZWxvcG1lbnQ_dXRtX3NvdXJjZT1EYWlseURldlx1MDAyNnV0bV9tZWRpdW09ZGlzcGxheVx1MDAyNnV0bV9jYW1wYWlnbj1DbG91ZC1TUy1EUi1HQ1AtMTcxMzY1OC1HQ1AtRFItTkEtVVMtZW4tRGFpbHlEZXYtRGlzcGxheS1EaXNwbGF5LUFsbC0lZXBpZCEtJWVjaWQhLVdlYkRldlx1MDAyNnV0bV9jb250ZW50PXtkZXZpY2V9LXthZGdyb3VwaWR9LXtuZXR3b3JrfS17dGFyZ2V0aWR9LXtsb2NfcGh5c2ljYWxfbXN9LXtjYW1wYWlnbmlkfSIsInBpZCI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZSIsImFpIjoiMWE2NjhkYTYtZjc2MS00MDNmLWEyNjgtNTUwM2U4ZDJhOGE3IiwiYyI6IjFhMTZjOTkyLWE2MmYtNDczOC04OWUxLTE2YTYxNmUxNjY2MiIsImEiOiI0MTllODAzNS1mOGMyLTQxMmMtODg5ZS00ZDQ1MjI4NWMwZjEiLCJwIjoiZGVmYXVsdF9jYXJkIiwidGlkIjoiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIiwidGlkcyI6WyJhODY3MDFhMC01YWFlLTQ0ZmEtYjlkMi1hOWRjZDc0NzY3ZTIiXSwiY3IiOiJmNWE1OWI1MS0xMWM5LTRlNjktOWJjNC1iYTBlNjg5MmRhOGYiLCJ1cyI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZTphbm9uLTQ1YzAyZjQzLWFkNDQtNDljMS04MTQ4LTU2ZDdhMTM2NWJlZiIsInQiOjE3OTU4NTA4NDZ9fQ.bCofn6hfIhk8rz5vmBw5f3pH4I8HhDcLTpvSAJEID9s" target="_blank" rel="noopener sponsored" style="align-items: center;">
+        <img class="dd-advertiser-logo radius-default crayons-bb__image" width="20" height="20" alt="Google Cloud" loading="lazy" style="display: none;" src="https://media.daily.dev/image/upload/s--eRXwiRwz--/f_auto/v1784479745/a/organization_logo_admin_1a461978-3a73-4e84-9593-382f949a1db2_1784479744996">
+        <div class="dd-advertiser-name crayons-bb__title ml-2">Google Cloud</div>
+      </a>
+      <span class="crayons-bb__indicator c-indicator c-indicator--subtle c-indicator--round fs-2xs fw-medium ml-2 py-1 px-2">Promoted</span>
+    </div>
+  </div>
+
+  <div class="p-1 pt-3 text-styles text-styles--billboard">
+    <p class="dd-ad-img-wrap" style="">
+      <a class="dd-ad-link" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiODFmOWZiMWItZWJiZC00MzI4LTlhOGMtZmFmYTQ0MzI2MjY5IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvYXBwbGljYXRpb24tZGV2ZWxvcG1lbnQ_dXRtX3NvdXJjZT1EYWlseURldlx1MDAyNnV0bV9tZWRpdW09ZGlzcGxheVx1MDAyNnV0bV9jYW1wYWlnbj1DbG91ZC1TUy1EUi1HQ1AtMTcxMzY1OC1HQ1AtRFItTkEtVVMtZW4tRGFpbHlEZXYtRGlzcGxheS1EaXNwbGF5LUFsbC0lZXBpZCEtJWVjaWQhLVdlYkRldlx1MDAyNnV0bV9jb250ZW50PXtkZXZpY2V9LXthZGdyb3VwaWR9LXtuZXR3b3JrfS17dGFyZ2V0aWR9LXtsb2NfcGh5c2ljYWxfbXN9LXtjYW1wYWlnbmlkfSIsInBpZCI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZSIsImFpIjoiMWE2NjhkYTYtZjc2MS00MDNmLWEyNjgtNTUwM2U4ZDJhOGE3IiwiYyI6IjFhMTZjOTkyLWE2MmYtNDczOC04OWUxLTE2YTYxNmUxNjY2MiIsImEiOiI0MTllODAzNS1mOGMyLTQxMmMtODg5ZS00ZDQ1MjI4NWMwZjEiLCJwIjoiZGVmYXVsdF9jYXJkIiwidGlkIjoiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIiwidGlkcyI6WyJhODY3MDFhMC01YWFlLTQ0ZmEtYjlkMi1hOWRjZDc0NzY3ZTIiXSwiY3IiOiJmNWE1OWI1MS0xMWM5LTRlNjktOWJjNC1iYTBlNjg5MmRhOGYiLCJ1cyI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZTphbm9uLTQ1YzAyZjQzLWFkNDQtNDljMS04MTQ4LTU2ZDdhMTM2NWJlZiIsInQiOjE3OTU4NTA4NDZ9fQ.bCofn6hfIhk8rz5vmBw5f3pH4I8HhDcLTpvSAJEID9s" target="_blank" rel="noopener sponsored">
+        <img class="dd-ad-img" alt="Custom VMs From 1 to 96 vCPUs With 99.95% Uptime" loading="lazy" src="https://media.daily.dev/image/upload/s--oAyMfXH6--/f_auto/v1784623078/a/1a668da6-f761-403f-a268-5503e8d2a8a7_1784623077903_banner" style="display: none;">
+      </a>
+    </p>
+    <h2><a class="dd-ad-link dd-ad-headline" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiODFmOWZiMWItZWJiZC00MzI4LTlhOGMtZmFmYTQ0MzI2MjY5IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvYXBwbGljYXRpb24tZGV2ZWxvcG1lbnQ_dXRtX3NvdXJjZT1EYWlseURldlx1MDAyNnV0bV9tZWRpdW09ZGlzcGxheVx1MDAyNnV0bV9jYW1wYWlnbj1DbG91ZC1TUy1EUi1HQ1AtMTcxMzY1OC1HQ1AtRFItTkEtVVMtZW4tRGFpbHlEZXYtRGlzcGxheS1EaXNwbGF5LUFsbC0lZXBpZCEtJWVjaWQhLVdlYkRldlx1MDAyNnV0bV9jb250ZW50PXtkZXZpY2V9LXthZGdyb3VwaWR9LXtuZXR3b3JrfS17dGFyZ2V0aWR9LXtsb2NfcGh5c2ljYWxfbXN9LXtjYW1wYWlnbmlkfSIsInBpZCI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZSIsImFpIjoiMWE2NjhkYTYtZjc2MS00MDNmLWEyNjgtNTUwM2U4ZDJhOGE3IiwiYyI6IjFhMTZjOTkyLWE2MmYtNDczOC04OWUxLTE2YTYxNmUxNjY2MiIsImEiOiI0MTllODAzNS1mOGMyLTQxMmMtODg5ZS00ZDQ1MjI4NWMwZjEiLCJwIjoiZGVmYXVsdF9jYXJkIiwidGlkIjoiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIiwidGlkcyI6WyJhODY3MDFhMC01YWFlLTQ0ZmEtYjlkMi1hOWRjZDc0NzY3ZTIiXSwiY3IiOiJmNWE1OWI1MS0xMWM5LTRlNjktOWJjNC1iYTBlNjg5MmRhOGYiLCJ1cyI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZTphbm9uLTQ1YzAyZjQzLWFkNDQtNDljMS04MTQ4LTU2ZDdhMTM2NWJlZiIsInQiOjE3OTU4NTA4NDZ9fQ.bCofn6hfIhk8rz5vmBw5f3pH4I8HhDcLTpvSAJEID9s" target="_blank" rel="noopener sponsored">Custom VMs From 1 to 96 vCPUs With 99.95% Uptime</a></h2>
+    
+    <p class="dd-ad-subtext fs-s color-base-70">Run VMs on high-performance and reliable cloud infrastructure. Choose from preset or custom machine types for web servers, databases, and applications that fuel your agents.</p>
+    <p><a class="dd-ad-link dd-ad-cta crayons-btn crayons-btn--primary" role="button" href="https://adsapi.daily.dev/v1/publishers/c?id=eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJPYmplY3QiOnsiY3BjIjoiMCIsImVjIjoiMCIsImJtIjoib2xkbG9naWMiLCJpIjoiODFmOWZiMWItZWJiZC00MzI4LTlhOGMtZmFmYTQ0MzI2MjY5IiwidSI6Imh0dHBzOi8vY2xvdWQuZ29vZ2xlLmNvbS91c2UtY2FzZXMvYXBwbGljYXRpb24tZGV2ZWxvcG1lbnQ_dXRtX3NvdXJjZT1EYWlseURldlx1MDAyNnV0bV9tZWRpdW09ZGlzcGxheVx1MDAyNnV0bV9jYW1wYWlnbj1DbG91ZC1TUy1EUi1HQ1AtMTcxMzY1OC1HQ1AtRFItTkEtVVMtZW4tRGFpbHlEZXYtRGlzcGxheS1EaXNwbGF5LUFsbC0lZXBpZCEtJWVjaWQhLVdlYkRldlx1MDAyNnV0bV9jb250ZW50PXtkZXZpY2V9LXthZGdyb3VwaWR9LXtuZXR3b3JrfS17dGFyZ2V0aWR9LXtsb2NfcGh5c2ljYWxfbXN9LXtjYW1wYWlnbmlkfSIsInBpZCI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZSIsImFpIjoiMWE2NjhkYTYtZjc2MS00MDNmLWEyNjgtNTUwM2U4ZDJhOGE3IiwiYyI6IjFhMTZjOTkyLWE2MmYtNDczOC04OWUxLTE2YTYxNmUxNjY2MiIsImEiOiI0MTllODAzNS1mOGMyLTQxMmMtODg5ZS00ZDQ1MjI4NWMwZjEiLCJwIjoiZGVmYXVsdF9jYXJkIiwidGlkIjoiYTg2NzAxYTAtNWFhZS00NGZhLWI5ZDItYTlkY2Q3NDc2N2UyIiwidGlkcyI6WyJhODY3MDFhMC01YWFlLTQ0ZmEtYjlkMi1hOWRjZDc0NzY3ZTIiXSwiY3IiOiJmNWE1OWI1MS0xMWM5LTRlNjktOWJjNC1iYTBlNjg5MmRhOGYiLCJ1cyI6IjdkNzEzMzFmLTQ4M2EtNGRjZi1hOTAwLWVhYzI2MDdiNTEwZTphbm9uLTQ1YzAyZjQzLWFkNDQtNDljMS04MTQ4LTU2ZDdhMTM2NWJlZiIsInQiOjE3OTU4NTA4NDZ9fQ.bCofn6hfIhk8rz5vmBw5f3pH4I8HhDcLTpvSAJEID9s" target="_blank" rel="noopener sponsored">Learn More →</a></p>
+  </div>
+</div>
+
+
+  </div>
+
+</div></div>
+  </div>
+
+
+    </aside>
+  </div>
+
+  <div class="mod-actions-menu print-hidden"></div>
+  <div data-testid="unpublish-post-modal-container" class="unpublish-post-modal-container hidden"></div>
+
+  <div class="fullscreen-code js-fullscreen-code"></div>
+    
+
+
+
+  
+    <div class="js-billboard-container pb-4 crayons-layout__comments-billboard" data-async-url="/koladev/creating-and-managing-tasks-with-asyncio-4kjl/bmar11/post_fixed_bottom"><div>    <style>
+  .long-bb-body {
+    max-height: calc(100vh - 200px);
+    overflow: hidden;
+  }
+  .long-bb-bottom {
+    height: 180px;
+    background: linear-gradient(to top, var(--card-bg), transparent);
+    margin-top: -180px;
+    position:relative;
+    z-index: 5;
+  }
+  :where(.crayons-layout__sidebar-left, .crayons-layout__sidebar-right),
+  :where(.crayons-layout__content, .crayons-layout__sidebar-left, .crayons-layout__sidebar-right, .sidebar-sticky-container) > :where(*) {
+    min-width: 0;
+  }
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c),
+  :where(.bb-shuffle-group, .crayons-article-sticky, .crayons-layout__comments-billboard, .js-bb-c, .js-billboard-container, .new-bb-container, .sidebar-bb, .below-post-bb, .feed-bb-c) > :where(*) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) {
+    min-width: 0;
+    overflow-wrap: break-word;
+  }
+  :where(.crayons-bb--plain) {
+    display: flow-root;
+    position: relative;
+    box-sizing: border-box;
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.text-styles--billboard) {
+    min-width: 0;
+    max-width: 100%;
+  }
+  :where(.billboard-shadow-host) {
+    display: block;
+    min-width: 0;
+    max-width: 100%;
+    isolation: isolate;
+    contain: layout style;
+  }
+  :where(.crayons-bb--plain, .text-styles--billboard:not(.popover-billboard__content)) {
+    overflow-x: clip;
+    overflow-clip-margin: 4px;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img, video, canvas, iframe) {
+    max-width: 100%;
+  }
+  :where([data-display-unit]:not([data-context-type='embed'])) :where(img[width]:not([width='']), video[width]:not([width='']), img:not([height]), video:not([height]), img[height=''], video[height='']) {
+    height: auto;
+  }
+</style>
+
+  <div class="crayons-card crayons-card--secondary crayons-bb popover-billboard crayons-story__billboard js-billboard fixed bottom-0 left-0 right-0 popover-billboard--menuopenupwards" style="" data-display-unit="" data-id="239336" data-placement-area="post_fixed_bottom" data-viewer-country="US" data-anonymous-tracking-allowed="true" data-category-click="click" data-category-impression="impression" data-context-type="article" data-dismissal-sku="" data-special="nothing" data-browser-context="desktop" data-article-id="1959235" data-type-of="in_house" data-is-billboard-visible="true" data-impression-recorded="true" data-polling-interval-id="52" data-event-id="1220710648">
+    <div class="popover-billboard__header flex">
+      <div class="crayons-bb__header relative">
+    <div class="crayons-bb__title">👋 Kindness is contagious</div>
+
+  <button id="sponsorship-dropdown-trigger-239336" aria-controls="sponsorship-dropdown-239336" aria-expanded="false" aria-haspopup="true" class="dropBtn crayons-bb__dropdown crayons-btn crayons-btn--s crayons-btn--ghost crayons-btn--icon" aria-label="Toggle dropdown menu" data-dropdown-initialized="true" data-initialized="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="airf99wmvpxa1uqqtgq3ndxu7sqg7v1l" class="crayons-icon pointer-events-none"><title id="airf99wmvpxa1uqqtgq3ndxu7sqg7v1l">Dropdown menu</title>
+    <path fill-rule="evenodd" clip-rule="evenodd" d="M8.25 12a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm5.25 0a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zm3.75 1.5a1.5 1.5 0 100-3 1.5 1.5 0 000 3z"></path>
+</svg>
+
+  </button>
+
+  <div id="sponsorship-dropdown-239336" class="crayons-dropdown bb-dropdown right-0">
+    <ul class="list-none m-0">
+        <li>
+          <a class="crayons-link crayons-link--block" href="/billboards">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M12 22C6.477 22 2 17.523 2 12S6.477 2 12 2s10 4.477 10 10-4.477 10-10 10zm0-2a8 8 0 100-16 8 8 0 000 16zM11 7h2v2h-2V7zm0 4h2v6h-2v-6z"></path>
+</svg>
+
+            What's a billboard?
+          </a>
+        </li>
+      <li>
+        <a class="crayons-link crayons-link--block" href="/settings/customization#sponsors">
+          <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" viewBox="0 0 24 24" fill="none" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M3.34 16.9999C2.91727 16.2689 2.58866 15.4874 2.362 14.6739C2.85531 14.423 3.26959 14.0406 3.55903 13.5688C3.84846 13.0971 4.00176 12.5545 4.00197 12.0011C4.00218 11.4476 3.84928 10.9049 3.5602 10.4329C3.27112 9.961 2.85712 9.57821 2.364 9.32694C2.81604 7.69243 3.67673 6.1999 4.865 4.98994C5.32909 5.29167 5.86762 5.45911 6.42098 5.47373C6.97434 5.48834 7.52095 5.34958 8.00033 5.07278C8.47971 4.79598 8.87315 4.39194 9.13713 3.90539C9.4011 3.41883 9.52531 2.86872 9.496 2.31594C11.1381 1.89157 12.8612 1.89226 14.503 2.31795C14.474 2.87071 14.5984 3.42073 14.8626 3.90715C15.1268 4.39357 15.5204 4.79742 15.9998 5.07401C16.4793 5.35059 17.0259 5.48913 17.5793 5.4743C18.1326 5.45946 18.671 5.29183 19.135 4.98994C19.714 5.57994 20.228 6.25095 20.66 6.99995C21.093 7.74895 21.417 8.52995 21.638 9.32595C21.1447 9.57685 20.7304 9.95932 20.441 10.4311C20.1515 10.9028 19.9982 11.4454 19.998 11.9988C19.9978 12.5523 20.1507 13.095 20.4398 13.5669C20.7289 14.0389 21.1429 14.4217 21.636 14.6729C21.184 16.3075 20.3233 17.8 19.135 19.0099C18.6709 18.7082 18.1324 18.5408 17.579 18.5262C17.0257 18.5115 16.479 18.6503 15.9997 18.9271C15.5203 19.2039 15.1268 19.6079 14.8629 20.0945C14.5989 20.5811 14.4747 21.1312 14.504 21.6839C12.8619 22.1083 11.1388 22.1076 9.497 21.6819C9.52605 21.1292 9.4016 20.5792 9.13742 20.0927C8.87324 19.6063 8.47964 19.2025 8.00017 18.9259C7.5207 18.6493 6.97405 18.5108 6.42073 18.5256C5.8674 18.5404 5.32896 18.7081 4.865 19.0099C4.27399 18.4069 3.76159 17.7315 3.34 16.9999ZM9 17.1959C10.0656 17.8106 10.8668 18.797 11.25 19.9659C11.749 20.0129 12.25 20.0139 12.749 19.9669C13.1324 18.7978 13.934 17.8114 15 17.1969C16.0652 16.5806 17.3205 16.3794 18.525 16.6319C18.815 16.2239 19.065 15.7889 19.273 15.3339C18.4524 14.4174 17.9991 13.2302 18 11.9999C18 10.7399 18.47 9.56295 19.273 8.66595C19.0635 8.21109 18.8125 7.77658 18.523 7.36795C17.3193 7.62025 16.0648 7.41942 15 6.80395C13.9344 6.18932 13.1332 5.20293 12.75 4.03394C12.251 3.98694 11.75 3.98594 11.251 4.03294C10.8676 5.20209 10.066 6.1885 9 6.80295C7.93478 7.41926 6.67948 7.62046 5.475 7.36795C5.18556 7.77623 4.93513 8.21081 4.727 8.66595C5.54757 9.5825 6.00088 10.7697 6 11.9999C6 13.2599 5.53 14.4369 4.727 15.3339C4.93647 15.7888 5.18754 16.2233 5.477 16.6319C6.68072 16.3796 7.93521 16.5805 9 17.1959ZM12 14.9999C11.2044 14.9999 10.4413 14.6839 9.87868 14.1213C9.31607 13.5587 9 12.7956 9 11.9999C9 11.2043 9.31607 10.4412 9.87868 9.87862C10.4413 9.31602 11.2044 8.99995 12 8.99995C12.7956 8.99995 13.5587 9.31602 14.1213 9.87862C14.6839 10.4412 15 11.2043 15 11.9999C15 12.7956 14.6839 13.5587 14.1213 14.1213C13.5587 14.6839 12.7956 14.9999 12 14.9999ZM12 12.9999C12.2652 12.9999 12.5196 12.8946 12.7071 12.7071C12.8946 12.5195 13 12.2652 13 11.9999C13 11.7347 12.8946 11.4804 12.7071 11.2928C12.5196 11.1053 12.2652 10.9999 12 10.9999C11.7348 10.9999 11.4804 11.1053 11.2929 11.2928C11.1054 11.4804 11 11.7347 11 11.9999C11 12.2652 11.1054 12.5195 11.2929 12.7071C11.4804 12.8946 11.7348 12.9999 12 12.9999Z" fill="black"></path>
+</svg>
+
+          Manage preferences
+        </a>
+      </li>
+      <hr>
+      <li>
+        <a class="crayons-link crayons-link--block" href="/report-abuse?billboard=239336">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" width="16" height="16" role="img" aria-hidden="true" class="crayons-icon c-btn__icon">
+    <path d="M12.382 3a1 1 0 0 1 .894.553L14 5h6a1 1 0 0 1 1 1v11a1 1 0 0 1-1 1h-6.382a1 1 0 0 1-.894-.553L12 16H5v6H3V3h9.382Zm-.618 2H5v9h8.236l1 2H19V7h-6.236l-1-2Z"></path>
+</svg>
+
+          Report billboard
+        </a>
+      </li>
+    </ul>
+  </div>
+</div>
+
+      <button id="sponsorship-close-trigger-239336" aria-controls="sponsorship-close-239336" aria-label="Dismiss billboard" class="crayons-btn crayons-btn--s crayons-btn--ghost crayons-btn--icon popover-billboard__close">
+            <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="anuhcnaj070pc8a5qrlyhih8c1mdxvwd" class="crayons-icon pointer-events-none"><title id="anuhcnaj070pc8a5qrlyhih8c1mdxvwd">x</title><path d="M12 10.586l4.95-4.95 1.414 1.414-4.95 4.95 4.95 4.95-1.414 1.414-4.95-4.95-4.95 4.95-1.414-1.414 4.95-4.95-4.95-4.95L7.05 5.636l4.95 4.95z"></path></svg>
+
+      </button>
+    </div>
+    <div class="popover-billboard__content text-styles text-styles--billboard">
+      <p>Dive into this insightful article, celebrated by the caring DEV Community. <strong>Programmers from all walks of life</strong> are invited to share and expand our collective wisdom.</p>
+<p>A simple thank-you can make someone’s day—drop your kudos in the comments!</p>
+<p>On DEV, <strong>spreading knowledge paves the way</strong> and strengthens our community ties. If this piece helped you, a brief note of appreciation to the author truly counts.</p>
+<h3>  <a name="-cta-httpsdevtoenterstatenewuser-" href="#-cta-httpsdevtoenterstatenewuser-">  </a>  <a href="https://dev.to/enter?state=new-user&amp;bb=239336" class="ltag_cta ltag_cta--branded" role="button">Let’s Go!</a>
+</h3>
+    </div>
+  </div>
+
+</div></div>
+
+
+    <div id="runtime-banner-container"></div>
+    <div id="i18n-translations" data-locale="en" data-translations="{&quot;en&quot;:{&quot;core&quot;:{&quot;add_comment&quot;:&quot;Add comment&quot;,&quot;beta&quot;:&quot;beta&quot;,&quot;comment&quot;:&quot;Comment&quot;,&quot;copy_link&quot;:&quot;Copy link&quot;,&quot;edit_profile&quot;:&quot;Edit profile&quot;,&quot;follow&quot;:&quot;Follow&quot;,&quot;follow_back&quot;:&quot;Follow back&quot;,&quot;following&quot;:&quot;Following&quot;,&quot;image_upload_server_error&quot;:&quot;A server error has occurred!&quot;,&quot;like&quot;:&quot;Like&quot;,&quot;loading&quot;:&quot;loading...&quot;,&quot;reaction&quot;:&quot;Reaction&quot;,&quot;report_abuse&quot;:&quot;Report abuse&quot;,&quot;search&quot;:&quot;Search&quot;,&quot;success_settings&quot;:&quot;Successfully updated settings.&quot;,&quot;search_placeholder&quot;:&quot;Search...&quot;,&quot;search_find_related_posts&quot;:&quot;Find related posts...&quot;,&quot;search_powered_by&quot;:&quot;Powered by Algolia&quot;,&quot;search_submit_search&quot;:&quot;Submit search for advanced filtering.&quot;,&quot;search_displaying_recommendations&quot;:&quot;Displaying Algolia Recommendations — Start typing to search&quot;,&quot;article_form_save_changes&quot;:&quot;Save changes&quot;,&quot;article_form_schedule&quot;:&quot;Schedule&quot;,&quot;article_form_publish&quot;:&quot;Publish&quot;,&quot;article_form_loading_preview&quot;:&quot;Loading preview&quot;,&quot;article_form_preview_loaded&quot;:&quot;Preview loaded&quot;,&quot;article_form_co_authors&quot;:&quot;Co-authors&quot;,&quot;article_form_co_authors_description&quot;:&quot;Add up to 4 co-authors from %{org_name}.&quot;,&quot;article_form_co_authors_placeholder&quot;:&quot;Add up to 4...&quot;,&quot;article_form_co_author_invitations_description&quot;:&quot;Invite people who follow you. They'll be credited once they accept from their notifications.&quot;,&quot;article_form_co_author_invitations_placeholder&quot;:&quot;Search your followers...&quot;,&quot;article_form_co_author_invitations_declined&quot;:&quot;Declined: %{names}&quot;,&quot;article_form_co_author_invitation_new&quot;:&quot;Invite on save&quot;,&quot;article_form_co_author_invitation_pending&quot;:&quot;Pending&quot;,&quot;article_form_co_author_invitation_accepted&quot;:&quot;Accepted&quot;,&quot;article_form_co_author_invitation_edit&quot;:&quot;Edit %{name}&quot;,&quot;article_form_co_author_invitation_remove&quot;:&quot;Remove %{name}&quot;,&quot;comments_preview&quot;:&quot;Preview&quot;,&quot;comments_continue_editing&quot;:&quot;Continue editing&quot;,&quot;survey_enter_response&quot;:&quot;Enter your response here...&quot;,&quot;survey_thank_you_response&quot;:&quot;Thank you for your response.&quot;,&quot;survey_thank_you_completing&quot;:&quot;Thank you for completing the survey!&quot;,&quot;dashboard_analytics_readers&quot;:&quot;Readers&quot;,&quot;dashboard_analytics_avg_read_time&quot;:&quot;avg. read time %{seconds}s&quot;,&quot;dashboard_analytics_comments&quot;:&quot;Comments&quot;,&quot;dashboard_analytics_reactions&quot;:&quot;Reactions&quot;,&quot;dashboard_analytics_unique_reactors&quot;:&quot;from %{count} unique users&quot;,&quot;dashboard_analytics_bookmarks&quot;:&quot;Bookmarks&quot;,&quot;dashboard_analytics_followers&quot;:&quot;New Followers&quot;,&quot;top_contributors_empty&quot;:&quot;No engagers found for this period.&quot;,&quot;top_contributors_reactions&quot;:&quot;reactions&quot;,&quot;top_contributors_comments&quot;:&quot;comments&quot;,&quot;top_contributors_weight_note&quot;:&quot;Comments carry more weight&quot;,&quot;follower_engagement_ratio&quot;:&quot;%{ratio}% of followers engaged&quot;,&quot;follower_engagement_detail&quot;:&quot;(%{engaged} of %{total})&quot;,&quot;dashboard_analytics_no_data&quot;:&quot;No data available for this period&quot;,&quot;dashboard_analytics_no_referrers&quot;:&quot;No traffic sources yet&quot;,&quot;stats_by&quot;:&quot;by&quot;,&quot;editor_new_title&quot;:&quot;New post title here...&quot;,&quot;editor_body_placeholder&quot;:&quot;Write your post content here...&quot;,&quot;tags_field_label&quot;:&quot;Add up to 4 tags&quot;,&quot;tags_field_placeholder&quot;:&quot;Add up to 4 tags...&quot;,&quot;counted_organization&quot;:{&quot;one&quot;:&quot;%{count} organization&quot;,&quot;other&quot;:&quot;%{count} organizations&quot;},&quot;counted_user&quot;:{&quot;one&quot;:&quot;%{count} person&quot;,&quot;other&quot;:&quot;%{count} people&quot;},&quot;not_following&quot;:&quot;You're not following anyone&quot;,&quot;following_everyone&quot;:&quot;You're following %{details} (everyone)&quot;,&quot;you_are_following&quot;:&quot;You're following&quot;,&quot;and&quot;:&quot;and&quot;,&quot;embed_sandbox&quot;:{&quot;deferred_message&quot;:&quot;Interactive widget deferred to keep page performance smooth.&quot;,&quot;load_widget&quot;:&quot;Load widget&quot;,&quot;throttled_message&quot;:&quot;Widget was throttled by performance protection.&quot;,&quot;reload_widget&quot;:&quot;Reload widget&quot;,&quot;dismiss&quot;:&quot;Dismiss&quot;,&quot;stopped_responding&quot;:&quot;This widget stopped responding and was paused to keep your browser smooth.&quot;,&quot;slow_responding&quot;:&quot;This widget is taking too long to respond.&quot;,&quot;pause&quot;:&quot;Pause&quot;,&quot;paused&quot;:&quot;Widget paused.&quot;,&quot;resume_widget&quot;:&quot;Resume widget&quot;,&quot;reload&quot;:&quot;Reload&quot;,&quot;navigation_blocked&quot;:&quot;Navigation inside this embedded widget was blocked for your security.&quot;,&quot;preview_error&quot;:&quot;Unable to render sandboxed preview right now.&quot;}}}}"></div>
+  </div>
+</div>
+      
+
+<footer id="footer" class="crayons-footer print-hidden">
+  <div id="footer-container" class="crayons-footer__container">
+
+
+
+    <p class="fs-s crayons-footer__description">
+      <a class="c-link c-link--branded fw-medium" aria-label="DEV Community Home" href="/">DEV Community</a> — A space to discuss and keep up software development and manage your software career
+    </p>
+
+    <ul class="footer__nav-links flex gap-2 justify-center flex-wrap fs-s p-0" style="">
+        <li class="footer__nav-link flex items-center">
+    <a href="/">
+      Home
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/challenges">
+      DEV Challenges
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/++">
+      DEV++
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/videos">
+      Videos
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/help">
+      DEV Help
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/advertise">
+      Advertise on DEV
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/organizations">
+      Organization Accounts
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/showcase">
+      DEV Showcase
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/about">
+      About
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/contact">
+      Contact
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="https://shop.forem.com/" target="_blank" rel="noopener noreferrer">
+      DEV Shop
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="https://mlh.io/" target="_blank" rel="noopener noreferrer">
+      MLH
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+
+    </ul>
+
+    <ul class="footer__nav-links flex gap-2 justify-center flex-wrap fs-s p-0" style="">
+        <li class="footer__nav-link flex items-center">
+    <a href="/code-of-conduct">
+      Code of Conduct
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/privacy">
+      Privacy Policy
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+  <li class="footer__nav-link flex items-center">
+    <a href="/terms">
+      Terms of Use
+    </a>
+    <span class="dot ml-2"></span>
+  </li>
+
+    </ul>
+
+    <div class="fs-s">
+      <p>Built on <a class="c-link c-link--branded" target="_blank" rel="noopener noreferrer" href="https://www.forem.com">Forem</a> — the <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to/t/opensource">open source</a> software that powers <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to">DEV</a> and other inclusive communities.</p>
+      <p>Made with love and <a target="_blank" rel="noopener" class="c-link c-link--branded" href="https://dev.to/t/rails">Ruby on Rails</a>. DEV Community <span title="copyright">©</span> 2016 - 2026.</p>
+    </div>
+  </div>
+</footer>
+<div id="snack-zone"></div>
+
+      <div id="global-signup-modal" class="authentication-modal hidden">
+  <div class="authentication-modal__container">
+    <figure class="authentication-modal__image-container">
+      <img class="authentication-modal__image" src="https://media2.dev.to/dynamic/image/width=190,height=,fit=scale-down,gravity=auto,format=auto/https%3A%2F%2Fdev-to-uploads.s3.amazonaws.com%2Fuploads%2Farticles%2F8j7kvp660rqzt99zui8e.png" alt="DEV Community" loading="lazy">
+    </figure>
+    <div class="authentication-modal__content">
+      <p class="authentication-modal__description">
+          We're a place where coders share, stay up-to-date and grow their careers.
+      </p>
+    </div>
+    <div class="authentication-modal__actions">
+      <a href="/enter?signup_subforem=1" class="crayons-btn" aria-label="Log in" data-no-instant="">
+        Log in
+      </a>
+      <a href="/enter?signup_subforem=1&amp;state=new-user" class="crayons-btn crayons-btn--ghost-brand js-global-signup-modal__create-account" aria-label="Create new account" data-no-instant="">
+        Create account
+      </a>
+    </div>
+  </div>
+</div>
+
+
+
+      <div id="cookie-consent"></div>
+  <div id="reaction-category-resources" class="hidden" aria-hidden="true">
+    <img data-name="Like" data-slug="like" data-position="1" src="https://assets.dev.to/assets/sparkle-heart-5f9bee3767e18deb1bb725290cb151c25234768a0e9a2bd39370c382d02920cf.svg" width="18" height="18">
+    <img data-name="Unicorn" data-slug="unicorn" data-position="2" src="https://assets.dev.to/assets/multi-unicorn-b44d6f8c23cdd00964192bedc38af3e82463978aa611b4365bd33a0f1f4f3e97.svg" width="18" height="18">
+    <img data-name="Exploding Head" data-slug="exploding_head" data-position="3" src="https://assets.dev.to/assets/exploding-head-daceb38d627e6ae9b730f36a1e390fca556a4289d5a41abb2c35068ad3e2c4b5.svg" width="18" height="18">
+    <img data-name="Raised Hands" data-slug="raised_hands" data-position="4" src="https://assets.dev.to/assets/raised-hands-74b2099fd66a39f2d7eed9305ee0f4553df0eb7b4f11b01b6b1b499973048fe5.svg" width="18" height="18">
+    <img data-name="Fire" data-slug="fire" data-position="5" src="https://assets.dev.to/assets/fire-f60e7a582391810302117f987b22a8ef04a2fe0df7e3258a5f49332df1cec71e.svg" width="18" height="18">
+</div>
+
+    
+
+  
+  
+  
+  
+  
+</body></html>

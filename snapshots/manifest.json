@@ -1,0 +1,458 @@
+[
+ {
+  "id": "00",
+  "cat": "docs",
+  "url": "https://docs.python.org/3/library/contextlib.html",
+  "must": [
+   "contextmanager",
+   "ExitStack",
+   "suppress",
+   "redirect_stdout",
+   "nullcontext"
+  ],
+  "err": null
+ },
+ {
+  "id": "01",
+  "cat": "docs",
+  "url": "https://developer.mozilla.org/en-US/docs/Web/JavaScript/Guide/Functions",
+  "must": [
+   "function declaration",
+   "function expression",
+   "recursion",
+   "closure",
+   "arguments"
+  ],
+  "err": null
+ },
+ {
+  "id": "02",
+  "cat": "docs",
+  "url": "https://react.dev/learn",
+  "must": [
+   "useState",
+   "JSX",
+   "props",
+   "MyButton",
+   "component"
+  ],
+  "err": null
+ },
+ {
+  "id": "03",
+  "cat": "docs",
+  "url": "https://nextjs.org/docs/app/getting-started",
+  "must": [
+   "Next.js",
+   "installation",
+   "layouts",
+   "server",
+   "fetching"
+  ],
+  "err": null
+ },
+ {
+  "id": "04",
+  "cat": "docs",
+  "url": "https://docs.docker.com/compose/",
+  "must": [
+   "Compose",
+   "YAML",
+   "multi-container",
+   "services"
+  ],
+  "err": null
+ },
+ {
+  "id": "05",
+  "cat": "docs",
+  "url": "https://fastapi.tiangolo.com/tutorial/first-steps/",
+  "must": [
+   "FastAPI",
+   "uvicorn",
+   "OpenAPI",
+   "path operation",
+   "@app.get"
+  ],
+  "err": null
+ },
+ {
+  "id": "06",
+  "cat": "docs",
+  "url": "https://www.postgresql.org/docs/current/tutorial-join.html",
+  "must": [
+   "JOIN",
+   "weather",
+   "cities",
+   "outer join",
+   "self join"
+  ],
+  "err": null
+ },
+ {
+  "id": "07",
+  "cat": "article",
+  "url": "https://realpython.com/python-async-features/",
+  "must": [
+   "event loop",
+   "coroutine",
+   "await",
+   "asyncio.run",
+   "synchronous"
+  ],
+  "err": null
+ },
+ {
+  "id": "08",
+  "cat": "article",
+  "url": "https://dev.to/koladev/creating-and-managing-tasks-with-asyncio-4kjl",
+  "must": [
+   "create_task",
+   "asyncio",
+   "await",
+   "gather",
+   "cancel"
+  ],
+  "err": null
+ },
+ {
+  "id": "09",
+  "cat": "article",
+  "url": "https://javascript.info/closure",
+  "must": [
+   "Lexical Environment",
+   "closure",
+   "outer",
+   "garbage",
+   "makeCounter"
+  ],
+  "err": null
+ },
+ {
+  "id": "10",
+  "cat": "article",
+  "url": "https://martinfowler.com/articles/microservices.html",
+  "must": [
+   "microservice",
+   "monolith",
+   "Componentization",
+   "smart endpoints and dumb pipes",
+   "Decentralized"
+  ],
+  "err": null
+ },
+ {
+  "id": "11",
+  "cat": "article",
+  "url": "https://paulgraham.com/greatwork.html",
+  "must": [
+   "curiosity",
+   "great work",
+   "delight",
+   "ambitious"
+  ],
+  "err": null
+ },
+ {
+  "id": "12",
+  "cat": "article",
+  "url": "https://www.w3schools.in/python/asyncio-taskgroup",
+  "must": [
+   "TaskGroup",
+   "asyncio",
+   "create_task",
+   "exception",
+   "async with"
+  ],
+  "err": null
+ },
+ {
+  "id": "13",
+  "cat": "wiki",
+  "url": "https://en.wikipedia.org/wiki/Web_scraping",
+  "must": [
+   "data scraping",
+   "web crawler",
+   "parsing",
+   "legal",
+   "HTML"
+  ],
+  "err": null
+ },
+ {
+  "id": "14",
+  "cat": "wiki",
+  "url": "https://en.wikipedia.org/wiki/Large_language_model",
+  "must": [
+   "transformer",
+   "tokens",
+   "training",
+   "parameters",
+   "hallucination"
+  ],
+  "err": null
+ },
+ {
+  "id": "15",
+  "cat": "qa-code",
+  "url": "https://stackoverflow.com/questions/231767/what-does-the-yield-keyword-do-in-python",
+  "must": [
+   "generator",
+   "iterable",
+   "yield",
+   "__next__"
+  ],
+  "err": null
+ },
+ {
+  "id": "16",
+  "cat": "qa-code",
+  "url": "https://github.com/microsoft/playwright-python",
+  "must": [
+   "pip install",
+   "async_playwright",
+   "Chromium",
+   "WebKit",
+   "screenshot"
+  ],
+  "err": null
+ },
+ {
+  "id": "17",
+  "cat": "qa-code",
+  "url": "https://github.com/adbar/trafilatura",
+  "must": [
+   "trafilatura",
+   "extraction",
+   "Python",
+   "command-line",
+   "metadata"
+  ],
+  "err": null
+ },
+ {
+  "id": "18",
+  "cat": "pdf",
+  "url": "https://arxiv.org/pdf/1706.03762",
+  "must": [
+   "Transformer",
+   "multi-head attention",
+   "encoder",
+   "decoder",
+   "BLEU"
+  ],
+  "err": null
+ },
+ {
+  "id": "19",
+  "cat": "pdf",
+  "url": "https://arxiv.org/abs/1706.03762",
+  "must": [
+   "Attention Is All You Need",
+   "Transformer",
+   "recurrent",
+   "BLEU"
+  ],
+  "err": null
+ },
+ {
+  "id": "20",
+  "cat": "js-social",
+  "url": "https://x.com/python_tip",
+  "must": [
+   "Python 3.15",
+   "Lazy imports",
+   "Frozendict"
+  ],
+  "err": null
+ },
+ {
+  "id": "21",
+  "cat": "js-social",
+  "url": "https://medium.com/tag/python",
+  "must": [
+   "Python"
+  ],
+  "err": null
+ },
+ {
+  "id": "22",
+  "cat": "js-social",
+  "url": "https://www.zillow.com/",
+  "must": [
+   "bds",
+   "sqft"
+  ],
+  "err": null
+ },
+ {
+  "id": "23",
+  "cat": "landing",
+  "url": "https://www.bloomberg.com/technology",
+  "must": [
+   "Technology"
+  ],
+  "err": null
+ },
+ {
+  "id": "24",
+  "cat": "landing",
+  "url": "https://news.ycombinator.com/",
+  "must": [
+   "points",
+   "comments",
+   "ago"
+  ],
+  "err": null
+ },
+ {
+  "id": "25",
+  "cat": "landing",
+  "url": "https://www.spiegel.de/",
+  "must": [
+   "SPIEGEL"
+  ],
+  "err": null
+ },
+ {
+  "id": "26",
+  "cat": "landing",
+  "url": "https://www.bbc.com/news",
+  "must": [
+   "BBC"
+  ],
+  "err": null
+ },
+ {
+  "id": "27",
+  "cat": "landing",
+  "url": "https://www.theguardian.com/international",
+  "must": [
+   "Guardian"
+  ],
+  "err": null
+ },
+ {
+  "id": "28",
+  "cat": "landing",
+  "url": "https://www.reuters.com/technology/",
+  "must": [
+   "Reuters"
+  ],
+  "err": "blocked by anti-bot protection (captcha-delivery.com, HTTP 401)"
+ },
+ {
+  "id": "29",
+  "cat": "landing",
+  "url": "https://www.cnn.com/",
+  "must": [
+   "CNN"
+  ],
+  "err": null
+ },
+ {
+  "id": "30",
+  "cat": "hn",
+  "url": "https://bouncemarket.minhanhday.com/",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "31",
+  "cat": "hn",
+  "url": "https://www.infohawk.com/news/2026-11-27-black-friday-webrtc-skimmer",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "32",
+  "cat": "hn",
+  "url": "https://arstechnica.com/space/2026/11/europes-hera-mission-returns-to-the-chaotic-scene-of-a-cosmic-smashup/",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "33",
+  "cat": "hn",
+  "url": "https://cr.yp.to/proofs/falseccp.html",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "34",
+  "cat": "hn",
+  "url": "https://construct22.com/",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "35",
+  "cat": "hn",
+  "url": "https://www.kimi.ai/news/kimi-for-science-program",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "36",
+  "cat": "hn",
+  "url": "https://janlukas.blog/posts/ai-self-hosting",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "37",
+  "cat": "hn",
+  "url": "https://news.sky.com/story/us-air-forces-cloud-computing-platform-hacked-13617163",
+  "must": [],
+  "err": "blocked by anti-bot protection (access denied, HTTP 200)"
+ },
+ {
+  "id": "38",
+  "cat": "hn",
+  "url": "https://www.eff.org/deeplinks/2026/11/new-york-and-california-age-gating-rules-go-effect-new-year",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "39",
+  "cat": "hn",
+  "url": "https://onlinelibrary.wiley.com/doi/abs/10.1111/ssqu.70219",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "40",
+  "cat": "hn",
+  "url": "https://www.spritefusion.com/blog/making-a-fantasy-map-like-a-16th-century-atlas",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "41",
+  "cat": "hn",
+  "url": "https://generativehistory.substack.com/p/gpt-62-astra-solves-a-historical",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "42",
+  "cat": "hn",
+  "url": "https://worksinprogress.co/issue/the-greatest-architect-youve-never-heard-of-is-in-pakistan/",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "43",
+  "cat": "hn",
+  "url": "https://github.com/antonpictures/youtube-punisher",
+  "must": [],
+  "err": null
+ },
+ {
+  "id": "44",
+  "cat": "hn",
+  "url": "https://twitter.com/RealAstropulse/status/2126119408997466389",
+  "must": [],
+  "err": null
+ }
+]

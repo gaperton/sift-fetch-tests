@@ -1,0 +1,912 @@
+<!DOCTYPE html><html lang="en-US"><head><base href="https://www.w3schools.in/python/asyncio-taskgroup"><link rel="preload" href="https://config.aps.amazon-adsystem.com/configs/aa05931b-5308-4ea3-95a2-adf84f4ffde4" as="script" fetchpriority="high"><link rel="preload" href="https://client.aps.amazon-adsystem.com/publisher.js" as="script" fetchpriority="high">
+
+
+
+
+
+
+<link rel="preload" as="script" href="//securepubads.g.doubleclick.net/tag/js/gpt.js">
+<link rel="preload" as="script" href="//go.ezodn.com/hb/dall.js?cb=195-3-218">
+<link rel="preload" as="script" href="//www.ezojs.com/ezoic/ezorca.es6.min.js?cb=cf52f25ec8">
+<link rel="preload" as="script" href="/edmontonalberta/calgary.js?cb=fa8dd7f402">
+
+
+<base href="https://www.w3schools.in/python/asyncio-taskgroup">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1">
+<meta name="theme-color" content="#386f9f">
+<meta name="description" content="Learn Python asyncio TaskGroup for structured concurrency, task results, cancellation, exception groups, nested tasks, timeouts, and cleanup.">
+<meta property="og:description" content="Learn Python asyncio TaskGroup for structured concurrency, task results, cancellation, exception groups, nested tasks, timeouts, and cleanup.">
+<meta name="twitter:description" content="Learn Python asyncio TaskGroup for structured concurrency, task results, cancellation, exception groups, nested tasks, timeouts, and cleanup.">
+<meta property="og:title" content="Learn Python asyncio TaskGroup">
+<meta property="og:url" content="https://www.w3schools.in/python/asyncio-taskgroup">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="W3schools">
+<title>Learn Python asyncio TaskGroup</title>
+<link rel="canonical" href="https://www.w3schools.in/python/asyncio-taskgroup">
+<link rel="preload" href="https://www.w3schools.in/asset/fonts/inter-v12-latin-regular.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://www.w3schools.in/asset/fonts/inter-v12-latin-500.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="preload" href="https://www.w3schools.in/asset/fonts/inter-v12-latin-600.woff2" as="font" type="font/woff2" crossorigin="anonymous">
+<link rel="apple-touch-icon" type="image/png" sizes="180x180" href="https://www.w3schools.in/asset/img/apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="32x32" href="https://www.w3schools.in/asset/img/favicon-32x32.png">
+<link rel="icon" type="image/png" sizes="16x16" href="https://www.w3schools.in/asset/img/favicon-16x16.png">
+<link rel="manifest" href="https://www.w3schools.in/asset/img/site.webmanifest">
+<link rel="stylesheet" href="https://www.w3schools.in/asset/dist/app.min.css?v=1795109711">
+<link rel="stylesheet" href="https://www.w3schools.in/asset/css/online-visitors.css?v=1794544650">
+
+<style>
+        #navbar-sub ul.navbar-nav>li:not(:first-child)>a svg, .indent:before {
+                color: #386f9f;
+            }
+            .page-head,
+            #aside-collapse .list-group>.list-group-item.active,
+            #navbar-sub .dropdown-menu .list-group-item.active{
+                background-color:#386f9f;
+            }
+</style>
+
+
+
+
+
+
+
+<style id="ez-ad-iframe-style">[id^="ezoic-pub-ad-placeholder-"] iframe[id*="google_ads"],.ezoic-ad iframe[id*="google_ads"]{display:inline}[id^="ezoic-pub-ad-placeholder-"] [id^="google_ads_iframe_"][id$="__container__"],.ezoic-ad [id^="google_ads_iframe_"][id$="__container__"]{margin-left:auto;margin-right:auto}</style><link rel="preconnect" href="https://g.ezoic.net"><link rel="preconnect" href="https://securepubads.g.doubleclick.net"><link rel="preconnect" href="https://solutions.cdn.optable.co"><link rel="preconnect" href="https://na.edge.optable.co" crossorigin="use-credentials"><link rel="preload" as="script" href="//www.ezojs.com/ezoic/ezorca.es6.min.js?cb=cf52f25ec8"><link rel="stylesheet" type="text/css" href="/ezvideo/outstreamplayer.css?cb=17"><link rel="stylesheet" type="text/css" href="/ezvideo/ezvideojscss.css?cb=194"><style>#ez-video-ad-container-ez-o { overflow: hidden !important; }</style><style>.ezoic-ad.Adhesion100{box-sizing:content-box;display:inline-block;float:none !important;line-height:0px;max-width:100% !important;min-height:0px;min-width:0px;padding:0;}</style><style>.ezoic-ad.Sidebar_1107{align-items:center;box-sizing:content-box;display:flex !important;flex-direction:column !important;float:none !important;justify-content:center;line-height:0px;margin-left:auto !important;margin-right:auto !important;max-width:100% !important;min-height:250px;min-width:min(336px,100%);padding:0;text-align:center !important;}</style><style>.ezoic-ad.Header131{box-sizing:content-box;display:block !important;float:none !important;line-height:0px;margin-left:auto !important;margin-right:auto !important;max-width:100% !important;min-height:280px;min-width:min(336px,100%);padding:0;text-align:center !important;}</style><style>.ezoic-ad.Content_3112{box-sizing:content-box;display:block !important;float:none !important;line-height:0px;margin-bottom:15px !important;margin-left:auto !important;margin-right:auto !important;margin-top:15px !important;max-width:100% !important;min-height:250px;min-width:min(728px,100%);padding:0;text-align:center !important;}</style><style>.ezoic-ad.SidebarFloating_1110{align-items:center;box-sizing:content-box;display:flex !important;flex-direction:column !important;float:none !important;justify-content:center;line-height:0px;margin-bottom:15px !important;margin-left:auto !important;margin-right:auto !important;margin-top:15px !important;max-width:100% !important;min-height:250px;min-width:min(336px,100%);padding:0;text-align:center !important;}</style><style>.ezoic-ad.Edge_2129{box-sizing:content-box;display:inline-block;float:none !important;line-height:0px;margin-left:0px !important;margin-right:0px !important;max-width:100% !important;min-height:600px;min-width:min(160px,100%);padding:0;}</style><style>.ezoic-ad.Sidebar_2120{align-items:center;box-sizing:content-box;display:flex !important;flex-direction:column !important;float:none !important;justify-content:center;line-height:0px;margin-bottom:15px !important;margin-left:auto !important;margin-right:auto !important;margin-top:15px !important;max-width:100% !important;min-height:250px;min-width:min(336px,100%);padding:0;text-align:center !important;}</style><style>.ezoic-ad.Content_1108{box-sizing:content-box;display:block !important;float:none !important;line-height:0px;margin-left:auto !important;margin-right:auto !important;max-width:100% !important;min-height:90px;min-width:min(728px,100%);padding:0;text-align:center !important;}</style><style>.ezoic-ad.Content_2111{box-sizing:content-box;display:block !important;float:none !important;line-height:0px;margin-bottom:15px !important;margin-left:auto !important;margin-right:auto !important;margin-top:15px !important;max-width:100% !important;min-height:90px;min-width:min(728px,100%);padding:0;text-align:center !important;}</style><style>.ezoic-ad.Content_4109{box-sizing:content-box;display:block !important;float:none !important;line-height:0px;margin-bottom:15px !important;margin-left:auto !important;margin-right:auto !important;margin-top:15px !important;max-width:100% !important;min-height:250px;min-width:min(580px,100%);padding:0;text-align:center !important;}</style><style>.ezoic-ad.Sidebar116{align-items:center;background:0 0 !important;box-sizing:content-box;display:block !important;flex-direction:column !important;float:none !important;justify-content:center;line-height:0px;margin-bottom:0px !important;margin-left:auto !important;margin-right:auto !important;margin-top:0px !important;max-width:100% !important;min-height:1050px !important;min-width:min(300px,100%);padding:0;text-align:center !important;width:min(300px,100%);}</style><style>.ezoic-ad.Edge_1975{box-sizing:content-box;display:inline-block;float:none !important;line-height:0px;margin-left:0px !important;margin-right:0px !important;max-width:100% !important;min-height:600px;min-width:min(160px,100%);padding:0;}</style><style>.ezoic-ad{display:inline-block;border:0px;}.ezoic-ad>div>iframe{margin:0px!important;padding:0px!important;width:revert-layer;}.ezoic-ad .ezoic-ad>div{text-align:center}.ezoic-ad [id^='google_ads_iframe_'][id$='__container__']{margin-left:auto;margin-right:auto}</style><style>.ad-reporter-menu-backdrop{display:none;position:absolute;bottom:20px;right:15px;width:120px;height:100px;flex-direction:row;justify-content:center;align-items:center;background:transparent;box-shadow:#000 0 2px 10px;border-radius:10px;z-index:1002}.ad-reporter-menu{position:absolute;z-index:1003;display:flex;flex-direction:column;width:100%;height:100%;background:#fff;border-radius:5px;align-items:center;justify-content:space-around;font-weight:200;font-size:14px;font-family:sans-serif}.ad-reporter-menu .ad-reporter-menu-item{width:100%;height:100%;cursor:pointer;display:flex;justify-content:center;align-items:center}.ad-reporter-menu .ad-reporter-menu-item:not(:last-child){border-bottom:solid #d3d3d3 1px}</style><style>@keyframes ezIn { 			from { opacity: 0; } 		  }		  .ezoic-ad .ezoic-adl:before {content: '\00B7\00B7\00B7';position: absolute;display: flex!important;align-items: center;justify-content: center;text-align: center;color: #C4C4C4;font-size: 62px;letter-spacing: 2px;z-index: 0;animation: ezIn 1s infinite alternate;left: 50%;top: 50%;transform: translate(-50%, -50%);} .ezoic-ad .ezfound,.ezmob-footer .ezoic-ad .ezoic-ad,.ezoic-ad-adaptive > .ezoic-ad, .ezoic-ad-rl {background:0 0;border-radius:0;border:none}</style><style>.ezmob-footer,.ezmob-footer-top{position:fixed;left:0;width:100%;background:#fff;z-index:100000;line-height:0}.ezmob-footer{bottom:0;top:auto}.ezmob-footer-top{top:0;bottom:auto}.ezmob-footer-desktop{background-color:#f6f6f6cc;white-space:nowrap}.ezmob-footer-close-wrap{height:90px;padding:3px 0 0 16px;display:inline-block;width:35px;vertical-align:top}span.ezmob-footer-close{cursor:pointer;display:inline-block;width:18px;height:18px;border-radius:50%;border:1px solid #696969;position:relative;background:#fff;opacity:1}span.ezmob-footer-close:hover{border:1px solid #5fa624}span.ezmob-footer-close::before,span.ezmob-footer-close::after{content:'';position:absolute;top:50%;left:50%;width:60%;height:1px;background:#696969}span.ezmob-footer-close::before{transform:translate(-50%,-50%) rotate(45deg)}span.ezmob-footer-close::after{transform:translate(-50%,-50%) rotate(-45deg)}img.ezmob-anchor-img{height:18px!important;padding:0!important;border:0!important;cursor:pointer!important;width:18px!important;margin:45px 0 3px 1px!important;box-sizing:content-box!important}@media(min-width:450px) and (max-width:780px){.ezmob-footer-close-wrap,.ezoicwhat{display:none!important}}.ezoicwhat{display:block}body {					padding-bottom: 130px !important;					height: auto;				}				</style><style>		@media (min-width: 900px) {			.ez-sticky {				position: sticky;				position: -webkit-sticky;				top: 80px;				z-index:10;			}		}	</style><style>#ez-rail-close-left,#ez-rail-close-right {	align-items: center;	background: rgba(17, 24, 39, 0.82);	border: 0;	border-radius: 4px;	box-shadow: 0 2px 6px rgba(0, 0, 0, 0.24);	color: #fff;	display: inline-flex;	font-size: 0;	height: 18px;	justify-content: center;	line-height: 1;	opacity: 1;	position: absolute;	text-align: center;	transition: background-color 120ms ease, box-shadow 120ms ease, transform 120ms ease;	width: 18px;	cursor: pointer;	z-index: 1;}#ez-rail-close-left::before,#ez-rail-close-left::after,#ez-rail-close-right::before,#ez-rail-close-right::after {	background: #fff;	border-radius: 1px;	content: '';	height: 2px;	left: 50%;	position: absolute;	top: 50%;	width: 10px;}#ez-rail-close-left::before,#ez-rail-close-right::before {	transform: translate(-50%, -50%) rotate(45deg);}#ez-rail-close-left::after,#ez-rail-close-right::after {	transform: translate(-50%, -50%) rotate(-45deg);}#ez-rail-close-left:hover,#ez-rail-close-right:hover {	background: rgba(17, 24, 39, 0.94);	box-shadow: 0 3px 8px rgba(0, 0, 0, 0.30);	transform: scale(1.04);}#ez-rail-close-left:active,#ez-rail-close-right:active {	transform: scale(0.96);}@media print {	.ez-rail-close {		display: none !important;	}}.ez-sidebar-wall {	width: 160px;	height: 600px;	position: fixed;	background-color: rgba(0, 0, 0, 0);	top: calc(50vh - 300px);	margin: 0px 0px 0px 0px;	z-index: 9999;}.ez-sidebar-wall-ad {	width: 160px;	height: 600px;	position: fixed;	background-color: rgba(0, 0, 0, 0);	top: calc(50vh - 300px);}@media print {	.ez-sidebar-wall, .ez-sidebar-wall-ad {		display: none !important;	}}</style><meta http-equiv="origin-trial" content="AlK2UR5SkAlj8jjdEc9p3F3xuFYlF6LYjAML3EOqw1g26eCwWPjdmecULvBH5MVPoqKYrOfPhYVL71xAXI1IBQoAAAB8eyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="Amm8/NmvvQfhwCib6I7ZsmUxiSCfOxWxHayJwyU1r3gRIItzr7bNQid6O8ZYaE1GSQTa69WwhPC9flq/oYkRBwsAAACCeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiV2ViVmlld1hSZXF1ZXN0ZWRXaXRoRGVwcmVjYXRpb24iLCJleHBpcnkiOjE3NTgwNjcxOTksImlzU3ViZG9tYWluIjp0cnVlfQ=="><meta http-equiv="origin-trial" content="A9nrunKdU5m96PSN1XsSGr3qOP0lvPFUB2AiAylCDlN5DTl17uDFkpQuHj1AFtgWLxpLaiBZuhrtb2WOu7ofHwEAAACKeyJvcmlnaW4iOiJodHRwczovL2RvdWJsZWNsaWNrLm5ldDo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A93bovR+QVXNx2/38qDbmeYYf1wdte9EO37K9eMq3r+541qo0byhYU899BhPB7Cv9QqD7wIbR1B6OAc9kEfYCA4AAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXN5bmRpY2F0aW9uLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><meta http-equiv="origin-trial" content="A1S5fojrAunSDrFbD8OfGmFHdRFZymSM/1ss3G+NEttCLfHkXvlcF6LGLH8Mo5PakLO1sCASXU1/gQf6XGuTBgwAAACQeyJvcmlnaW4iOiJodHRwczovL2dvb2dsZXRhZ3NlcnZpY2VzLmNvbTo0NDMiLCJmZWF0dXJlIjoiQUlQcm9tcHRBUElNdWx0aW1vZGFsSW5wdXQiLCJleHBpcnkiOjE3NzQzMTA0MDAsImlzU3ViZG9tYWluIjp0cnVlLCJpc1RoaXJkUGFydHkiOnRydWV9"><link href="https://securepubads.g.doubleclick.net/pagead/managed/dict/m202611100101/gpt" rel="compression-dictionary"></head>
+<body style="overflow-y: visible;"><div id="bsdiv-div-gpt-ad-Interstitial/c6a8d273d1d530862f549c6815a2ba37-0-g1"></div>
+<header id="header" class="header">
+<nav id="navbar-main" class="navbar navbar-light navbar-expand" style="height:58px; padding: 2px 0;">
+<div class="container-fluid">
+<div class="navbar-brand"><a href="https://www.w3schools.in/" title="W3schools Home"><img alt="W3schools Logo" src="https://www.w3schools.in/wp-content/uploads/w3schools-logo.png" height="54" width="161"></a></div>
+<div id="site-visitor-stats" class="small d-flex align-items-center ms-2 me-auto" data-url="https://www.w3schools.in/site-stats/data" aria-label="Website visitor statistics"><button id="visitor-stats-open" class="site-online-trigger text-green text-nowrap" type="button" aria-haspopup="dialog" aria-controls="online-visitors-dialog" aria-label="View online visitors by country" title="View online visitors"><span class="site-online-dot" aria-hidden="true">●</span> <strong data-visitor-online="">18</strong> <span>Online</span></button></div>
+</div>
+</nav>
+<nav id="navbar-sub" class="navbar navbar-expand-lg navbar-dark p-0" style="min-height:38px">
+<div class="container-fluid"><button class="navbar-toggler my-1" type="button" data-bs-toggle="collapse" data-bs-target="#navbar-sub-content" aria-expanded="false" style="z-index: 999" aria-label="Toggle main navigation"><span class="navbar-toggler-icon">&nbsp;</span></button> <button class="navbar-toggler my-1 pull-righ" type="button" data-bs-toggle="collapse" data-bs-target="#aside-collapse,#layout-overlay" aria-expanded="false" style="z-index: 999" aria-label="Toggle page navigation"><span class="navbar-toggler-icon">&nbsp;</span></button>
+<div id="navbar-sub-content" class="collapse navbar-collapse">
+<ul class="navbar-nav mr-auto">
+<li class="nav-item d-none d-lg-block"><a class="nav-link" href="https://www.w3schools.in/" style="width: 57px; background-color:#386f9f" title="W3schools Home"><svg class="svg-icon svg-icon-lg">
+<use xlink:href="/asset/img/svg-sprite-w3.svg?v=1795147231#home"></use>
+</svg></a>
+</li><li class="nav-item d-lg-none"><a class="nav-link" href="https://www.w3schools.in/" title="W3schools Home"><svg class="svg-icon">
+<use xlink:href="/asset/img/svg-sprite-w3.svg?v=1795147231#home"></use>
+</svg> W3schools Home</a>
+</li><li id="mega-menu" class="nav-item dropdown mega-menu"><a class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" style="min-width:200px"><svg class="svg-icon">
+<use xlink:href="/asset/img/svg-sprite-w3.svg?v=1795147231#layers"></use>
+</svg>Tutorials Library</a>
+<div class="dropdown-menu bg-light">
+<div class="position-relative">
+<div class="nav-menu-close"><button type="button" class="btn btn-sm btn-white flex-shrink-0" aria-label="Close Tutorials Library menu" title="Close Menu" onclick="let el = document.querySelector('#mega-menu &gt; a[data-bs-toggle=\'dropdown\']'); if (el) { el.click(); el.focus(); }" style="position: absolute; right: .5rem; top: .5rem;"><svg class="svg-icon" aria-hidden="true" focusable="false">
+<use xlink:href="/asset/img/svg-sprite-w3.svg?v=1795147231#close"></use>
+</svg></button></div>
+<div class="mega-menu-content">
+<div class="d-flex justify-content-center">
+<div class="card-columns">
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Computer Science Fundamentals</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/computer-fundamentals/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-monitor"></use>
+</svg> <span>Computer Fundamentals</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/data-structures/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-network"></use>
+</svg> <span>Data Structure</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/microsoft-windows/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-windows11"></use>
+</svg> <span>Microsoft Windows</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/operating-system/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-cpu"></use>
+</svg> <span>Operating System</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/http/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-globe"></use>
+</svg> <span>HTTP</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/sdlc/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-workflow"></use>
+</svg> <span>SDLC</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/software-testing/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-bug"></use>
+</svg> <span>Software Testing</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Web Design</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/html/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-html"></use>
+</svg> <span>HTML</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/html5/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-html"></use>
+</svg> <span>HTML5</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/css3/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-css3"></use>
+</svg> <span>CSS3</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/scss/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-sass"></use>
+</svg> <span>SCSS</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/responsive-web-design/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-tablet-smartphone"></use>
+</svg> <span>Responsive Web Design</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/bootstrap4/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-bootstrap"></use>
+</svg> <span>Bootstrap 4</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Programming Languages</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/c-programming/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-c"></use>
+</svg> <span>C Programming</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/cplusplus/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-cpp"></use>
+</svg> <span>C++ Programming</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/cplusplus11/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-cpp"></use>
+</svg> <span>C++ 11</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/java/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-java"></use>
+</svg> <span>Java Programming</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2 active bg-gradient" href="https://www.w3schools.in/python/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-python"></use>
+</svg> <span>Python Programming</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/python-data-science/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-python"></use>
+</svg> <span>Python Data Science</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/matplotlib/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-matplotlib"></use>
+</svg> <span>Matplotlib</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/r-programming/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-r"></use>
+</svg> <span>R Programming</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/go/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-go"></use>
+</svg> <span>Golang</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/csharp/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-csharp"></use>
+</svg> <span>C Sharp Programming</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/swift/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-swift"></use>
+</svg> <span>Swift</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/mojo/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-flame"></use>
+</svg> <span>Mojo</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Scripting Languages</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/jsp/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-java"></use>
+</svg> <span>JSP</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/php/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-php-badge"></use>
+</svg> <span>PHP</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/php8/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-php-badge"></use>
+</svg> <span>PHP 8</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Web Development</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/web-development/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#code-brackets"></use>
+</svg> <span>Web Development</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/javascript/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-js"></use>
+</svg> <span>JavaScript</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/jquery/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-jquery"></use>
+</svg> <span>jQuery</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/react/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-react"></use>
+</svg> <span>React</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/angular/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-angular"></use>
+</svg> <span>Angular</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/nodejs/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#book-open"></use>
+</svg> <span>Node.js</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/express/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-express"></use>
+</svg> <span>Express.js</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/wordpress/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-wordpress"></use>
+</svg> <span>WordPress</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/laravel/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-laravel"></use>
+</svg> <span>Laravel</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/laravel-12x/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-laravel"></use>
+</svg> <span>Laravel 12.x</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/restful-web-services/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-network"></use>
+</svg> <span>RESTful Web Services</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/progressive-web-application/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-app-window"></use>
+</svg> <span>PWA (Progressive Web Application)</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/web-hosting/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-server"></use>
+</svg> <span>Web Hosting</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/vuejs3/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-vuejs"></use>
+</svg> <span>Vue.js 3</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Database Design and Development</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/sql/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-database"></use>
+</svg> <span>SQL (Structured Query Language)</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/dbms/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-database"></use>
+</svg> <span>DBMS (Database Management System)</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/mysql/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-mysql"></use>
+</svg> <span>MySQL</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/mongodb/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-mongodb"></use>
+</svg> <span>MongoDB</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Data Interchange Formats</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/json/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-json"></use>
+</svg> <span>JSON</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/xml/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-file-code"></use>
+</svg> <span>XML</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Software Development Tools</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/git/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-git"></use>
+</svg> <span>GIT</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Containerization</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/docker/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-docker"></use>
+</svg> <span>Docker</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Mobile Development</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/android/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-android"></use>
+</svg> <span>Android</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Network &amp; Security</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/cyber-security/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-shield-check"></use>
+</svg> <span>Cyber Security</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/ethical-hacking/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-shield-alert"></use>
+</svg> <span>Ethical Hacking</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Artificial Intelligence</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/ai/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-brain-circuit"></use>
+</svg> <span>Artificial Intelligence</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/machine-learning/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-brain-circuit"></use>
+</svg> <span>Machine Learning</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/tensorflow/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-tensorflow"></use>
+</svg> <span>TensorFlow</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Special Topics</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/technical-writing/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-file-pen-line"></use>
+</svg> <span>Technical Writing</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/entrepreneurship/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-briefcase-business"></use>
+</svg> <span>Entrepreneurship</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/cloud-computing/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-cloud"></use>
+</svg> <span>Cloud Computing</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/blockchain/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-blocks"></use>
+</svg> <span>Blockchain</span></a></div>
+</div>
+<div class="nav-menu-card">
+<h4 class="widget-title ms-3 mb-3 mt-4">Key Definitions</h4>
+<div class="list-group list-group-flush overflow-hidden"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/definition/tutorials/"><svg class="svg-icon svg-icon-sm flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-book-a"></use>
+</svg> <span>Definition</span></a></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+</div>
+
+</li><li class="nav-item dropdown"><a id="example-programs-toggle" class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-controls="example-programs-menu" style="min-width:218px"><svg class="svg-icon">
+<use xlink:href="/asset/img/svg-sprite-w3.svg?v=1795147231#code"></use>
+</svg>Example Programs</a>
+<div id="example-programs-menu" class="dropdown-menu nav-menu-card" aria-labelledby="example-programs-toggle" style="min-width:max-content">
+<div class="nav-menu-close d-md-none pt-2"><button type="button" class="btn btn-sm btn-white d-block ms-auto me-2" aria-label="Close Example Programs menu" onclick="document.getElementById('example-programs-toggle').click(); document.getElementById('example-programs-toggle').focus();"><svg class="svg-icon" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#close"></use>
+</svg></button></div>
+<div class="list-group list-group-flush overflow-hidden py-2"><a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/css/examples/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-css3"></use>
+</svg> <span>CSS Examples</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/c-programming/examples/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-c"></use>
+</svg> <span>C Programming Examples</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/cplusplus/examples/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-cpp"></use>
+</svg> <span>C++ Programming Examples</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/java/examples/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-java"></use>
+</svg> <span>Java Programming Examples</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/python/examples/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-python"></use>
+</svg> <span>Python Programming Examples</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/php/examples/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-php-badge"></use>
+</svg> <span>PHP Examples</span></a> <a class="list-group-item list-group-item-action d-flex align-items-center gap-2" href="https://www.w3schools.in/javascript/examples/"><svg class="svg-icon svg-icon-sm flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-js"></use>
+</svg> <span>JavaScript Examples</span></a></div>
+</div>
+
+</li><li class="nav-item dropdown mega-menu"><a id="practice-tests-toggle" class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-controls="practice-tests-menu" style="min-width:185px"><svg class="svg-icon">
+<use xlink:href="/asset/img/svg-sprite-w3.svg?v=1795147231#clipboard-check"></use>
+</svg>Practice Tests</a>
+<div id="practice-tests-menu" class="dropdown-menu bg-light" aria-labelledby="practice-tests-toggle" data-bs-popper="none">
+<div class="mega-menu-content px-3">
+<div class="nav-menu-close"><button type="button" class="btn btn-sm btn-white flex-shrink-0" style="position: absolute; right: 0; top: 0;" aria-label="Close Practice Tests menu" onclick="document.getElementById('practice-tests-toggle').click(); document.getElementById('practice-tests-toggle').focus();"><svg class="svg-icon" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#close"></use>
+</svg></button></div>
+<div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+<div>
+<h2 class="h4 mb-1">Practice Tests</h2>
+<p class="text-muted mb-0">Choose a subject and test your knowledge.</p>
+</div>
+</div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-2">
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/computer-fundamentals/practice-tests/"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg flex-shrink-0" width="22" height="22" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#topic-monitor"></use>
+</svg></span> <span>Computer Fundamentals Practice Tests</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/html/practice-tests/"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-html"></use>
+</svg></span> <span>HTML Practice Tests</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/css3/practice-tests/"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#brand-css3"></use>
+</svg></span> <span>CSS3 Practice Tests</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/c-programming/practice-tests/"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-c"></use>
+</svg></span> <span>C Programming Practice Tests</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/jsp/practice-tests/"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-java"></use>
+</svg></span> <span>JSP Practice Tests</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/php/practice-tests/"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg flex-shrink-0 svg-fill" width="22" height="22" fill="currentcolor" stroke="none" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-php"></use>
+</svg></span> <span>PHP Practice Tests</span></a></div>
+</div>
+</div>
+</div>
+
+</li><li class="nav-item dropdown mega-menu"><a id="development-tools-toggle" class="nav-link dropdown-toggle" href="#" data-bs-toggle="dropdown" data-bs-auto-close="outside" aria-expanded="false" aria-controls="development-tools-menu" style="min-width:220px"><svg class="svg-icon">
+<use xlink:href="/asset/img/svg-sprite-w3.svg?v=1795147231#terminal"></use>
+</svg>Development Tools</a>
+<div id="development-tools-menu" class="dropdown-menu bg-light" aria-labelledby="development-tools-toggle" data-bs-popper="none">
+<div class="mega-menu-content px-3">
+<div class="nav-menu-close"><button type="button" class="btn btn-sm btn-white flex-shrink-0" style="position: absolute; right: 0; top: 0;" aria-label="Close Development Tools menu" onclick="document.getElementById('development-tools-toggle').click(); document.getElementById('development-tools-toggle').focus();"><svg class="svg-icon" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#close"></use>
+</svg></button></div>
+<div class="d-flex align-items-start justify-content-between gap-3 mb-3">
+<div>
+<h2 class="h4 mb-1">Development Tools</h2>
+<p class="text-muted mb-0">Choose a tool to write, run, or convert code.</p>
+</div>
+</div>
+<div class="row row-cols-1 row-cols-sm-2 row-cols-lg-4 g-2">
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://htmleditor.w3schools.in/" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-html"></use>
+</svg></span> <span>HTML Editor</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=c" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-c"></use>
+</svg></span> <span>C Compiler</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=cpp" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-cpp"></use>
+</svg></span> <span>C++ Compiler</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=csharp" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-csharp"></use>
+</svg></span> <span>C# Compiler</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=go" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-go"></use>
+</svg></span> <span>Go Compiler</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=java" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-java"></use>
+</svg></span> <span>Java Compiler</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=javascript" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-js"></use>
+</svg></span> <span>JavaScript Compiler</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=php" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-php-badge"></use>
+</svg></span> <span>PHP Interpreter</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=python2" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-python2"></use>
+</svg></span> <span>Python2 Interpreter</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=python3" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-python3"></use>
+</svg></span> <span>Python3 Interpreter</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=ruby" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-ruby"></use>
+</svg></span> <span>Ruby Interpreter</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=rust" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-rust"></use>
+</svg></span> <span>Rust Compiler</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/compiler?language=typescript" target="_blank" rel="noopener"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-ts"></use>
+</svg></span> <span>TypeScript Compiler</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/pxtorem"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-ruler"></use>
+</svg></span> <span>PX to REM Converter</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/scsstocss"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-sass"></use>
+</svg></span> <span>SCSS to CSS Converter</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/jsonviewer"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg svg-fill" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#tool-json"></use>
+</svg></span> <span>JSON Viewer</span></a></div>
+<div class="col"><a class="link-tile dropdown-item list-group-item list-group-item-action nav-menu-card d-flex align-items-center gap-3 p-3 h-100" style="white-space:normal" href="https://www.w3schools.in/diffchecker"><span class="d-inline-flex p-2 bg-light text-primary rounded flex-shrink-0"><svg class="svg-icon svg-icon-lg" aria-hidden="true" focusable="false">
+<use href="/asset/img/svg-sprite-w3.svg?v=1795147231#file-diff"></use>
+</svg></span> <span>Text &amp; Code Diff Checker</span></a></div>
+</div>
+</div>
+</div>
+
+</li><li class="nav-item"><a class="nav-link" href="https://www.w3schools.in/problemset" style="min-width:160px"><svg class="svg-icon">
+<use xlink:href="/asset/img/svg-sprite-w3.svg?v=1795147231#code-brackets"></use>
+</svg>Code Challenges</a>
+</li><li class="nav-item"><a class="nav-link" href="https://www.w3schools.in/canvas" title="Open Canvas whiteboard"><svg class="svg-icon" viewBox="0 0 24 24" fill="none" stroke="currentcolor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false">
+<rect x="3" y="3" width="18" height="13" rx="1.5"></rect>
+<path d="m7 12 3-4 3 3 4-5M12 16v5m-5 1 5-6 5 6"></path></svg>Canvas</a>
+</li></ul>
+</div>
+</div>
+</nav>
+</header>
+<dialog id="online-visitors-dialog" class="online-visitors-dialog" aria-labelledby="online-visitors-title" aria-describedby="online-visitors-description" data-countries-url="https://www.w3schools.in/site-stats/countries" data-points-url="https://www.w3schools.in/asset/maps/online-users-country-points.json?v=1794516980">
+<div class="online-visitors-heading">
+<div>
+<h2 id="online-visitors-title" class="h3 mb-1">Online visitors</h2>
+<p id="online-visitors-description" class="text-muted mb-0">People learning around the world</p>
+</div>
+<button type="button" class="btn btn-white btn-sm rounded-pill" data-online-close="" aria-label="Close online visitors" autofocus=""><svg class="svg-icon" aria-hidden="true" focusable="false">
+<use href="https://www.w3schools.in/asset/img/svg-sprite.svg#x"></use>
+</svg></button></div>
+<div class="online-visitors-body">
+<div class="online-visitors-layout">
+<div class="online-visitors-summary">
+<p class="online-visitors-status mb-2"><span class="site-online-dot text-green" aria-hidden="true">●</span> <span>Online</span></p>
+<strong class="online-visitors-total" data-visitor-online="">18</strong>
+<p class="text-muted online-visitors-small mt-2 mb-0">Visitors exploring W3Schools</p>
+<p class="text-muted online-visitors-small mt-2 mb-0" data-online-summary-error="" hidden="">The online count is temporarily unavailable.</p>
+</div>
+<figure class="online-visitors-map-panel mb-0">
+<div class="online-visitors-map-wrap"><svg id="online-visitors-map" class="online-visitors-map" viewBox="0 0 960 480" role="img" aria-labelledby="online-map-title online-map-description">
+<title id="online-map-title">Online visitors by country</title>
+<desc id="online-map-description">Circles show approximate country locations. The country list provides the visitor counts.</desc>
+<image width="960" height="480" data-world-map="" data-src="https://www.w3schools.in/asset/maps/online-users-world.svg?v=1794516979"></image><g></g></svg></div>
+<figcaption class="online-visitors-map-caption">
+<p class="online-visitors-small text-muted mb-0" data-online-map-note="">Circles represent countries, not exact visitor locations.</p>
+</figcaption>
+</figure>
+<section aria-labelledby="online-countries-title" class="online-visitors-countries">
+<div class="d-flex justify-content-between gap-2 mb-2">
+<h3 id="online-countries-title" class="h6 mb-0">Country</h3>
+<span class="online-visitors-small text-muted">Online</span></div>
+<p class="text-muted online-visitors-small" data-online-country-state="" role="status">Loading country activity…</p>
+<ul class="online-country-list" data-online-country-list="" aria-label="Online visitors by country"></ul>
+</section>
+</div>
+</div>
+<div class="online-visitors-footer">
+<div class="online-visitors-small text-muted"><span class="d-block" data-online-updated="">Loading the latest activity…</span> <span class="d-block">Estimates from Google Analytics</span></div>
+<button type="button" class="btn btn-white btn-sm rounded-pill" data-online-refresh=""><svg class="svg-icon svg-icon-sm" aria-hidden="true" focusable="false">
+<use href="https://www.w3schools.in/asset/img/svg-sprite.svg#refresh-cw"></use>
+</svg> <span>Refresh</span></button></div>
+</dialog>
+<div class="page-head mb-md-3" style="min-height:54px">
+<h1 class="text-white m-auto" style="max-width: 800px;">Python asyncio TaskGroup</h1>
+</div>
+<div class="container-fluid mb-3">
+<div class="row position-relative gx-lg-3">
+<div id="aside-collapse" class="col-2 collapse d-lg-block" style="width: 300px;">
+<div class="article-outline rounded-3">
+<div class="article-outline__heading">
+<h2 class="article-outline__title" title="Python Programming Tutorials"><svg class="svg-icon svg-icon-lg" aria-hidden="true">
+<use xlink:href="/asset/img/svg-sprite-w3.svg#book-open"></use>
+</svg> <span class="text-truncate">Python Programming Tutorials</span></h2>
+</div>
+<div class="accordion article-outline__accordion"><button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse1" aria-controls="collapse1" aria-expanded="false"><span class="article-outline__chapter-label">Overview of Python</span></button>
+<nav id="collapse1" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Overview of Python"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python" title="Python Tutorial">Python HOME</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/overview" title="Python Overview">Python Overview</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/install" title="Python Installation">Python Get Started</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/basics" title="Basics of Python Programming">Python Basics</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/printing-hello-world-in-python" title="Printing Hello World in Python">Python Printing Hello World</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse2" aria-controls="collapse2" aria-expanded="false"><span class="article-outline__chapter-label">Python Fundamentals</span></button>
+<nav id="collapse2" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Python Fundamentals"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/comments" title="Comments in Python">Python Comments</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/concept-of-indentation-in-python" title="Concept of Indentation in Python">Python Concept of Indentation</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/keywords" title="Python Keywords">Python Keywords</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/operators" title="Python Operators">Python Operators</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/data-types" title="Python Data Types">Python Data Types</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/concept-of-variable-in-python" title="Concept of Variable in Python">Python Concept of Variable</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/variables" title="Python Variables">Python Variables</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/numbers" title="Python Numbers">Python Numbers</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse3" aria-controls="collapse3" aria-expanded="false"><span class="article-outline__chapter-label">Control Statements</span></button>
+<nav id="collapse3" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Control Statements"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/decision-making" title="Python Decision Making">Python If...Else</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/loops" title="Python Loops">Python Loops</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/break-and-continue" title="Break and Continue in Python">Python Break &amp; continue</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/structural-pattern-matching" title="Python Structural Pattern Matching">Python Structural Pattern Matching</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse4" aria-controls="collapse4" aria-expanded="false"><span class="article-outline__chapter-label">Arrays and Strings</span></button>
+<nav id="collapse4" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Arrays and Strings"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/strings" title="Python Strings">Python Strings</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/repeat-string-in-python" title="Repeat String in Python">Python Repeat String</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/remove-space-from-a-string-in-python" title="Remove Space From a String in Python">Python Remove Space From a String</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/checking-membership-in-python" title="Checking Membership in Python">Python Checking Membership</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse5" aria-controls="collapse5" aria-expanded="false"><span class="article-outline__chapter-label">Functions</span></button>
+<nav id="collapse5" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Functions"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/functions" title="Python Functions">Python Functions</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/decorators" title="Python Decorators">Python Decorators</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse6" aria-controls="collapse6" aria-expanded="false"><span class="article-outline__chapter-label">Lists and Tuples</span></button>
+<nav id="collapse6" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Lists and Tuples"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/lists" title="Python Lists">Python Lists</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/tuples" title="Python Tuples">Python Tuples</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse7" aria-controls="collapse7" aria-expanded="false"><span class="article-outline__chapter-label">Classes and Objects</span></button>
+<nav id="collapse7" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Classes and Objects"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/classes-objects" title="Python Object Oriented">Python Classes/Objects</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/inheritance" title="Inheritance in Python">Python Inheritance</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/dataclasses" title="Python Dataclasses">Python Dataclasses</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse8" aria-controls="collapse8" aria-expanded="false"><span class="article-outline__chapter-label">Exceptions</span></button>
+<nav id="collapse8" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Exceptions"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/exception-handling" title="Python Exceptions Handling">Python Try...Except</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/exception-groups" title="Python ExceptionGroup and except*">Python Exception Groups</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3 collapsed" data-bs-target="#collapse9" aria-controls="collapse9" aria-expanded="false"><span class="article-outline__chapter-label">Files Handling</span></button>
+<nav id="collapse9" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label="Files Handling"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/file-handling" title="Python File Handling">Python File Handling</a></nav>
+<button type="button" class="accordion-button article-outline__chapter rounded-3" data-bs-target="#collapse10" aria-controls="collapse10" aria-expanded="true"><span class="article-outline__chapter-label">Python Advanced</span></button>
+<nav id="collapse10" class="list-group list-group-flush article-outline__list accordion-collapse collapse show" aria-label="Python Advanced"><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/dictionaries" title="Python Dictionaries">Python Dictionaries</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/date-time" title="Python Date and Time">Python Dates</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/modules" title="Python Modules">Python Modules</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/regular-expressions" title="Python Regular Expressions">Python RegEx</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/network-programming" title="Python Networking Programming">Python Network Programming</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/multithreaded-programming" title="Python Multithreaded Programming">Python Multithreaded Programming</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/cgi-programming" title="Python CGI Programming">Python Cgi Programming</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/database-connection" title="Python Database Connection">Python Database Connection</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/metaprogramming" title="Python Metaprogramming">Python Metaprogramming</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/data-processing-and-encoding" title="Python Data Processing and Encoding">Python Data Processing &amp; encoding</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/gui-programming" title="Python GUI Programming">Python Gui Programming</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/create-api-documentation-file-in-python" title="Create API Documentation File in Python">Python Create API Documentation File</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3 active" href="https://www.w3schools.in/python/asyncio-taskgroup" title="Python asyncio TaskGroup" aria-current="page">Python Asyncio Taskgroup</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/context-managers" title="Python Context Managers">Python Context Managers</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/json" title="Python JSON">Python JSON</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/python-program-to-send-emails-using-smtp-library" title="Python Program to Send Emails Using SMTP Library">Python Send Emails with SMTP Library</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/tomllib" title="Python tomllib">Python tomllib</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/template-strings" title="Python Template Strings (t-strings)">Python Template Strings</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/type-parameter-syntax" title="Python Type Parameter Syntax">Python Type Parameters</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/deferred-annotations" title="Python 3.14 Deferred Annotations">Deferred Annotations</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/itertools-batched" title="Python itertools.batched() Function">Python itertools.batched()</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/copy-replace" title="Python copy.replace() Function">copy.replace()</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/compression-zstd" title="Python compression.zstd Module">compression.zstd</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/concurrent-interpreters" title="Python concurrent.interpreters Module">concurrent.interpreters</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/free-threaded-mode" title="Python Free-Threaded Mode">Free-Threaded Python</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/uuid-6-7-8" title="Python UUID Versions 6, 7, and 8">UUID v6 v7 v8</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/annotationlib" title="Python annotationlib Module">annotationlib</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/argparse-color-suggestions" title="Python argparse Color and Suggestions">argparse Color</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/pathlib-path-info" title="Python pathlib Path.info">Path.info</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/executor-map-buffersize" title="Python Executor.map() buffersize">Executor.map buffersize</a> <a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/itertools-pairwise" title="Python itertools.pairwise() Function">Python pairwise()</a></nav>
+<nav id="collapse11" class="list-group list-group-flush article-outline__list accordion-collapse collapse" aria-label=""><a class="list-group-item list-group-item-action article-outline__link rounded-3" href="https://www.w3schools.in/python/type-hints" title="Python Type Hints">Python Type Hints</a></nav>
+</div>
+</div>
+<div class="d-none d-lg-block">
+<hr>
+<span id="ezoic-pub-ad-placeholder-107" class="mb-3"></span><span data-ez-ph-id="107" style="margin-top:15px !important;margin-bottom:15px !important;margin-left:auto !important;line-height:0px;float:none !important;text-align:center !important;flex-direction:column !important;max-width:100% !important;margin-right:auto !important;display:flex !important;min-width:min(336px,100%);min-height:250px;padding:0;box-sizing:content-box;align-items:center;"><span class="ezoic-ad ezoic-at-0 Sidebar_1 Sidebar_1107 adtester-container adtester-container-107" data-ez-name="Sidebar_1/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Sidebar_1/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="300" ezah="250" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:250px;min-width:300px;" class="ezoic-ad ezoic-adl ezfound" data-google-query-id="CN2I5uORqpgDFarCcgkdJz0Piw"><div id="google_ads_iframe_/23058280356,22097389891/Sidebar_1/c6a8d273d1d530862f549c6815a2ba37_0__container__" style="border: 0pt; width: 300px; height: 0px;"></div></span><span data-nosnippet="" style="display:block;height:14px;margin:2px auto;position:relative; width:100%" class="reportline" data-ez-ph-owner-id="107"><span style="text-align:center;font-size:12px !important;font-family: arial!important;float:right;line-height:normal;" class="ezoicwhat"><img src="https://go.ezodn.com/utilcave_com/ezoic.png" alt="Ezoic" loading="lazy" style="height:14px !important; padding:2px !important; border:0px !important; cursor:pointer !important; width: 14px !important; margin:0 !important; box-sizing: content-box !important;" title="ezoic" name="?pageview_id=01a2210d-6970-7d91-a15b-a78dce44e8c3&amp;ad_position_id=107&amp;impression_group_id=Sidebar_1/c6a8d273d1d530862f549c6815a2ba37/2026-11-28/3833428326136176&amp;ad_size=300x250&amp;domain_id=180410&amp;url=https://www.w3schools.in/python/asyncio-taskgroup"></span></span></span></span>
+<span id="ezoic-pub-ad-placeholder-120" class="mb-3"></span><span data-ez-ph-id="120"></span><span class="ezoic-ad ezoic-at-0 Sidebar_2 Sidebar_2120 adtester-container adtester-container-120" data-ez-name="Sidebar_2/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Sidebar_2/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="300" ezah="250" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:250px;min-width:300px;" class="ezoic-ad ezoic-adl ezfound"></span><span data-nosnippet="" style="display:block;height:14px;margin:2px auto;position:relative; width:100%" class="reportline" data-ez-ph-owner-id="120"><span style="text-align:center;font-size:12px !important;font-family: arial!important;float:right;line-height:normal;" class="ezoicwhat"><img src="https://go.ezodn.com/utilcave_com/ezoic.png" alt="Ezoic" loading="lazy" style="height:14px !important; padding:2px !important; border:0px !important; cursor:pointer !important; width: 14px !important; margin:0 !important; box-sizing: content-box !important;" title="ezoic" name="?pageview_id=01a2210d-6970-7d91-a15b-a78dce44e8c3&amp;ad_position_id=120&amp;impression_group_id=Sidebar_2/c6a8d273d1d530862f549c6815a2ba37/2026-11-28/4712380810137068&amp;ad_size=300x250&amp;domain_id=180410&amp;url=https://www.w3schools.in/python/asyncio-taskgroup"></span></span></span>
+</div>
+</div>
+<main class="col px-0 px-lg-2" style="max-width: 830px">
+<article class="bg-white rounded-3 p-2 px-lg-3 mb-lg-4" style="min-height:650px;">
+<p><code>asyncio.TaskGroup</code> runs a related group of asynchronous tasks and waits for them as one structured unit. It provides stronger safety guarantees than creating several unrelated tasks and manually awaiting them.</p>
+<span id="ezoic-pub-ad-placeholder-108" class="mb-3"></span><span data-ez-ph-id="108" style="float:none !important;margin-right:auto !important;margin-bottom:15px !important;display:block !important;max-width:100% !important;box-sizing:content-box;margin-top:15px !important;margin-left:auto !important;text-align:center !important;min-width:min(728px,100%);min-height:90px;line-height:0px;padding:0;"><span class="ezoic-ad ezoic-at-0 Content_1 Content_1108 adtester-container adtester-container-108" data-ez-name="Content_1/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Content_1/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="728" ezah="90" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:90px;min-width:728px;" class="ezoic-ad ezfound"></span><span data-nosnippet="" style="display:block;height:14px;margin:2px auto;position:relative; width:100%" class="reportline" data-ez-ph-owner-id="108"><span style="text-align:center;font-size:12px !important;font-family: arial!important;float:right;line-height:normal;" class="ezoicwhat"><img src="https://go.ezodn.com/utilcave_com/ezoic.png" alt="Ezoic" loading="lazy" style="height:14px !important; padding:2px !important; border:0px !important; cursor:pointer !important; width: 14px !important; margin:0 !important; box-sizing: content-box !important;" title="ezoic" name="?pageview_id=01a2210d-6970-7d91-a15b-a78dce44e8c3&amp;ad_position_id=108&amp;impression_group_id=Content_1/c6a8d273d1d530862f549c6815a2ba37/2026-11-28/2106541622150393&amp;ad_size=728x90&amp;domain_id=180410&amp;url=https://www.w3schools.in/python/asyncio-taskgroup"></span></span></span></span>
+<p>Task groups were added in Python 3.11. Their asynchronous context manager ensures that child tasks finish, fail, or are cancelled before execution continues outside the group.</p>
+<h2>Create a Task Group</h2>
+<p>Enter a task group with <code>async with</code> and call its <code>create_task()</code> method for each coroutine.<span id="ezoic-pub-ad-placeholder-131" class="ezoic-adpicker-ad" data-inserter="adpicker"></span><span data-ez-ph-id="131"></span><span class="ezoic-ad ezoic-at-0 Header Header131 adtester-container adtester-container-131" data-ez-name="Header/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Header/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="336" ezah="280" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:280px;min-width:336px;" class="ezoic-ad ezfound"></span></span></p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">fetch_item</span><span class="token punctuation">(</span>item_id<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Simulate an asynchronous operation</span>
+    <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token number">0.2</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token punctuation">{</span><span class="token string">"id"</span><span class="token punctuation">:</span> item_id<span class="token punctuation">,</span> <span class="token string">"status"</span><span class="token punctuation">:</span> <span class="token string">"ready"</span><span class="token punctuation">}</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+        first <span class="token operator">=</span> group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>fetch_item<span class="token punctuation">(</span><span class="token number">101</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        second <span class="token operator">=</span> group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>fetch_item<span class="token punctuation">(</span><span class="token number">102</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># The context exits only after both tasks finish</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>first<span class="token punctuation">.</span>result<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>second<span class="token punctuation">.</span>result<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<p>Creating each task schedules it to run concurrently on the event loop. Exiting the <code>async with</code> block implicitly waits for every task in the group.</p>
+<h2>TaskGroup Lifecycle</h2>
+<p>A task group moves through a clear lifecycle:</p>
+<ol class="list">
+<li>The <code>async with</code> statement activates the group.
+</li><li><code>create_task()</code> adds and schedules child tasks.
+</li><li>More tasks may be added while the group is active.
+</li><li>Leaving the block waits for every remaining task.
+</li><li>After the final task finishes and the block exits, the group is closed.
+</li></ol>
+<p>Calling <code>create_task()</code> when the group is inactive closes the supplied coroutine rather than leaving it unawaited. This behavior applies in Python 3.13 and later.</p>
+<h2>Pass Task Names and Context</h2>
+<p><code>TaskGroup.create_task()</code> accepts task-creation options such as <code>name</code> and <code>context</code>. Python 3.14 passes additional keyword arguments to the event loop's task creation method.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">process_order</span><span class="token punctuation">(</span>order_id<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Return a result after yielding control</span>
+    <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> <span class="token string-interpolation"><span class="token string">f"Processed </span><span class="token interpolation"><span class="token punctuation">{</span>order_id<span class="token punctuation">}</span></span><span class="token string">"</span></span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+        task <span class="token operator">=</span> group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>
+            process_order<span class="token punctuation">(</span><span class="token number">42</span><span class="token punctuation">)</span><span class="token punctuation">,</span>
+            name<span class="token operator">=</span><span class="token string">"order-42"</span>
+        <span class="token punctuation">)</span>
+
+    <span class="token keyword">print</span><span class="token punctuation">(</span>task<span class="token punctuation">.</span>get_name<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>task<span class="token punctuation">.</span>result<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<h2>Collect Results in Input Order</h2>
+<p>A task group waits for tasks as a unit but does not return a result list. Store the returned task objects and read their results after successful group completion.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">square</span><span class="token punctuation">(</span>number<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Different delays demonstrate independent completion times</span>
+    <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token number">0.1</span> <span class="token operator">*</span> <span class="token punctuation">(</span><span class="token number">4</span> <span class="token operator">-</span> number<span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">return</span> number <span class="token operator">*</span> number
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    tasks <span class="token operator">=</span> <span class="token punctuation">[</span><span class="token punctuation">]</span>
+
+    <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+        <span class="token keyword">for</span> number <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">1</span><span class="token punctuation">,</span> <span class="token number">4</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            tasks<span class="token punctuation">.</span>append<span class="token punctuation">(</span>group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>square<span class="token punctuation">(</span>number<span class="token punctuation">)</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+    <span class="token comment"># Preserve input order by reading the stored task list</span>
+    results <span class="token operator">=</span> <span class="token punctuation">[</span>task<span class="token punctuation">.</span>result<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">for</span> task <span class="token keyword">in</span> tasks<span class="token punctuation">]</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span>results<span class="token punctuation">)</span>  <span class="token comment"># [1, 4, 9]</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<span id="ezoic-pub-ad-placeholder-111" class="mb-3"></span><span data-ez-ph-id="111"></span><span class="ezoic-ad ezoic-at-0 Content_2 Content_2111 adtester-container adtester-container-111" data-ez-name="Content_2/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Content_2/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="728" ezah="90" style="position:relative;z-index:0;display:inline-block;padding:0;width:fit-content;max-width:1200px;margin-left:auto !important;margin-right:auto !important;min-height:90px;min-width:728px;" class="ezoic-ad ezoic-adl ezfound"></span><span data-nosnippet="" style="display:block;height:14px;margin:2px auto;position:relative; width:100%" class="reportline" data-ez-ph-owner-id="111"><span style="text-align:center;font-size:12px !important;font-family: arial!important;float:right;line-height:normal;" class="ezoicwhat"><img src="https://go.ezodn.com/utilcave_com/ezoic.png" alt="Ezoic" loading="lazy" style="height:14px !important; padding:2px !important; border:0px !important; cursor:pointer !important; width: 14px !important; margin:0 !important; box-sizing: content-box !important;" title="ezoic" name="?pageview_id=01a2210d-6970-7d91-a15b-a78dce44e8c3&amp;ad_position_id=111&amp;impression_group_id=Content_2/c6a8d273d1d530862f549c6815a2ba37/2026-11-28/6774449466138062&amp;ad_size=728x90&amp;domain_id=180410&amp;url=https://www.w3schools.in/python/asyncio-taskgroup"></span></span></span>
+<h2>Understand Failure and Cancellation</h2>
+<p>If one child task raises an exception other than <code>asyncio.CancelledError</code>, the task group cancels its unfinished sibling tasks. It then waits for those tasks to finish their cancellation and cleanup.</p>
+<p>After all tasks finish, non-cancellation errors are raised together as an <code>ExceptionGroup</code> or <code>BaseExceptionGroup</code>.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">worker</span><span class="token punctuation">(</span>name<span class="token punctuation">,</span> delay<span class="token punctuation">,</span> fail<span class="token operator">=</span><span class="token boolean">False</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">try</span><span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>name<span class="token punctuation">}</span></span><span class="token string"> started"</span></span><span class="token punctuation">)</span>
+        <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span>delay<span class="token punctuation">)</span>
+
+        <span class="token keyword">if</span> fail<span class="token punctuation">:</span>
+            <span class="token keyword">raise</span> ValueError<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>name<span class="token punctuation">}</span></span><span class="token string"> failed"</span></span><span class="token punctuation">)</span>
+
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>name<span class="token punctuation">}</span></span><span class="token string"> completed"</span></span><span class="token punctuation">)</span>
+    <span class="token keyword">finally</span><span class="token punctuation">:</span>
+        <span class="token comment"># This cleanup also runs during cancellation</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"</span><span class="token interpolation"><span class="token punctuation">{</span>name<span class="token punctuation">}</span></span><span class="token string"> cleaned up"</span></span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">try</span><span class="token punctuation">:</span>
+        <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+            group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>worker<span class="token punctuation">(</span><span class="token string">"first"</span><span class="token punctuation">,</span> <span class="token number">2</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+            group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>worker<span class="token punctuation">(</span><span class="token string">"second"</span><span class="token punctuation">,</span> <span class="token number">0.2</span><span class="token punctuation">,</span> fail<span class="token operator">=</span><span class="token boolean">True</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+            group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>worker<span class="token punctuation">(</span><span class="token string">"third"</span><span class="token punctuation">,</span> <span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">except</span><span class="token operator">*</span> ValueError <span class="token keyword">as</span> errors<span class="token punctuation">:</span>
+        <span class="token keyword">for</span> error <span class="token keyword">in</span> errors<span class="token punctuation">.</span>exceptions<span class="token punctuation">:</span>
+            <span class="token keyword">print</span><span class="token punctuation">(</span>error<span class="token punctuation">)</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<p>When <code>second</code> fails, the unfinished tasks receive cancellation requests. Their <code>finally</code> blocks run before the exception group leaves the task-group context.</p>
+<h2>Handle Exception Groups with except*</h2>
+<p>The <code>except*</code> syntax handles matching exceptions inside an exception group. Different error types can be processed independently.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">validate</span><span class="token punctuation">(</span>value<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Raise different errors for demonstration</span>
+    <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">if</span> value <span class="token operator">&lt;</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">raise</span> ValueError<span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Negative value: </span><span class="token interpolation"><span class="token punctuation">{</span>value<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+
+    <span class="token keyword">if</span> value <span class="token operator">==</span> <span class="token number">0</span><span class="token punctuation">:</span>
+        <span class="token keyword">raise</span> ZeroDivisionError<span class="token punctuation">(</span><span class="token string">"Value cannot be zero"</span><span class="token punctuation">)</span>
+
+    <span class="token keyword">return</span> value
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">try</span><span class="token punctuation">:</span>
+        <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+            group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>validate<span class="token punctuation">(</span><span class="token operator">-</span><span class="token number">1</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+            group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>validate<span class="token punctuation">(</span><span class="token number">0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">except</span><span class="token operator">*</span> ValueError <span class="token keyword">as</span> errors<span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Validation errors:"</span><span class="token punctuation">,</span> errors<span class="token punctuation">.</span>exceptions<span class="token punctuation">)</span>
+    <span class="token keyword">except</span><span class="token operator">*</span> ZeroDivisionError <span class="token keyword">as</span> errors<span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Zero errors:"</span><span class="token punctuation">,</span> errors<span class="token punctuation">.</span>exceptions<span class="token punctuation">)</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<p><code>KeyboardInterrupt</code> and <code>SystemExit</code> receive special treatment. The group cancels and waits for remaining tasks, then re-raises the original base exception instead of wrapping it in a group.</p>
+<h2>Do Not Swallow Cancellation</h2>
+<p>Task groups use cancellation internally. A coroutine should normally perform cleanup in <code>finally</code> and allow <code>CancelledError</code> to propagate.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">save_changes</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">try</span><span class="token punctuation">:</span>
+        <span class="token comment"># Perform cancellable asynchronous work</span>
+        <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span>
+    <span class="token keyword">except</span> asyncio<span class="token punctuation">.</span>CancelledError<span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Save operation was cancelled"</span><span class="token punctuation">)</span>
+
+        <span class="token comment"># Complete necessary cleanup, then preserve cancellation</span>
+        <span class="token keyword">raise</span>
+    <span class="token keyword">finally</span><span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"Closing save resources"</span><span class="token punctuation">)</span></code></pre>
+<p class="note tip"><strong>Tip:</strong> Suppressing <code>CancelledError</code> can interfere with TaskGroup and timeout behavior. Catch it only when cleanup requires it, and normally re-raise it afterward.</p>
+<span id="ezoic-pub-ad-placeholder-112" class="mb-3"></span><span data-ez-ph-id="112"></span><span class="ezoic-ad ezoic-at-0 Content_3 Content_3112 adtester-container adtester-container-112" data-ez-name="Content_3/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Content_3/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="336" ezah="280" style="position:relative;z-index:0;display:inline-block;padding:0;width:fit-content;max-width:1200px;margin-left:auto !important;margin-right:auto !important;min-height:280px;min-width:336px;" class="ezoic-ad ezoic-adl ezfound"></span><span data-nosnippet="" style="display:block;height:14px;margin:2px auto;position:relative; width:100%" class="reportline" data-ez-ph-owner-id="112"><span style="text-align:center;font-size:12px !important;font-family: arial!important;float:right;line-height:normal;" class="ezoicwhat"><img src="https://go.ezodn.com/utilcave_com/ezoic.png" alt="Ezoic" loading="lazy" style="height:14px !important; padding:2px !important; border:0px !important; cursor:pointer !important; width: 14px !important; margin:0 !important; box-sizing: content-box !important;" title="ezoic" name="?pageview_id=01a2210d-6970-7d91-a15b-a78dce44e8c3&amp;ad_position_id=112&amp;impression_group_id=Content_3/c6a8d273d1d530862f549c6815a2ba37/2026-11-28/4665988010087441&amp;ad_size=336x280&amp;domain_id=180410&amp;url=https://www.w3schools.in/python/asyncio-taskgroup"></span></span></span>
+<h2>Add Tasks from a Child Coroutine</h2>
+<p>A child coroutine can receive the active task group and add more related work. New tasks may be added until group shutdown begins and the last task finishes.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">download</span><span class="token punctuation">(</span>name<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Simulate downloading one file</span>
+    <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token number">0.1</span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Downloaded </span><span class="token interpolation"><span class="token punctuation">{</span>name<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">add_downloads</span><span class="token punctuation">(</span>group<span class="token punctuation">,</span> names<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">for</span> name <span class="token keyword">in</span> names<span class="token punctuation">:</span>
+        <span class="token comment"># Add related tasks to the same active group</span>
+        group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>download<span class="token punctuation">(</span>name<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+        group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>
+            add_downloads<span class="token punctuation">(</span>group<span class="token punctuation">,</span> <span class="token punctuation">[</span><span class="token string">"one.txt"</span><span class="token punctuation">,</span> <span class="token string">"two.txt"</span><span class="token punctuation">]</span><span class="token punctuation">)</span>
+        <span class="token punctuation">)</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<h2>Nest Task Groups</h2>
+<p>Task groups can be nested to represent related layers of work. Each inner group processes its own child failures before an outer group handles the resulting failure.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">run_batch</span><span class="token punctuation">(</span>batch_id<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+        <span class="token keyword">for</span> item_id <span class="token keyword">in</span> <span class="token builtin">range</span><span class="token punctuation">(</span><span class="token number">3</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token comment"># Each batch owns its item tasks</span>
+            group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>process_item<span class="token punctuation">(</span>batch_id<span class="token punctuation">,</span> item_id<span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">process_item</span><span class="token punctuation">(</span>batch_id<span class="token punctuation">,</span> item_id<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token number">0.1</span><span class="token punctuation">)</span>
+    <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string-interpolation"><span class="token string">f"Batch </span><span class="token interpolation"><span class="token punctuation">{</span>batch_id<span class="token punctuation">}</span></span><span class="token string">, item </span><span class="token interpolation"><span class="token punctuation">{</span>item_id<span class="token punctuation">}</span></span><span class="token string">"</span></span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+        <span class="token comment"># The outer group owns complete batches</span>
+        group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>run_batch<span class="token punctuation">(</span><span class="token string">"A"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+        group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>run_batch<span class="token punctuation">(</span><span class="token string">"B"</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<h2>Use a Timeout Around a Task Group</h2>
+<p>Place <code>asyncio.timeout()</code> around a task group when all its work must complete within one deadline.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">slow_operation</span><span class="token punctuation">(</span>number<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Simulate variable-duration I/O</span>
+    <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span>number<span class="token punctuation">)</span>
+    <span class="token keyword">return</span> number
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">try</span><span class="token punctuation">:</span>
+        <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>timeout<span class="token punctuation">(</span><span class="token number">1.0</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+            <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+                group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>slow_operation<span class="token punctuation">(</span><span class="token number">0.5</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+                group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>slow_operation<span class="token punctuation">(</span><span class="token number">2.0</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">except</span> TimeoutError<span class="token punctuation">:</span>
+        <span class="token keyword">print</span><span class="token punctuation">(</span><span class="token string">"The group exceeded its deadline"</span><span class="token punctuation">)</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<p>When the timeout expires, cancellation propagates through the task group, which waits for its children to perform cleanup before the timeout is reported.</p>
+<h2>TaskGroup Compared with gather()</h2>
+<table class="table">
+<thead>
+<tr>
+<th>Behavior
+</th><th>TaskGroup
+</th><th>gather()
+
+</th></tr></thead>
+<tbody>
+<tr>
+<td>Structure
+</td><td>Tasks belong to an asynchronous context
+</td><td>Awaitables are passed to a function
+
+</td></tr><tr>
+<td>Results
+</td><td>Read from stored task objects
+</td><td>Returned as an ordered list
+
+</td></tr><tr>
+<td>Child failure
+</td><td>Cancels unfinished siblings
+</td><td>Default behavior does not cancel every sibling
+
+</td></tr><tr>
+<td>Multiple failures
+</td><td>Raises an exception group
+</td><td>Behavior depends on return_exceptions
+
+</td></tr><tr>
+<td>Dynamic child tasks
+</td><td>Can be added while active
+</td><td>Initial awaitables are supplied at the call
+
+</td></tr></tbody>
+</table>
+<p>Use a task group when tasks form one operation and should share a failure boundary. Use <code>gather()</code> when its ordered aggregate-result behavior and failure semantics are specifically appropriate.</p>
+<h2>Terminating a Group</h2>
+<p>TaskGroup has no direct termination method. The official documentation demonstrates termination by adding a task that raises a custom exception and then handling that exception with <code>except*</code>.</p>
+<p class="example">Example</p>
+<pre class="language-python" tabindex="0"><code class="language-python"><span class="token keyword">import</span> asyncio
+
+
+<span class="token keyword">class</span> <span class="token class-name">StopGroup</span><span class="token punctuation">(</span>Exception<span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token triple-quoted-string string">"""Request early termination of the task group."""</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">stop_group</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token comment"># Raising causes sibling tasks to be cancelled</span>
+    <span class="token keyword">raise</span> StopGroup<span class="token punctuation">(</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">work</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">await</span> asyncio<span class="token punctuation">.</span>sleep<span class="token punctuation">(</span><span class="token number">10</span><span class="token punctuation">)</span>
+
+
+<span class="token keyword">async</span> <span class="token keyword">def</span> <span class="token function">main</span><span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">:</span>
+    <span class="token keyword">try</span><span class="token punctuation">:</span>
+        <span class="token keyword">async</span> <span class="token keyword">with</span> asyncio<span class="token punctuation">.</span>TaskGroup<span class="token punctuation">(</span><span class="token punctuation">)</span> <span class="token keyword">as</span> group<span class="token punctuation">:</span>
+            group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>work<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+            group<span class="token punctuation">.</span>create_task<span class="token punctuation">(</span>stop_group<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span>
+    <span class="token keyword">except</span><span class="token operator">*</span> StopGroup<span class="token punctuation">:</span>
+        <span class="token comment"># Ignore only the intentional termination signal</span>
+        <span class="token keyword">pass</span>
+
+
+asyncio<span class="token punctuation">.</span>run<span class="token punctuation">(</span>main<span class="token punctuation">(</span><span class="token punctuation">)</span><span class="token punctuation">)</span></code></pre>
+<h2>Best Practices</h2>
+<ul class="list">
+<li>Use one task group for tasks that belong to the same operation.
+</li><li>Read task results only after successful group exit.
+</li><li>Place resource cleanup in <code>finally</code> blocks.
+</li><li>Do not normally suppress <code>CancelledError</code>.
+</li><li>Handle expected child failures with focused <code>except*</code> clauses.
+</li><li>Nest groups when work has meaningful subgroups with their own lifetimes.
+</li></ul>
+<h2>Conclusion</h2>
+<p><code>asyncio.TaskGroup</code> gives related asynchronous tasks a shared lifetime and failure boundary. It waits for every child, cancels unfinished siblings after failure, groups concurrent exceptions, and integrates with cancellation and timeouts. These guarantees make it the preferred foundation for structured concurrent work in modern Python.</p>
+<hr>
+<span id="ezoic-pub-ad-placeholder-109" class="mb-3"></span><span data-ez-ph-id="109"></span><span class="ezoic-ad ezoic-at-0 Content_4 Content_4109 adtester-container adtester-container-109" data-ez-name="Content_4/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Content_4/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="580" ezah="400" style="position:relative;z-index:0;display:inline-block;padding:0;width:fit-content;max-width:1200px;margin-left:auto !important;margin-right:auto !important;min-height:400px;min-width:580px;" class="ezoic-ad ezoic-adl ezfound"></span><span data-nosnippet="" style="display:block;height:14px;margin:2px auto;position:relative; width:100%" class="reportline" data-ez-ph-owner-id="109"><span style="text-align:center;font-size:12px !important;font-family: arial!important;float:right;line-height:normal;" class="ezoicwhat"><img src="https://go.ezodn.com/utilcave_com/ezoic.png" alt="Ezoic" loading="lazy" style="height:14px !important; padding:2px !important; border:0px !important; cursor:pointer !important; width: 14px !important; margin:0 !important; box-sizing: content-box !important;" title="ezoic" name="?pageview_id=01a2210d-6970-7d91-a15b-a78dce44e8c3&amp;ad_position_id=109&amp;impression_group_id=Content_4/c6a8d273d1d530862f549c6815a2ba37/2026-11-28/7753236166105304&amp;ad_size=580x400&amp;domain_id=180410&amp;url=https://www.w3schools.in/python/asyncio-taskgroup"></span></span></span>
+<hr>
+<div class="text-center">
+<div class="small mb-2">Found This Page Useful? Share It!</div>
+<div class="social-share dark d-flex justify-content-center mb-3"><a class="twitter" href="#" onclick="window.open('https://twitter.com/intent/tweet?url=https://www.w3schools.in/python/asyncio-taskgroup&amp;text=Python+asyncio+TaskGroup', 'newwindow', 'width=600,height=400'); return false;" aria-label="Share on Twitter" title="Share on Twitter"><svg class="svg-icon svg-fill" aria-hidden="true">
+<use xlink:href="/asset/img/svg-sprite-w3.svg#twitter"></use>
+</svg></a> <a class="facebook" href="#" onclick="window.open('https://www.facebook.com/sharer/sharer.php?u=https://www.w3schools.in/python/asyncio-taskgroup', 'newwindow', 'width=600,height=400'); return false;" aria-label="Share on Facebook" title="Share on Facebook"><svg class="svg-icon svg-fill" aria-hidden="true">
+<use xlink:href="/asset/img/svg-sprite-w3.svg#facebook"></use>
+</svg></a> <a class="linkedin" href="#" onclick="window.open('http://www.linkedin.com/shareArticle?mini=true&amp;url=https://www.w3schools.in/python/asyncio-taskgroup&amp;title=Python+asyncio+TaskGroup&amp;summary=YourSummary&amp;source=https://www.w3schools.in/python/asyncio-taskgroup', 'newwindow', 'width=600,height=400'); return false;" aria-label="Share on LinkedIn" title="Share on LinkedIn"><svg class="svg-icon svg-fill" aria-hidden="true">
+<use xlink:href="/asset/img/svg-sprite-w3.svg#linkedin"></use>
+</svg></a> <a class="telegram" href="#" onclick="window.open('https://t.me/share/url?url=https://www.w3schools.in/python/asyncio-taskgroup&amp;text=Python+asyncio+TaskGroup', 'newwindow', 'width=600,height=400'); return false;" aria-label="Share on Telegram" title="Share on Telegram"><svg class="svg-icon svg-fill" aria-hidden="true">
+<use xlink:href="/asset/img/svg-sprite-w3.svg#telegram"></use>
+</svg></a> <a class="whatsapp" href="#" onclick="window.open('https://wa.me/?text=Python+asyncio+TaskGroup%20https://www.w3schools.in/python/asyncio-taskgroup', 'newwindow', 'width=600,height=400'); return false;" aria-label="Share on Whatsapp" title="Share on Whatsapp"><svg class="svg-icon svg-fill" aria-hidden="true">
+<use xlink:href="/asset/img/svg-sprite-w3.svg#whatsapp"></use>
+</svg></a></div>
+<div class="small mb-2">Get the Latest Tutorials and Updates</div>
+<a href="https://t.me/w3schoolsin" target="_blank" class="btn btn-azure rounded-pill px-3" title="Join us on Telegram"><svg class="svg-icon svg-fill" aria-hidden="true">
+<use xlink:href="/asset/img/svg-sprite-w3.svg#telegram"></use>
+</svg> Join us on Telegram</a></div>
+</article>
+<aside class="content-list">
+<h3 class="widget-title mb-3 ms-3">Related Content</h3>
+<div class="list-group list-group-flush rounded-3 counter"><a href="https://www.w3schools.in/python/data-processing-and-encoding" class="list-group-item list-group-item-action px-3" target="_blank">Python Data Processing and Encoding</a> <a href="https://www.w3schools.in/python/gui-programming" class="list-group-item list-group-item-action px-3" target="_blank">Python GUI Programming</a> <a href="https://www.w3schools.in/python/create-api-documentation-file-in-python" class="list-group-item list-group-item-action px-3" target="_blank">Create API Documentation File in Python</a> <a href="https://www.w3schools.in/python/context-managers" class="list-group-item list-group-item-action px-3" target="_blank">Learn Python Context Managers</a> <a href="https://www.w3schools.in/python/json" class="list-group-item list-group-item-action px-3" target="_blank">Learn How to Work with JSON Data in Python</a> <a href="https://www.w3schools.in/python/python-program-to-send-emails-using-smtp-library" class="list-group-item list-group-item-action px-3" target="_blank">Python Program to Send Emails Using SMTP Library</a></div>
+</aside>
+<nav class="page-nav d-flex justify-content-between px-2 px-lg-2 my-3"><a href="https://www.w3schools.in/python/create-api-documentation-file-in-python" class="btn btn-sm btn-white rounded-pill px-3 me-3" title="Create API Documentation File in Python">❮ Previous Tutorial</a> <span>&nbsp;</span> <a href="https://www.w3schools.in/python/context-managers" class="btn btn-sm btn-white rounded-pill px-3" title="Python Context Managers">Next Tutorial ❯</a></nav>
+</main>
+<div id="aside-right" class="col-2 d-none d-xl-block" style="width: 336px; transition: all; min-height: 11328px;">
+<span id="ezoic-pub-ad-placeholder-116" class="mb-3"></span><span data-ez-ph-id="116"></span><span class="ezoic-ad ezoic-at-0 Sidebar Sidebar116 adtester-container adtester-container-116 ezoic-ad-adaptive" data-ez-name="Sidebar/c6a8d273d1d530862f549c6815a2ba37"><span class="ezoic-ad Sidebar Sidebar-multi-116 adtester-container adtester-container-116" data-ez-name="Sidebar/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Sidebar/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="300" ezah="262" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:262px;min-width:300px;" class="ezoic-ad ezfound"></span></span><span class="ezoic-ad Sidebar Sidebar-multi-116 adtester-container adtester-container-116" data-ez-name="Sidebar/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Sidebar/c6a8d273d1d530862f549c6815a2ba37-0_1" ezaw="300" ezah="262" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:262px;min-width:300px;" class="ezoic-ad ezfound"></span></span><span class="ezoic-ad Sidebar Sidebar-multi-116 adtester-container adtester-container-116" data-ez-name="Sidebar/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Sidebar/c6a8d273d1d530862f549c6815a2ba37-0_2" ezaw="300" ezah="262" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:262px;min-width:300px;" class="ezoic-ad ezfound"></span></span><span class="ezoic-ad Sidebar Sidebar-multi-116 adtester-container adtester-container-116" data-ez-name="Sidebar/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Sidebar/c6a8d273d1d530862f549c6815a2ba37-0_3" ezaw="300" ezah="262" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:262px;min-width:300px;" class="ezoic-ad ezfound"></span></span><style> .Sidebar-multi-116{border:none !important;box-sizing:content-box;display:block !important;float:none !important;line-height:0px;margin-bottom:3px !important;margin-left:auto !important;margin-right:auto !important;margin-top:0px !important;max-width:100% !important;min-height:250px;min-width:min(300px,100%);padding:0;text-align:center !important;}</style></span>
+<span id="ezoic-pub-ad-placeholder-110" class="mb-3"></span><span data-ez-ph-id="110"></span><span class="ezoic-ad ezoic-at-0 SidebarFloating_1 SidebarFloating_1110 adtester-container adtester-container-110 ez-sticky" data-ez-name="SidebarFloating_1/c6a8d273d1d530862f549c6815a2ba37" style="top: 80px;"><span id="div-gpt-ad-SidebarFloating_1/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="300" ezah="250" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:250px;min-width:300px;" class="ezoic-ad ezoic-adl ezfound"></span><span data-nosnippet="" style="display:block;height:14px;margin:2px auto;position:relative; width:100%" class="reportline" data-ez-ph-owner-id="110"><span style="text-align:center;font-size:12px !important;font-family: arial!important;float:right;line-height:normal;" class="ezoicwhat"><img src="https://go.ezodn.com/utilcave_com/ezoic.png" alt="Ezoic" loading="lazy" style="height:14px !important; padding:2px !important; border:0px !important; cursor:pointer !important; width: 14px !important; margin:0 !important; box-sizing: content-box !important;" title="ezoic" name="?pageview_id=01a2210d-6970-7d91-a15b-a78dce44e8c3&amp;ad_position_id=110&amp;impression_group_id=SidebarFloating_1/c6a8d273d1d530862f549c6815a2ba37/2026-11-28/7549764622130833&amp;ad_size=300x250&amp;domain_id=180410&amp;url=https://www.w3schools.in/python/asyncio-taskgroup"></span></span></span>
+</div>
+</div>
+</div>
+
+<div id="layout-overlay" class="layout-overlay collapse no-transition"></div>
+<button id="scrollToTopBtn" class="btn btn-slategray btn-sm" title="Go to top" style="min-width: auto;">↑</button>
+<link rel="stylesheet" href="/asset/css/browser-push.css?v=1792319270">
+<aside id="browser-push-prompt" class="browser-push-prompt" aria-labelledby="browser-push-heading" hidden="">
+<h2 id="browser-push-heading">Keep learning with W3Schools.in</h2>
+<p>Get notified about new tutorials, articles and learning resources.</p>
+<div class="browser-push-actions"><button type="button" id="browser-push-enable" class="btn btn-slategray btn-sm">Enable notifications</button> <button type="button" id="browser-push-dismiss" class="btn btn-white btn-sm">Not now</button></div>
+<p id="browser-push-message" class="browser-push-status" role="status"></p>
+</aside>
+<dialog id="browser-push-dialog" class="browser-push-dialog" aria-labelledby="browser-push-dialog-title">
+<div class="browser-push-dialog-header">
+<h2 id="browser-push-dialog-title">Notifications</h2>
+<button type="button" id="browser-push-close" class="browser-push-close" aria-label="Close notification settings"><svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentcolor" stroke-width="1.5" aria-hidden="true">
+<path d="m4 4 10 10M14 4 4 14"></path></svg></button></div>
+<div class="browser-push-dialog-body">
+<p id="browser-push-state" class="browser-push-state">Updates are enabled for this browser.</p>
+<p class="browser-push-description">Receive new tutorials, articles and learning resources. You can turn updates off anytime.</p>
+<button type="button" id="browser-push-unsubscribe" class="btn btn-white btn-sm">Turn off updates</button>
+<p id="browser-push-settings-message" class="browser-push-dialog-status" role="status"></p>
+</div>
+<div class="browser-push-dialog-footer"><button type="button" id="browser-push-done" class="btn btn-slategray btn-sm">Done</button></div>
+</dialog>
+ 
+<footer id="footer-wrapper">
+<div class="container p-3">
+<div class="row">
+<div class="col-12 col-md-6 text-light mb-2 mb-md-0 text-center text-md-start">© 2009 — 2026 W3schools® of Technology.</div>
+<div class="col-12 col-md-6 text-center text-md-end">
+<ul class="list-inline m-0">
+<li class="list-inline-item"><a href="https://www.w3schools.in/page/about">About Us</a>
+</li><li class="list-inline-item"><a href="https://www.w3schools.in/page/support">Support Us</a>
+</li><li class="list-inline-item"><a href="https://www.w3schools.in/page/contact">Contact Us</a>
+</li><li class="list-inline-item"><a href="https://www.w3schools.in/page/copyright">Copyright</a>
+</li><li class="list-inline-item"><a href="https://www.w3schools.in/page/privacy">Privacy Policy</a>
+</li><li id="browser-push-settings" class="list-inline-item" hidden=""><a href="#browser-push-dialog" id="browser-push-settings-link" aria-haspopup="dialog">Notifications</a>
+</li></ul>
+</div>
+</div>
+</div>
+</footer>
+  
+
+
+<!--[selectrongo:done]--><span id="ezoic-pub-ad-placeholder-100" data-inserter="sitewide"></span><span data-ez-ph-id="100" style="min-width:0px;line-height:0px;float:none !important;min-height:0px;max-width:100% !important;padding:0;box-sizing:content-box;display:inline-block;"><span class="ezoic-ad ezoic-at-4 Adhesion Adhesion100 adtester-container adtester-container-100" data-ez-name="Adhesion/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Adhesion/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="970" ezah="90" style="position:relative;z-index:0;display:inline-block;padding:0;" class="ezoic-ad"></span></span></span><div id="ez-sidebar-wall-left" class="ez-sidebar-wall" style="left: 0px; display: none !important;" data-ez-rail-layout-hidden="1" data-ez-rail-prev-reft="tf">
+	<div class="ez-sidebar-wall-ad">
+		<span id="ezoic-pub-ad-placeholder-975" data-inserter="side-rail"></span><span data-ez-ph-id="975" style="box-sizing:content-box;margin-top:0px !important;margin-bottom:0px !important;margin-left:0px !important;display:inline-block;min-width:min(160px,100%);min-height:600px;max-width:100% !important;float:none !important;margin-right:0px !important;line-height:0px;padding:0;"><span class="ezoic-ad ezoic-at-0 Edge_1 Edge_1975 adtester-container adtester-container-975" data-ez-name="Edge_1/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Edge_1/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="160" ezah="600" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:600px;min-width:160px;" class="ezoic-ad"></span></span></span>
+		<span class="ez-rail-close" id="ez-rail-close-left" style="top: -18px; left: 0; display: none;" aria-label="Close side rail ad" title="Close" onclick="__ez_close_rail(this.parentElement.parentElement.id)">×</span>
+	</div>
+</div><div id="ez-sidebar-wall-right" class="ez-sidebar-wall" style="right: 0px; display: none !important;" data-ez-rail-layout-hidden="1" data-ez-rail-prev-reft="tf">
+	<div class="ez-sidebar-wall-ad">
+		<span id="ezoic-pub-ad-placeholder-129" data-inserter="side-rail"></span><span data-ez-ph-id="129" style="min-width:min(160px,100%);padding:0;float:none !important;box-sizing:content-box;margin-left:0px !important;display:inline-block;min-height:600px;max-width:100% !important;line-height:0px;margin-top:0px !important;margin-right:0px !important;margin-bottom:0px !important;"><span class="ezoic-ad ezoic-at-0 Edge_2 Edge_2129 adtester-container adtester-container-129" data-ez-name="Edge_2/c6a8d273d1d530862f549c6815a2ba37"><span id="div-gpt-ad-Edge_2/c6a8d273d1d530862f549c6815a2ba37-0" ezaw="160" ezah="600" style="position:relative;z-index:0;display:inline-block;padding:0;min-height:600px;min-width:160px;" class="ezoic-ad"></span></span></span>
+		<span class="ez-rail-close" id="ez-rail-close-right" style="top: -18px; right: 0; display: none;" aria-label="Close side rail ad" title="Close" onclick="__ez_close_rail(this.parentElement.parentElement.id)">×</span>
+	</div>
+</div>
+
+
+<iframe height="1" width="1" style="position: absolute; top: 0px; left: 0px; border-width: medium; border-style: none; border-color: currentcolor; border-image: none; visibility: hidden;"></iframe><iframe marginwidth="0" marginheight="0" scrolling="no" frameborder="0" id="12bcddeab95651" width="0" height="0" src="about:blank" data-ezpb="1" data-ezpb-ts="1795850857067" name="__pb_locator__" style="display: none; height: 0px; width: 0px; border: 0px;"></iframe><iframe src="https://sync.go.sonobi.com/uc.html?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;loc=https%3A%2F%2Fpbserver.ezoic.com%2Fsetuid%3Fbidder%3Dsonobi%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%5BUID%5D" width="0" height="0" data-ezpb="early" data-ezpb-ts="1795850857459" style="display: none;"></iframe><div id="uglipop_overlay_wrapper" style="position:absolute;top:0;bottom:0;left:0;right:0;display:none"><div id="uglipop_overlay" style="position: fixed; inset: 0px; opacity: 0.3; width: 100%; height: 100%; background-color: black; display: none;"></div></div><div id="uglipop_content_fixed" style="position: fixed; top: 50%; left: 50%; transform: translate(-50%, -50%); opacity: 1; z-index: 10000000; display: none;"><div id="uglipop_popbox"></div></div><iframe src="https://gum.criteo.com/syncframe?origin=publishertagids&amp;topUrl=www.w3schools.in#{&quot;bundle&quot;:{&quot;value&quot;:&quot;s3bgyF9mNmU1V2NubkRaN0VaR3licjJvSzVrTyUyRkVOYWhHSjNnNENnb0VuQXZ5SnViODRwZ2RhdUZWOEg4eVJtR0c5WTVieEFackhwZmpmSDMzcCUyRlN4MzVuRCUyQk1HSXZ5MHVZbXc0NkpXblByaDAlMkZtU1h1WTJwN3ljZGpQbGF4VGQ0OUp3b3Q3YVlyNzNINU4wRGRjT2JBQmFrUSUzRCUzRA&quot;,&quot;origin&quot;:3},&quot;optout&quot;:{&quot;value&quot;:false,&quot;origin&quot;:0},&quot;tld&quot;:&quot;w3schools.in&quot;,&quot;topUrl&quot;:&quot;www.w3schools.in&quot;,&quot;version&quot;:110615,&quot;origin&quot;:&quot;publishertagids&quot;,&quot;requestId&quot;:&quot;0.7092067367061753&quot;}" width="0" height="0" frameborder="0" sandbox="allow-scripts allow-same-origin" aria-hidden="true" tabindex="-1" title="Criteo GUM iframe" style="border-width: 0px; margin: 0px; display: none;"></iframe><iframe name="__launchpadLocator" style="display: none;"></iframe><iframe src="https://www.google.com/recaptcha/api2/aframe" width="0" height="0" style="display: none;"></iframe><div><iframe src="https://google-bidout-d.openx.net/w/1.0/pd?plm=5" width="0" height="0" style="display:none;"></iframe></div><iframe src="https://ms-cookie-sync.presage.io/user-sync.html?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;redirect=https%3A%2F%2Fpbserver.ezoic.com%2Fsetuid%3Fbidder%3Dogury%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%7B%7BOGURY_UID%7D%7D&amp;gpp=&amp;gpp_sid=&amp;source=prebids2s" width="0" height="0" data-ezpb="early" data-ezpb-ts="1795850858232" style="display: none;"></iframe><iframe src="https://prebid.a-mo.net/isyn?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;gpp=&amp;gpp_sid=&amp;s=pbs&amp;cb=https%3A%2F%2Fpbserver.ezoic.com%2Fsetuid%3Fbidder%3Damx%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24UID" width="0" height="0" data-ezpb="early" data-ezpb-ts="1795850858245" style="display: none;"></iframe><iframe src="https://ssp-sync.criteo.com/user-sync/iframe?gdprapplies=0&amp;gdpr=&amp;ccpa=&amp;gpp=&amp;gpp_sid=&amp;redir=https%3A%2F%2Fpbserver.ezoic.com%2Fsetuid%3Fbidder%3Dcriteo%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24%7BCRITEO_USER_ID%7D&amp;profile=230" width="0" height="0" data-ezpb="early" data-ezpb-ts="1795850858251" style="display: none;"></iframe><iframe src="https://sync.cootlogix.com/api/user/html/pbs_sync?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;redirect=https%3A%2F%2Fpbserver.ezoic.com%2Fsetuid%3Fbidder%3Dvidazoo%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%24%7BuserId%7D&amp;gpp=&amp;gpp_sid=" width="0" height="0" data-ezpb="early" data-ezpb-ts="1795850858443" style="display: none;"></iframe><iframe src="https://u.openx.net/w/1.0/cm?id=891039ac-a916-42bb-a651-4be9e3b201da&amp;ph=a3aece0c-9e80-4316-8deb-faf804779bd1&amp;gdpr=0&amp;gdpr_consent=&amp;gpp=&amp;gpp_sid=&amp;r=https%3A%2F%2Fpbserver.ezoic.com%2Fsetuid%3Fbidder%3Dopenx%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%7BOPENX_ID%7D" width="0" height="0" data-ezpb="early" data-ezpb-ts="1795850858456" style="display: none;"></iframe><iframe src="https://sync.inmobi.com/prebid?gdpr=0&amp;gdpr_consent=&amp;us_privacy=&amp;gpp=&amp;gpp_sid=&amp;redirect=https%3A%2F%2Fpbserver.ezoic.com%2Fsetuid%3Fbidder%3Dinmobi%26gdpr%3D0%26gdpr_consent%3D%26gpp%3D%26gpp_sid%3D%26f%3Db%26uid%3D%7BID5UID%7D" width="0" height="0" data-ezpb="early" data-ezpb-ts="1795850858463" style="display: none;"></iframe><img height="1" width="1" src="https://ids.ad.gt/api/v1/halo_match?id=AU1D-0100-001795850859-B4722VFG-9CMO&amp;halo_id=060ixfkju6a65989f969b9c9a9b9d999d66uooywi0e0y646o606g6i6e6g6k666k" alt="" style="display: none;"><img height="1" width="1" src="https://ids4.ad.gt/api/v1/ip_match?id=AU1D-0100-001795850859-B4722VFG-9CMO" alt="" style="display: none;"><img height="1" width="1" src="https://secure.adnxs.com/getuid?https://ids.ad.gt/api/v1/match?id=AU1D-0100-001795850859-B4722VFG-9CMO&amp;adnxs_id=$UID&amp;gdpr=0" alt="" style="display: none;"><img height="1" width="1" src="https://u.openx.net/w/1.0/cm?id=998eaf06-9905-4eae-9e26-9fac75960c53&amp;r=https%3A%2F%2Fids.ad.gt%2Fapi%2Fv1%2Fopenx%3Fopenx_id%3D%7BOPENX_ID%7D%26id%3DAU1D-0100-001795850859-B4722VFG-9CMO%26auid%3DAU1D-0100-001795850859-B4722VFG-9CMO&amp;gdpr=0" alt="" style="display: none;"><img height="1" width="1" src="https://image2.pubmatic.com/AdServer/UCookieSetPug?rd=https%3A%2F%2Fids.ad.gt%2Fapi%2Fv1%2Fpbm_match%3Fpbm%3D%23PM_USER_ID%26id%3DAU1D-0100-001795850859-B4722VFG-9CMO&amp;gdpr=0" alt="" style="display: none;"><img height="1" width="1" src="https://token.rubiconproject.com/token?pid=50242&amp;puid=AU1D-0100-001795850859-B4722VFG-9CMO&amp;gdpr=0" alt="" style="display: none;"><img height="1" width="1" src="https://match.adsrvr.org/track/cmf/generic?ttd_pid=8gkxb6n&amp;ttd_tpi=1&amp;ttd_puid=AU1D-0100-001795850859-B4722VFG-9CMO&amp;gdpr=0" alt="" style="display: none;"><img height="1" width="1" src="https://pixel.tapad.com/idsync/ex/receive?partner_id=3185&amp;partner_device_id=AU1D-0100-001795850859-B4722VFG-9CMO&amp;partner_url=https://ids.ad.gt%2Fapi%2Fv1%2Ftapad_match%3Fid%3DAU1D-0100-001795850859-B4722VFG-9CMO%26tapad_id%3D%24%7BTA_DEVICE_ID%7D&amp;gdpr=0" alt="" style="display: none;"><img height="1" width="1" src="https://cm.g.doubleclick.net/pixel?google_cm&amp;google_nid=audigent_dmp&amp;google_hm=QVUxRC0wMTAwLTAwMTc5NTg1MDg1OS1CNDcyMlZGRy05Q01P&amp;id=AU1D-0100-001795850859-B4722VFG-9CMO&amp;gdpr=0" alt="" style="display: none;"><img height="1" width="1" src="https://d.turn.com/r/dd/id/L2NzaWQvMS9jaWQvMTc0ODI0MTY1OC90LzA/url/https%3A%2F%2Fids.ad.gt%2Fapi%2Fv1%2Famo_match%3Fturn_id%3D%24!{TURN_UUID}%26id%3DAU1D-0100-001795850859-B4722VFG-9CMO" alt="" style="display: none;"><img height="1" width="1" src="https://sync.go.sonobi.com/us?https://ids.ad.gt/api/v1/son_match?id=AU1D-0100-001795850859-B4722VFG-9CMO&amp;uid=[UID]&amp;gdpr=0" alt="" style="display: none;"><img height="1" width="1" src="https://ad.360yield.com/ux?&amp;publisher_dmp_id=15&amp;r=https%3A%2F%2Fids.ad.gt%2Fapi%2Fv1%2Fimpr_match%3Fid%3DAU1D-0100-001795850859-B4722VFG-9CMO%26impr_uid%3D%7BPUB_USER_ID%7D&amp;gdpr=0" alt="" style="display: none;"></body><iframe id="goog_plcm_frame" src="https://cm.g.doubleclick.net/partnerpixels?url=https%3A%2F%2Fwww.w3schools.in%2Fpython%2Fasyncio-taskgroup" style="display: none;"></iframe></html>
